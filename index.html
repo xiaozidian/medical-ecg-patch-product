@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医疗级可穿戴心电贴片产品册</title>
+<meta name="description" content="面向医院、卫健委、医联体与体检中心的医疗级可穿戴心电贴片产品册">
+<style>
+:root{
+  --bg:oklch(92.5% .014 218);
+  --paper:oklch(99% .002 230);
+  --surface:oklch(96% .01 218);
+  --surface-2:oklch(91% .017 218);
+  --ink:oklch(23% .035 229);
+  --ink-soft:oklch(33% .034 229);
+  --muted:oklch(45% .025 229);
+  --rule:oklch(84% .022 218);
+  --rule-strong:oklch(74% .038 218);
+  --teal:oklch(42% .087 204);
+  --teal-deep:oklch(30% .074 204);
+  --teal-tint:oklch(93% .026 196);
+  --blue:oklch(40% .067 246);
+  --blue-tint:oklch(93% .023 246);
+  --red:oklch(43% .135 24);
+  --red-tint:oklch(94% .03 24);
+  --amber:oklch(53% .101 78);
+  --amber-tint:oklch(94% .035 78);
+  --green:oklch(43% .08 156);
+  --green-tint:oklch(93% .029 156);
+  --radius:8px;
+  --page-pad:clamp(28px,4.4vw,54px);
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"SF Mono","Roboto Mono","Cascadia Mono","Menlo",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:linear-gradient(180deg,oklch(94% .011 218),var(--bg) 420px,oklch(89.5% .018 218));
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.66;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:oklch(80% .07 204 / .38)}
+a{color:inherit}
+main,section,div,article,header,nav,table,h2,h3,p,li,th,td,a,span,b{min-width:0}
+h2,h3,p,li,th,td,a,span,b{overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit}
+.appbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:oklch(97.2% .006 218);
+  border-bottom:1px solid var(--rule);
+  padding:.7rem clamp(1rem,3vw,2rem) 0;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:.72rem;
+  margin-bottom:.55rem;
+  flex-wrap:wrap;
+}
+.brand-mark{
+  width:.58rem;
+  height:.58rem;
+  border-radius:2px;
+  background:var(--teal);
+  transform:translateY(-.05em);
+}
+.brand h1{
+  margin:0;
+  color:var(--ink);
+  font-size:clamp(1rem,2.2vw,1.24rem);
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.brand-note{
+  margin-left:auto;
+  color:var(--red);
+  font-size:.72rem;
+  font-weight:700;
+}
+.tabs{
+  display:flex;
+  gap:.18rem;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  padding-bottom:0;
+}
+.tab{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:.08rem;
+  padding:.52rem .68rem;
+  border:1px solid transparent;
+  border-radius:8px 8px 0 0;
+  color:var(--muted);
+  text-decoration:none;
+  line-height:1.3;
+  min-width:96px;
+}
+.tab strong{
+  color:inherit;
+  font-size:.84rem;
+  font-weight:700;
+}
+.tab span{
+  color:var(--muted);
+  font-size:.7rem;
+}
+.tab:hover,
+.tab:focus-visible,
+.tab.is-active{
+  background:var(--paper);
+  color:var(--teal-deep);
+  border-color:var(--rule);
+}
+.tab.is-active span{color:var(--teal)}
+.catalog{
+  max-width:1240px;
+  margin:0 auto;
+  padding:24px clamp(14px,2.4vw,28px) 72px;
+}
+.sheet{
+  min-height:780px;
+  background:linear-gradient(180deg,var(--paper),oklch(98.6% .004 220));
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:var(--page-pad);
+  margin:0 0 24px;
+  position:relative;
+  overflow:hidden;
+  scroll-margin-top:118px;
+  box-shadow:0 2px 8px oklch(28% .03 229 / .06);
+}
+.sheet::after{
+  content:attr(data-page);
+  position:absolute;
+  right:24px;
+  bottom:18px;
+  color:oklch(58% .018 229);
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-variant-numeric:tabular-nums;
+}
+.sheet:target{
+  border-color:oklch(69% .065 204);
+  outline:3px solid oklch(80% .055 204 / .24);
+}
+.section-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,430px);
+  gap:clamp(24px,3.4vw,44px);
+  align-items:end;
+  padding-bottom:20px;
+  margin-bottom:30px;
+  border-bottom:1px solid var(--rule);
+}
+.label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 12px;
+  color:var(--teal-deep);
+  font-size:.86rem;
+  font-weight:750;
+}
+.label::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:2px;
+  background:var(--teal);
+}
+h2,h3,p{margin-top:0}
+h2{
+  margin-bottom:0;
+  max-width:760px;
+  color:var(--ink);
+  font-size:clamp(1.55rem,2.8vw,2.55rem);
+  line-height:1.12;
+  font-weight:850;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+}
+h3{
+  margin-bottom:9px;
+  color:var(--ink);
+  font-size:1.08rem;
+  line-height:1.35;
+  font-weight:820;
+  text-wrap:balance;
+}
+.lead{
+  max-width:780px;
+  color:var(--ink-soft);
+  font-size:1.08rem;
+  line-height:1.76;
+  text-wrap:pretty;
+}
+.muted{color:var(--muted)}
+.rule{
+  height:1px;
+  background:var(--rule);
+  margin:28px 0;
+}
+.cover-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
+  gap:clamp(30px,3.8vw,46px);
+  align-items:center;
+  min-height:620px;
+}
+.cover-title{
+  margin:0 0 24px;
+  max-width:790px;
+  font-size:clamp(2.25rem,4.4vw,4rem);
+  line-height:1.04;
+  letter-spacing:-.025em;
+  font-weight:880;
+  text-wrap:balance;
+}
+.cover-title br{display:block}
+.cover-brief{
+  display:grid;
+  gap:0;
+  max-width:680px;
+  margin-top:30px;
+  border-top:1px solid var(--rule);
+}
+.cover-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:22px;
+}
+.cover-tags span{
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  padding:4px 10px;
+  border:1px solid oklch(77% .04 204);
+  border-radius:6px;
+  background:oklch(95% .02 198);
+  color:var(--teal-deep);
+  font-size:.82rem;
+  font-weight:800;
+}
+.brief-row{
+  display:grid;
+  grid-template-columns:128px minmax(0,1fr);
+  gap:16px;
+  padding:14px 0;
+  border-bottom:1px solid var(--rule);
+}
+.brief-row b{color:var(--teal-deep)}
+.brief-row span{color:var(--ink-soft)}
+.visual-panel{
+  position:relative;
+  min-height:500px;
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:
+    linear-gradient(135deg,oklch(98.5% .006 220),oklch(92.8% .025 204));
+  overflow:hidden;
+}
+.visual-panel::before{
+  content:"";
+  position:absolute;
+  inset:28px;
+  border:1px solid oklch(77% .04 204 / .62);
+  border-radius:6px;
+}
+.hero-visual{display:grid;place-items:center}
+.patch-device{
+  position:relative;
+  width:min(380px,86%);
+  height:310px;
+  z-index:1;
+}
+.patch-body{
+  position:absolute;
+  left:50%;
+  top:60px;
+  width:280px;
+  height:126px;
+  transform:translateX(-50%) rotate(-5deg);
+  border-radius:64px;
+  background:var(--paper);
+  border:1px solid oklch(78% .023 218);
+}
+.patch-body::before{
+  content:"";
+  position:absolute;
+  inset:22px;
+  border-radius:44px;
+  border:2px solid oklch(66% .069 204 / .55);
+}
+.patch-body::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(145deg,oklch(94% .01 218),white);
+  border:1px solid oklch(72% .026 218);
+}
+.module{
+  position:absolute;
+  right:8px;
+  bottom:24px;
+  width:148px;
+  height:210px;
+  border-radius:18px;
+  background:linear-gradient(160deg,oklch(26% .032 229),oklch(17% .025 229));
+}
+.module-screen{
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:18px;
+  height:94px;
+  border-radius:12px;
+  background:oklch(13% .021 229);
+  border:1px solid oklch(80% .01 229 / .28);
+}
+.module-screen svg{
+  position:absolute;
+  inset:16px 10px;
+  width:calc(100% - 20px);
+  height:52px;
+}
+.module small{
+  position:absolute;
+  left:18px;
+  right:18px;
+  bottom:28px;
+  color:oklch(92% .012 204);
+  font-family:var(--mono);
+  font-size:.8rem;
+  font-weight:800;
+  text-align:center;
+}
+.report-card{
+  position:absolute;
+  left:18px;
+  bottom:34px;
+  width:205px;
+  min-height:152px;
+  border-radius:8px;
+  border:1px solid var(--rule);
+  background:white;
+  padding:16px;
+}
+.report-card b{
+  display:block;
+  color:var(--teal-deep);
+  margin-bottom:12px;
+}
+.report-line{
+  height:8px;
+  border-radius:99px;
+  background:var(--surface-2);
+  margin:9px 0;
+}
+.report-line:nth-child(3){width:72%;background:var(--teal-tint)}
+.report-line:nth-child(4){width:88%}
+.report-line:nth-child(5){width:56%;background:var(--red-tint)}
+.signal-card,
+.quality-card{
+  position:absolute;
+  z-index:2;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:oklch(99% .002 230 / .96);
+  padding:12px;
+}
+.signal-card{
+  left:24px;
+  top:24px;
+  width:202px;
+}
+.signal-card b,
+.quality-card b{
+  display:block;
+  color:var(--teal-deep);
+  font-size:.78rem;
+  margin-bottom:3px;
+}
+.signal-card span,
+.quality-card span{
+  color:var(--muted);
+  font-size:.74rem;
+  font-weight:700;
+}
+.signal-card svg{
+  display:block;
+  width:100%;
+  height:46px;
+  margin-top:6px;
+}
+.quality-card{
+  right:24px;
+  bottom:24px;
+  width:156px;
+}
+.quality-meter{
+  height:8px;
+  border-radius:999px;
+  background:var(--surface-2);
+  margin-top:10px;
+  overflow:hidden;
+}
+.quality-meter::before{
+  content:"";
+  display:block;
+  width:92%;
+  height:100%;
+  border-radius:inherit;
+  background:var(--teal);
+}
+.stat-strip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:30px;
+}
+.stat{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:var(--surface);
+  padding:15px;
+}
+.stat b{
+  display:block;
+  color:var(--teal-deep);
+  font-size:1rem;
+}
+.stat span{
+  display:block;
+  color:var(--muted);
+  font-size:.82rem;
+  margin-top:3px;
+}
+.path-table,
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  overflow:hidden;
+  table-layout:fixed;
+  font-size:.92rem;
+}
+th,td{
+  border-bottom:1px solid var(--rule);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:oklch(91.5% .018 218);
+  color:var(--ink);
+  font-weight:800;
+}
+td{color:var(--ink-soft)}
+tbody tr:last-child td{border-bottom:0}
+.scenario-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.scenario-card{
+  display:flex;
+  flex-direction:column;
+  text-decoration:none;
+  color:inherit;
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:18px;
+  background:white;
+  min-height:172px;
+}
+.scenario-card:hover,
+.scenario-card:focus-visible{
+  border-color:var(--teal);
+  outline:2px solid oklch(80% .055 204 / .18);
+  outline-offset:2px;
+}
+.scenario-card[data-tone="red"]{background:linear-gradient(180deg,var(--red-tint),white 72%)}
+.scenario-card[data-tone="teal"]{background:linear-gradient(180deg,var(--teal-tint),white 72%)}
+.scenario-card[data-tone="blue"]{background:linear-gradient(180deg,var(--blue-tint),white 72%)}
+.scenario-card[data-tone="amber"]{background:linear-gradient(180deg,var(--amber-tint),white 72%)}
+.scenario-card[data-tone="red"]{--tone:var(--red)}
+.scenario-card[data-tone="teal"]{--tone:var(--teal)}
+.scenario-card[data-tone="blue"]{--tone:var(--blue)}
+.scenario-card[data-tone="amber"]{--tone:var(--amber)}
+.scenario-card h3{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+}
+.scenario-card h3::before{
+  content:"";
+  flex:0 0 auto;
+  width:9px;
+  height:9px;
+  margin-top:.42em;
+  border-radius:50%;
+  background:var(--tone,var(--teal));
+}
+.scenario-card p{
+  color:var(--ink-soft);
+  font-size:.92rem;
+  margin-bottom:0;
+}
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:auto;
+  padding-top:14px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:3px 9px;
+  border:1px solid var(--rule);
+  border-radius:999px;
+  background:white;
+  color:var(--ink-soft);
+  font-size:.78rem;
+  font-weight:700;
+}
+.application-page{
+  display:grid;
+  grid-template-columns:minmax(290px,.68fr) minmax(0,1.32fr);
+  gap:clamp(34px,4vw,52px);
+  align-items:start;
+}
+.app-visual{
+  position:sticky;
+  top:132px;
+  min-height:560px;
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,oklch(95.8% .013 218),white);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.app-visual::after{
+  content:"ECG · CLOUD · REVIEW";
+  position:absolute;
+  top:18px;
+  right:18px;
+  color:var(--muted);
+  font-size:.68rem;
+  font-weight:850;
+}
+.torso{
+  position:relative;
+  width:210px;
+  height:390px;
+  border:2px solid oklch(43% .03 229 / .28);
+  border-radius:105px 105px 64px 64px;
+}
+.torso::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-92px;
+  width:78px;
+  height:78px;
+  transform:translateX(-50%);
+  border:2px solid oklch(43% .03 229 / .28);
+  border-radius:50%;
+}
+.chest-patch{
+  position:absolute;
+  left:50%;
+  top:38%;
+  width:116px;
+  height:54px;
+  transform:translate(-50%,-50%) rotate(-8deg);
+  border-radius:32px;
+  border:2px solid var(--teal);
+  background:white;
+}
+.chest-patch::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:18px;
+  height:18px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:var(--teal);
+}
+.app-badge{
+  position:absolute;
+  left:24px;
+  right:24px;
+  bottom:24px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:oklch(99% .002 230 / .97);
+  padding:15px;
+}
+.app-badge b{display:block;color:var(--teal-deep);margin-bottom:4px}
+.app-badge span{color:var(--muted);font-size:.88rem}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:14px;
+  margin-top:22px;
+}
+.application-page .info-grid{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:stretch;
+}
+.application-page .info-card{
+  grid-column:span 3;
+}
+.application-page .info-card.algo-card{
+  grid-column:span 2;
+}
+.info-card{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:18px;
+  background:white;
+  min-height:138px;
+}
+.info-card.algo-card{
+  background:linear-gradient(180deg,oklch(92.8% .031 196),oklch(97.5% .01 196));
+  border-color:oklch(76% .046 204);
+}
+.info-card.algo-card p strong{
+  color:var(--teal-deep);
+  font-weight:850;
+}
+.info-card.algo-card h3{color:var(--teal-deep)}
+.info-card h3{
+  color:var(--teal-deep);
+  font-size:.98rem;
+  margin-bottom:10px;
+}
+.info-card p:last-child{margin-bottom:0}
+.info-card p,
+.info-card li{
+  color:var(--ink-soft);
+  font-size:.92rem;
+}
+.info-card ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.info-card li{
+  position:relative;
+  padding-left:14px;
+  margin:7px 0;
+}
+.info-card li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.72em;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--teal);
+}
+.plain-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.plain-list li{
+  position:relative;
+  margin:8px 0;
+  padding-left:14px;
+  color:var(--ink-soft);
+  font-size:.93rem;
+}
+.plain-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.72em;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--teal);
+}
+.app-titlebar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-bottom:10px;
+}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:3px 9px;
+  border-radius:5px;
+  background:var(--teal-deep);
+  color:white;
+  font-size:.78rem;
+  font-weight:800;
+}
+.tag.red{background:var(--red)}
+.tag.blue{background:var(--blue)}
+.tag.amber{background:var(--amber);color:oklch(19% .024 78)}
+.tag.green{background:var(--green)}
+.code{
+  color:var(--muted);
+  font-family:var(--mono);
+  font-weight:800;
+  font-size:.82rem;
+}
+.two-col{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.panel{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:white;
+  padding:24px;
+}
+.panel p{color:var(--ink-soft)}
+.step-flow{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+}
+.step{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:white;
+  padding:15px;
+  min-height:128px;
+}
+.step b{
+  display:block;
+  color:var(--teal-deep);
+  font-variant-numeric:tabular-nums;
+  margin-bottom:8px;
+}
+.step span{color:var(--ink-soft);font-size:.9rem}
+.stack{
+  display:grid;
+  gap:9px;
+}
+.layer{
+  display:grid;
+  grid-template-columns:132px minmax(0,1fr);
+  gap:16px;
+  align-items:center;
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  background:white;
+  padding:12px 16px;
+}
+.layer b{color:var(--teal-deep)}
+.layer span{color:var(--ink-soft)}
+.evidence-band{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+.evidence{
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:18px;
+  background:white;
+}
+.evidence b{display:block;color:var(--teal-deep);font-size:1.04rem;margin-bottom:8px}
+.evidence span{color:var(--ink-soft);font-size:.92rem}
+.callout{
+  border:1px solid oklch(78% .075 78);
+  border-radius:var(--radius);
+  background:var(--amber-tint);
+  color:oklch(31% .062 78);
+  padding:17px;
+  margin-top:20px;
+}
+.callout strong{color:oklch(25% .069 78)}
+.footer-contact{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 260px;
+  gap:36px;
+  align-items:end;
+  min-height:520px;
+}
+.qr{
+  width:188px;
+  height:188px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:var(--teal-deep);
+  font-weight:850;
+  background:white;
+}
+.qr span{display:block;color:var(--muted);font-size:.78rem;margin-top:8px;font-weight:700}
+.contact-list{
+  margin-top:18px;
+  color:var(--ink-soft);
+  font-size:.94rem;
+}
+.contact-list div{
+  padding:9px 0;
+  border-bottom:1px solid var(--rule);
+}
+.source-list{
+  columns:2 320px;
+  column-gap:30px;
+  margin:18px 0 0;
+  padding-left:18px;
+}
+.source-list li{
+  break-inside:avoid;
+  color:var(--ink-soft);
+  margin:8px 0;
+}
+.source-list a{color:var(--teal-deep);font-weight:700}
+@media (max-width:960px){
+  .cover-grid,
+  .section-head,
+  .application-page,
+  .two-col,
+  .footer-contact{
+    grid-template-columns:1fr;
+  }
+  .app-visual{position:relative;top:auto;min-height:420px}
+  .evidence-band{grid-template-columns:1fr}
+  .scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .visual-panel{min-height:420px}
+  .sheet{min-height:auto}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .appbar{width:100%;max-width:100%;overflow:hidden;padding:.58rem .9rem 0}
+  .brand-note{display:none}
+  .brand h1{font-size:.98rem}
+  .tabs{max-width:100%}
+  .tab{min-width:92px;padding:.55rem .62rem}
+  .tab span{display:none}
+  .catalog{width:100%;max-width:100%;padding:14px 10px 48px}
+  .sheet{width:100%;max-width:100%;padding:24px 22px}
+  .cover-grid,
+  .section-head,
+  .application-page,
+  .two-col,
+  .scenario-grid,
+  .info-grid,
+  .application-page .info-grid,
+  .step-flow,
+  .evidence-band,
+  .visual-panel,
+  .cover-brief{width:100%;max-width:100%}
+  .lead,
+  .brief-row span,
+  .brief-row b,
+  .label,
+  .panel p,
+  .info-card p,
+  .scenario-card p,
+  .cover-tags{max-width:min(100%, 19.5rem)}
+  h2,h3{max-width:min(100%, 20.5rem)}
+  .cover-title{
+    font-size:clamp(1.8rem,9.8vw,2.5rem);
+    line-height:1.12;
+  }
+  .cover-title br{display:none}
+  .scenario-grid{grid-template-columns:1fr}
+  .application-page .info-grid{grid-template-columns:1fr}
+  .application-page .info-card,
+  .application-page .info-card.algo-card{grid-column:auto}
+  .brief-row{grid-template-columns:1fr;gap:5px}
+  .stat-strip{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr;gap:5px}
+  table{display:block;overflow-x:auto}
+  th,td{padding:9px 8px;font-size:.86rem;min-width:110px}
+}
+@media print{
+  body{background:white}
+  .appbar{display:none}
+  .catalog{max-width:none;padding:0}
+  .sheet{
+    min-height:100vh;
+    border:0;
+    border-radius:0;
+    margin:0;
+    page-break-after:always;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <h1>医疗级可穿戴心电贴片产品册</h1>
+    <span class="brand-note">医院 / 卫健委 / 区域心电中心</span>
+  </div>
+  <nav class="tabs" aria-label="产品册目录">
+    <a class="tab is-active" href="#cover"><strong>封面</strong><span>系统定位</span></a>
+    <a class="tab" href="#value"><strong>价值</strong><span>医保场景</span></a>
+    <a class="tab" href="#matrix"><strong>矩阵</strong><span>临床应用</span></a>
+    <a class="tab" href="#af"><strong>房颤</strong><span>负荷筛查</span></a>
+    <a class="tab" href="#premature"><strong>早搏</strong><span>负荷分析</span></a>
+    <a class="tab" href="#rhythm"><strong>心率</strong><span>长间歇</span></a>
+    <a class="tab" href="#conduction"><strong>传导</strong><span>病窦风险</span></a>
+    <a class="tab" href="#ischemia"><strong>缺血</strong><span>ST 趋势</span></a>
+    <a class="tab" href="#qt"><strong>QT</strong><span>药物安全</span></a>
+    <a class="tab" href="#chronic"><strong>慢病</strong><span>随访筛查</span></a>
+    <a class="tab" href="#hrv"><strong>HRV</strong><span>恢复评估</span></a>
+    <a class="tab" href="#product"><strong>产品</strong><span>MEP-7</span></a>
+    <a class="tab" href="#workflow"><strong>流程</strong><span>医生审核</span></a>
+    <a class="tab" href="#algorithm"><strong>算法</strong><span>报告能力</span></a>
+    <a class="tab" href="#evidence"><strong>验证</strong><span>公开基准</span></a>
+    <a class="tab" href="#safety"><strong>安全</strong><span>使用说明</span></a>
+    <a class="tab" href="#specs"><strong>规格</strong><span>参数矩阵</span></a>
+    <a class="tab" href="#program"><strong>项目</strong><span>合作交付</span></a>
+    <a class="tab" href="#contact"><strong>商务</strong><span>试点交付</span></a>
+    <a class="tab" href="#appendix"><strong>附录</strong><span>SOTA 数据</span></a>
+  </nav>
+</header>
+
+<main class="catalog">
+  <section class="sheet" id="cover" data-page="01">
+    <div class="cover-grid">
+      <div>
+        <p class="label">产品型录 · Wearable ECG Patch System</p>
+        <h2 class="cover-title">医疗级可穿戴<br>心电贴片监测系统</h2>
+        <p class="lead">面向心律失常筛查、动态心电监测、慢病随访和区域心电管理场景，提供“贴片采集 + 云端分析 + 医生审核 + 结构化报告”的一体化解决方案。</p>
+        <div class="cover-tags" aria-label="核心能力">
+          <span>动态心电报告</span>
+          <span>医生审核闭环</span>
+          <span>区域筛查质控</span>
+        </div>
+        <div class="cover-brief">
+          <div class="brief-row"><b>产品主线</b><span>医疗级心电贴片、动态心电分析平台、医生工作站、区域筛查管理后台、HRV 健康评估模块。</span></div>
+          <div class="brief-row"><b>面向客户</b><span>医院、医联体/医共体、区域心电中心、卫健委项目、体检中心、慢病管理机构。</span></div>
+          <div class="brief-row"><b>系统交付</b><span>贴片设备、移动端、云平台、医生审核端、管理后台和项目质控报表。</span></div>
+        </div>
+      </div>
+      <div class="visual-panel hero-visual" aria-label="心电贴片、采集模块和报告界面示意">
+        <div class="signal-card" aria-hidden="true">
+          <b>实时信号质量</b>
+          <span>SQI 92% · 有效片段充足</span>
+          <svg viewBox="0 0 180 48">
+            <polyline points="0,26 24,26 30,18 36,34 43,8 52,26 78,26 84,20 90,31 97,26 124,26 130,16 138,36 146,26 180,26" fill="none" stroke="oklch(42% .087 204)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="quality-card" aria-hidden="true">
+          <b>报告状态</b>
+          <span>算法预筛完成，待医生审核</span>
+          <div class="quality-meter"></div>
+        </div>
+        <div class="patch-device">
+          <div class="patch-body"></div>
+          <div class="module">
+            <div class="module-screen">
+              <svg viewBox="0 0 150 58" role="img" aria-label="ECG 波形">
+                <polyline points="0,31 21,31 27,18 34,46 42,7 52,31 78,31 85,21 92,39 99,31 150,31" fill="none" stroke="oklch(75% .105 204)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <small>MEP-7 ECG PATCH</small>
+          </div>
+          <div class="report-card">
+            <b>动态心电报告</b>
+            <div class="report-line"></div>
+            <div class="report-line"></div>
+            <div class="report-line"></div>
+            <div class="report-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><b>24h-14d</b><span>监测时长可选</span></div>
+      <div class="stat"><b>ECG 连续采集</b><span>贴片式低负担佩戴</span></div>
+      <div class="stat"><b>医生审核</b><span>保留原始波形证据</span></div>
+      <div class="stat"><b>区域管理</b><span>基层采集 / 上级审核</span></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="value" data-page="02">
+    <div class="section-head">
+      <div>
+        <p class="label">Medical Payment Fit · Hospital Workflow</p>
+        <h2>围绕医院可开单场景设计产品价值</h2>
+      </div>
+      <p class="lead">产品不只面向消费级健康管理，而是嵌入医院已有的心电检查、动态心电、心律失常筛查、慢病随访和区域心电服务流程。</p>
+    </div>
+    <table class="path-table">
+      <thead><tr><th>应用路径</th><th>目标客户</th><th>价值点</th><th>支付/项目落点</th></tr></thead>
+      <tbody>
+        <tr><td>门诊动态心电</td><td>心内科、全科、老年科</td><td>替代或补充传统 Holter，提升佩戴舒适度</td><td>动态心电/心电监测相关项目</td></tr>
+        <tr><td>房颤筛查项目</td><td>卫健委、医联体、卒中中心</td><td>早筛高危人群，降低阵发性房颤漏诊</td><td>区域筛查、公共卫生/专项项目</td></tr>
+        <tr><td>体检异常复查</td><td>体检中心、健康管理中心</td><td>对心悸、早搏、房颤风险做延伸检查</td><td>自费 + 商保 + 院内检查</td></tr>
+        <tr><td>慢病随访</td><td>高血压、糖尿病、冠心病人群</td><td>发现并发心律异常，形成长期档案</td><td>慢病管理/门诊随访</td></tr>
+        <tr><td>术后和用药随访</td><td>消融术后、抗心律失常药物</td><td>监测复发、QT 风险、疗效变化</td><td>专科随访/院外管理</td></tr>
+      </tbody>
+    </table>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div class="panel"><h3>医保支付落点说明</h3><p>动态心电、心电监测、远程心电、心律失常筛查和慢病随访在多地具有医疗服务项目或临床服务基础。具体收费、报销比例、门诊/住院适用范围和医保结算方式，以当地医保局、物价项目和医院 HIS/医保接口配置为准。</p></div>
+      <div class="panel"><h3>产品落地逻辑</h3><p>通过低负担长时程佩戴，提高阵发性心律失常捕捉率；通过算法预筛和医生审核，降低心电数据处理压力；通过结构化报告和区域后台，支持多机构协同管理。</p></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="matrix" data-page="03">
+    <div class="section-head">
+      <div>
+        <p class="label">Clinical Portfolio</p>
+        <h2>面向医保友好场景的心电贴片应用矩阵</h2>
+      </div>
+      <p class="lead">以可形成报告、可进入临床流程的动态心电监测为核心，HRV 压力/恢复作为健康管理附加模块。</p>
+    </div>
+    <div class="scenario-grid">
+      <a class="scenario-card" data-tone="red" href="#af">
+        <h3>房颤/房扑</h3>
+        <p>长时程筛查、负荷统计、发作时间、疑似片段回放。</p>
+        <div class="chip-row"><span class="chip">优先级 1</span><span class="chip">医保匹配强</span><span class="chip">算法难度中</span><span class="chip">查看单页</span></div>
+      </a>
+      <a class="scenario-card" data-tone="teal" href="#premature">
+        <h3>室早/房早/早搏负荷</h3>
+        <p>早搏次数、负荷比例、二联律/三联律、成对早搏。</p>
+        <div class="chip-row"><span class="chip">优先级 2</span><span class="chip">医生高频需求</span><span class="chip">长程监测适配</span><span class="chip">查看单页</span></div>
+      </a>
+      <a class="scenario-card" data-tone="blue" href="#rhythm">
+        <h3>心动过缓/过速/长间歇</h3>
+        <p>阈值告警、发作记录、持续时间统计，适合规则模型。</p>
+        <div class="chip-row"><span class="chip">优先级 3</span><span class="chip">规则清晰</span><span class="chip">审核效率高</span><span class="chip">查看单页</span></div>
+      </a>
+      <a class="scenario-card" data-tone="amber" href="#conduction">
+        <h3>传导阻滞/病窦风险</h3>
+        <p>漏搏、长 RR 间期、夜间低心率、可疑传导异常。</p>
+        <div class="chip-row"><span class="chip">优先级 4</span><span class="chip">晕厥评估</span><span class="chip">起搏器随访</span><span class="chip">查看单页</span></div>
+      </a>
+      <a class="scenario-card" data-tone="blue" href="#ischemia">
+        <h3>冠心病/心肌缺血辅助监测</h3>
+        <p>ST 段趋势、症状事件关联、活动状态对照；单导联需谨慎表达。</p>
+        <div class="chip-row"><span class="chip">趋势提示</span><span class="chip">不替代 12 导联</span><span class="chip">查看单页</span></div>
+      </a>
+      <a class="scenario-card" data-tone="red" href="#qt">
+        <h3>药物性 QT 延长风险</h3>
+        <p>QT/QTc 趋势、异常片段提示、用药前后对比。</p>
+        <div class="chip-row"><span class="chip">二期扩展</span><span class="chip">药物安全</span><span class="chip">需拒判机制</span><span class="chip">查看单页</span></div>
+      </a>
+      <a class="scenario-card" data-tone="teal" href="#chronic">
+        <h3>慢病人群心律风险</h3>
+        <p>高血压、糖尿病、冠心病人群并发心律异常筛查。</p>
+        <div class="chip-row"><span class="chip">随访档案</span><span class="chip">区域项目</span><span class="chip">查看单页</span></div>
+      </a>
+      <a class="scenario-card" data-tone="amber" href="#hrv">
+        <h3>精神压力/疲劳/恢复</h3>
+        <p>HRV 压力评分、夜间恢复、疲劳趋势，作为附加值模块。</p>
+        <div class="chip-row"><span class="chip">健康管理</span><span class="chip">不做精神疾病诊断</span><span class="chip">查看单页</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="sheet" id="af" data-page="04">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>AF / AFL 负荷筛查</b><span>发作时间轴 · 总负荷 · 最长发作 · 典型片段</span></div>
+      </div>
+      <div>
+        <p class="label">Application Scene · Atrial Fibrillation</p>
+        <div class="app-titlebar"><span class="tag red">优先级 1</span><span class="code">AF / AFL SCREENING</span></div>
+        <h2>房颤/房扑长时程筛查</h2>
+        <p class="lead">贴片连续采集 ECG 信号，系统基于 R 峰检测、RR 间期不规则性、P 波可疑缺失、节律稳定性和噪声质量评分，对疑似房颤/房扑片段进行自动标注。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>连续 ECG 采集结合节律分析，输出发作次数、最长发作时长、总负荷和典型片段。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于疑似阵发性房颤、卒中高危、心悸、老年体检、术后随访和慢病管理人群。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>完成患者建档并选择佩戴时长。</li><li>按推荐位置贴附胸前贴片。</li><li>佩戴结束后上传数据并进入医生审核。</li></ul></div>
+          <div class="info-card"><h3>规格特点</h3><ul><li>疑似 AF 片段自动标注。</li><li>发作负荷统计和事件时间轴。</li><li>原始波形回放与医生复核。</li></ul></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>R 峰检测 + RR 间期不规则性 + 信号质量门控 + 片段分类模型，输出疑似 AF/AFL episode。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开基准：</strong>PhysioNet/CinC 2017 单导联 AF 四分类第一梯队综合 F1 约 0.83。<strong>内部目标：</strong>AF sensitivity ≥90%、PPV ≥85%，同步评估 AF burden 误差。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>房颤总负荷、最长发作、发作时间轴、典型 ECG 片段和医生审核结论。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="premature" data-page="05">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>PAC / PVC 早搏负荷</b><span>总数 · 负荷比例 · 成对/短阵 · 昼夜分布</span></div>
+      </div>
+      <div>
+        <p class="label">Application Scene · Premature Beat Burden</p>
+        <div class="app-titlebar"><span class="tag">优先级 2</span><span class="code">PAC / PVC BURDEN</span></div>
+        <h2>室早/房早负荷分析</h2>
+        <p class="lead">系统通过 R 峰定位、搏动间期变化、QRS 形态聚类和代偿间歇特征，对房性早搏、室性早搏及可疑异常搏动进行分类统计。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>基于提前搏动、代偿间歇和 QRS 形态变化，自动聚合早搏事件和高负荷片段。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于心悸、胸闷、体检发现早搏、心肌病风险评估、用药随访及心内科门诊患者。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>患者佩戴期间可记录症状事件。</li><li>报告自动关联症状时间与 ECG 片段。</li><li>医生复核典型片段后签发结论。</li></ul></div>
+          <div class="info-card"><h3>规格特点</h3><ul><li>PAC/PVC 分型统计。</li><li>单发、成对、短阵和二联律/三联律识别。</li><li>昼夜分布与高负荷片段提示。</li></ul></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>R 峰定位 + RR 提前性 + 代偿间歇 + QRS 形态聚类，区分 PAC/PVC 和可疑异常搏动。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开基准：</strong>MIT-BIH/AAMI 患者级拆分下 PVC 通常可做到 90%+ sensitivity/PPV，PAC 更受单导联 P 波质量影响。<strong>内部目标：</strong>PVC 负荷误差 ≤10%。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>早搏总数、负荷比例、昼夜分布、成对/短阵、二联律/三联律和高负荷片段。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="rhythm" data-page="06">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>心率异常与长间歇</b><span>低心率 · 高心率 · 长 RR · 突发突止</span></div>
+      </div>
+      <div>
+        <p class="label">Application Scene · Heart Rate Events</p>
+        <div class="app-titlebar"><span class="tag blue">优先级 3</span><span class="code">BRADY / TACHY / PAUSE</span></div>
+        <h2>心动过缓、心动过速与长间歇</h2>
+        <p class="lead">基于连续心率曲线和 RR 间期阈值规则，识别低心率、高心率、长 RR 间歇、突发突止性心动过速等事件。规则清晰、可解释性强，适合医生快速审核。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>连续 RR 间期分析结合信号质量评分，降低贴片脱落和强噪声导致的误报。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于晕厥、头晕、乏力、心悸、疑似病态窦房结综合征、起搏器术前评估和术后随访。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>按医嘱设置监测时长和关键阈值。</li><li>系统自动记录事件起止时间。</li><li>保留事件前后原始 ECG 片段。</li></ul></div>
+          <div class="info-card"><h3>规格特点</h3><ul><li>支持阈值配置和夜间低心率标识。</li><li>长间歇优先级提示。</li><li>事件级回放便于审核。</li></ul></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>连续 RR 序列规则判断 + SQI 伪差过滤，识别心动过缓、心动过速、长 RR 间歇和突发突止事件。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>算法底座：</strong>公开 QRS 检测研究可达 99% 级 sensitivity/PPV。<strong>内部目标：</strong>长 RR sensitivity ≥95%、长间歇 PPV ≥90%，并统计事件起止时间误差。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>最低/最高心率、事件次数、持续时长、夜间低心率标识和事件前后原始波形。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="conduction" data-page="07">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>传导阻滞 / 病窦风险</b><span>漏搏 · 长 RR · 夜间低心率 · 可疑传导异常</span></div>
+      </div>
+      <div>
+        <p class="label">Application Scene · Conduction & Sick Sinus Risk</p>
+        <div class="app-titlebar"><span class="tag amber">优先级 4</span><span class="code">AV BLOCK / SSS RISK</span></div>
+        <h2>房室传导阻滞与病态窦房结风险提示</h2>
+        <p class="lead">围绕晕厥、头晕、夜间低心率和起搏器评估场景，系统通过长 RR、漏搏模式、低心率持续时间和事件片段回放，提示可疑传导异常和病窦风险。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>基于连续 RR 间期、心率趋势和事件上下文，筛选长间歇、疑似漏搏、夜间低心率和节律暂停片段。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于晕厥、头晕、乏力、老年低心率、疑似传导阻滞、起搏器术前评估和术后随访。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>设置长 RR 和低心率阈值。</li><li>结合患者症状按钮和活动状态。</li><li>医生复核长间歇前后波形。</li></ul></div>
+          <div class="info-card"><h3>合规边界</h3><p>单导联贴片用于风险提示和动态事件捕捉，复杂传导阻滞类型需结合 12 导联 ECG 和临床判断。</p></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>RR 序列规则 + 长间歇阈值 + 漏搏候选片段 + SQI 脱落过滤，优先保障事件级可解释性。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>算法底座：</strong>依赖 R 峰检测 99% 级性能和 SQI 拒判。<strong>内部目标：</strong>长间歇 PPV ≥90%、低心率事件一致性 ≥90%，假性脱落误报单独统计。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>长间歇次数、最长 RR、夜间低心率分布、可疑传导异常片段和起搏器评估随访建议。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="ischemia" data-page="08">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>冠心病 / 心肌缺血辅助监测</b><span>ST 趋势 · 症状关联 · 活动状态对照</span></div>
+      </div>
+      <div>
+        <p class="label">Application Scene · Ischemia Trend Support</p>
+        <div class="app-titlebar"><span class="tag blue">趋势提示</span><span class="code">ST TREND / SYMPTOM LINK</span></div>
+        <h2>冠心病与心肌缺血辅助监测</h2>
+        <p class="lead">面向冠心病患者院外随访和胸闷胸痛症状关联场景，系统记录症状事件、活动状态和单导联 ST 趋势变化，为医生复查和进一步检查提供线索。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>在信号质量合格片段中观察 ST 段相对变化趋势，并与症状事件、心率和活动状态进行时间对照。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于冠心病随访、胸闷胸痛症状记录、体检异常复查和院外连续观察。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>佩戴期间记录胸闷、胸痛、运动和用药事件。</li><li>系统汇总 ST 趋势和事件时间轴。</li><li>异常提示需医生结合 12 导联和临床资料判断。</li></ul></div>
+          <div class="info-card"><h3>合规边界</h3><p>单导联贴片不替代标准 12 导联 ECG、心肌酶、影像检查或急诊胸痛流程。</p></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>基线校正 + ST 相对偏移估计 + 心率/活动状态对照 + 低质量片段拒判，输出趋势而非直接诊断。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>定位：</strong>单导联 ST 不做强诊断准确率承诺。<strong>内部目标：</strong>ST 趋势一致性 ≥80%、症状事件关联准确率 ≥85%，不可判读率和噪声误报率单独披露。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>症状事件时间轴、心率与活动对照、ST 趋势图、可疑片段回放和复查建议。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="qt" data-page="09">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>药物性 QT 延长风险</b><span>QT/QTc 趋势 · 用药前后对比 · 拒判机制</span></div>
+      </div>
+      <div>
+        <p class="label">Application Scene · Drug Safety QT Monitoring</p>
+        <div class="app-titlebar"><span class="tag red">二期扩展</span><span class="code">QT / QTC SAFETY</span></div>
+        <h2>药物性 QT 延长风险监测</h2>
+        <p class="lead">面向抗心律失常药物、部分精神科药物、肿瘤相关药物等用药随访场景，系统可扩展 QT/QTc 趋势监测，辅助观察用药前后变化和长 QT 风险。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>在可判读心搏中进行 QRS 起点、T 波终点和 RR 间期估计，结合 Bazett/Fridericia 等校正公式观察 QTc 趋势。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于用药前后随访、药物安全管理、专科门诊复查和院外连续观察。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>采集用药前基线和用药后随访 ECG。</li><li>系统自动标记可判读与不可判读片段。</li><li>医生结合标准 ECG 复核 QT/QTc 风险。</li></ul></div>
+          <div class="info-card"><h3>合规边界</h3><p>QT/QTc 依赖 T 波终点质量，单导联场景需设置不可判读拒判机制，不替代标准 12 导联测量。</p></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>波形边界检测 + T 波终点估计 + 心率校正 + 可判读质量评分，输出 QT/QTc 趋势和风险提示。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开参考：</strong>QTNet 报告单导联 QT MAE 约 12 ms，药物性 QTc 延长检测 sensitivity 87%、specificity 77%。<strong>内部目标：</strong>QTc MAE ≤15 ms。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>用药前后 QT/QTc 趋势、异常片段、不可判读片段占比和药物安全随访提示。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="chronic" data-page="10">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>慢病人群心律风险</b><span>高血压 · 糖尿病 · 冠心病 · 区域随访</span></div>
+      </div>
+      <div>
+        <p class="label">Application Scene · Chronic Disease Follow-up</p>
+        <div class="app-titlebar"><span class="tag green">区域项目</span><span class="code">CHRONIC CARE ECG RISK</span></div>
+        <h2>高血压/糖尿病慢病人群心律风险筛查</h2>
+        <p class="lead">面向基层慢病管理和区域筛查项目，系统将房颤、早搏负荷、心率异常、长间歇和 HRV 趋势汇总为随访档案，帮助慢病人群早期发现并发心律风险。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>以多次贴片监测结果形成个体心律档案，观察异常事件、负荷变化和随访趋势。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于高血压、糖尿病、冠心病、老年人群、基层家庭医生随访和区域筛查项目。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>按项目批量建档并分配贴片。</li><li>基层完成佩戴和数据上传。</li><li>上级医院审核阳性报告并转诊随访。</li></ul></div>
+          <div class="info-card"><h3>项目价值</h3><p>适合“基层采集 + 上级审核 + 区域质控”的医联体/医共体工作流。</p></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>组合 AF、PAC/PVC、心率事件、长间歇、SQI 和 HRV 趋势，形成慢病随访风险分层。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>项目指标：</strong>慢病筛查不以单一 accuracy 表达。<strong>内部目标：</strong>有效采集率 ≥85%-90%，阳性事件经医生审核确认，报告周转时间和转诊闭环率纳入质控。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>个人心律档案、异常事件摘要、随访趋势、阳性患者清单和区域项目质控报表。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="hrv" data-page="11">
+    <div class="application-page">
+      <div class="app-visual">
+        <div class="torso"><div class="chest-patch"></div></div>
+        <div class="app-badge"><b>HRV 恢复评估</b><span>SDNN · RMSSD · 夜间恢复 · 个体基线</span></div>
+      </div>
+      <div>
+        <p class="label">Add-on Module · HRV Recovery Assessment</p>
+        <div class="app-titlebar"><span class="tag amber">附加模块</span><span class="code">HRV / RECOVERY</span></div>
+        <h2>自主神经与压力恢复辅助评估</h2>
+        <p class="lead">HRV 模块作为动态心电报告的健康管理附加能力，不作为精神疾病诊断工具。其价值在于帮助医院、体检中心和健康管理机构观察个体恢复状态、疲劳趋势和睡眠期自主神经变化。</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>产品原理</h3><p>基于清洗后的 NN 间期计算 SDNN、RMSSD、pNN50、夜间 HRV、静息心率和个体基线偏离。</p></div>
+          <div class="info-card"><h3>适用范围</h3><p>适用于健康体检、高压职业人群管理、慢病随访、睡眠与疲劳评估、康复管理和保险健康服务。</p></div>
+          <div class="info-card"><h3>使用说明</h3><ul><li>建议采集至少 24 小时 ECG。</li><li>趋势评估建议周期性采集。</li><li>以个体历史基线为主要参照。</li></ul></div>
+          <div class="info-card"><h3>合规表达</h3><ul><li>压力负荷提示。</li><li>自主神经平衡评估。</li><li>恢复状态趋势。</li><li>避免焦虑/抑郁诊断表述。</li></ul></div>
+          <div class="info-card algo-card"><h3>算法实现</h3><p>NN 间期清洗 + SDNN/RMSSD/pNN50 + 夜间静息窗口 + 个体基线偏离评分。</p></div>
+          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开参考：</strong>WESAD 压力二分类研究可达 90%+，SELF-CARE 报告约 94% accuracy。<strong>产品口径：</strong>输出恢复/压力趋势，不做精神疾病诊断。</p></div>
+          <div class="info-card algo-card"><h3>报告输出</h3><p>夜间 HRV、恢复评分、压力负荷趋势、疲劳提示和体检/慢病随访附页。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="product" data-page="12">
+    <div class="section-head">
+      <div>
+        <p class="label">Featured Product · Medical ECG Patch</p>
+        <h2>MEP-7 医疗级可穿戴心电贴片</h2>
+      </div>
+      <p class="lead">面向医院动态心电、基层筛查和区域心电项目的连续 ECG 采集终端。贴片小型化、低功耗、长时程采集，可与云端分析平台和医生工作站配套使用。</p>
+    </div>
+    <div class="two-col">
+      <div class="panel"><h3>产品原理</h3><p>贴片通过医用电极与皮肤形成稳定导电界面，连续采集胸前单导联 ECG 信号。设备端完成基础信号采集、时间戳记录、状态监测和本地缓存；云端平台完成信号质量评估、R 峰检测、节律分析、异常片段筛选和结构化报告生成。</p></div>
+      <div class="panel"><h3>适用范围</h3><p>适用于医疗机构开展动态心电监测、疑似心律失常筛查、术后随访、慢病人群心律风险评估、体检异常复查和区域心电筛查项目。</p></div>
+    </div>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>型号</th><th>建议场景</th><th>监测时长</th><th>数据方式</th></tr></thead>
+      <tbody>
+        <tr><td>MEP-24</td><td>门诊动态心电、术前术后评估</td><td>24 小时</td><td>本地存储/蓝牙同步</td></tr>
+        <tr><td>MEP-72</td><td>阵发性心悸、短期筛查</td><td>72 小时</td><td>本地存储/云端上传</td></tr>
+        <tr><td>MEP-7</td><td>房颤筛查、早搏负荷、慢病随访</td><td>7 天</td><td>本地存储 + 云端分析</td></tr>
+        <tr><td>MEP-14</td><td>低频发作捕捉、区域筛查</td><td>14 天</td><td>长时程存储 + 批量上传</td></tr>
+      </tbody>
+    </table>
+    <div class="info-grid">
+      <div class="info-card"><h3>连续 ECG 采集</h3><p>适配长时程动态心电场景。</p></div>
+      <div class="info-card"><h3>低负担佩戴</h3><p>轻薄贴片式形态，降低传统 Holter 线缆负担。</p></div>
+      <div class="info-card"><h3>信号质量评分</h3><p>减少噪声片段对报告效率的影响。</p></div>
+      <div class="info-card"><h3>报告回放</h3><p>自动标注疑似异常事件，医生快速复核原始波形。</p></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="workflow" data-page="13">
+    <div class="section-head">
+      <div>
+        <p class="label">Clinical Workflow</p>
+        <h2>从贴片采集到医生签发报告</h2>
+      </div>
+      <p class="lead">标准流程适配单院动态心电、区域心电中心和基层筛查项目。</p>
+    </div>
+    <div class="step-flow">
+      <div class="step"><b>01 建档开单</b><span>创建患者档案，选择监测时长和报告模板。</span></div>
+      <div class="step"><b>02 贴片佩戴</b><span>贴附设备，确认信号质量和设备状态。</span></div>
+      <div class="step"><b>03 事件记录</b><span>记录心悸、胸闷、运动、睡眠、用药等事件。</span></div>
+      <div class="step"><b>04 数据上传</b><span>本地导入、蓝牙同步或云端上传。</span></div>
+      <div class="step"><b>05 算法预分析</b><span>生成待审核事件列表和典型片段。</span></div>
+      <div class="step"><b>06 医生审核</b><span>查看原始波形，修改事件，填写意见。</span></div>
+      <div class="step"><b>07 随访管理</b><span>阳性结果转诊、复查、慢病档案管理。</span></div>
+    </div>
+    <div class="callout"><strong>区域管理能力：</strong>支持多机构账号、基层采集、上级医院审核、异常优先级队列、报告质控、项目统计和阳性患者随访管理。可按医院流程对接 HIS、LIS、EMR、区域平台、报告系统和医保项目字段。</div>
+  </section>
+
+  <section class="sheet" id="algorithm" data-page="14">
+    <div class="section-head">
+      <div>
+        <p class="label">AI-assisted ECG Analysis</p>
+        <h2>可解释的心电自动分析与医生审核工作流</h2>
+      </div>
+      <p class="lead">系统采用传统信号处理、规则模型和可解释机器学习相结合的方式，以提高医生审核效率为核心，而不是完全替代医生。</p>
+    </div>
+    <div class="stack">
+      <div class="layer"><b>信号预处理</b><span>带通滤波、工频抑制、基线漂移校正。</span></div>
+      <div class="layer"><b>质量评估</b><span>识别脱落、强运动干扰、肌电噪声和低质量片段。</span></div>
+      <div class="layer"><b>R 峰检测</b><span>定位每一次心搏，生成 RR 间期序列。</span></div>
+      <div class="layer"><b>节律分析</b><span>识别心率异常、节律不齐、疑似房颤和突发事件。</span></div>
+      <div class="layer"><b>形态分析</b><span>对 QRS 形态、早搏形态和异常搏动进行聚类。</span></div>
+      <div class="layer"><b>趋势分析</b><span>面向 ST、QT/QTc 和 HRV 输出趋势提示、不可判读片段和个体基线偏离。</span></div>
+      <div class="layer"><b>区域随访</b><span>聚合慢病人群异常事件、阳性清单、随访趋势和项目质控指标。</span></div>
+      <div class="layer"><b>医生复核</b><span>医生查看原始 ECG、修改事件类型并签发报告。</span></div>
+    </div>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>产品应用页</th><th>核心算法模块</th><th>准确率 / 验证口径</th><th>报告输出</th></tr></thead>
+      <tbody>
+        <tr><td>房颤/房扑</td><td>RR 不规则性、片段分类、SQI 门控</td><td>公开 F1≈0.83；内部目标 Se ≥90%、PPV ≥85%</td><td>AF burden、最长发作、发作时间轴</td></tr>
+        <tr><td>室早/房早</td><td>提前搏动、代偿间歇、QRS 聚类</td><td>PVC 公开/内部可按 90%+ 目标推进；PAC 单独验证</td><td>早搏负荷、二联律/三联律、昼夜分布</td></tr>
+        <tr><td>心率异常</td><td>RR 阈值、突发突止、低质量过滤</td><td>QRS 底座 99% 级；长 RR Se ≥95%、PPV ≥90%</td><td>心动过缓/过速、长间歇、事件片段</td></tr>
+        <tr><td>传导/病窦</td><td>漏搏候选、长间歇、夜间低心率</td><td>长间歇 PPV ≥90%；低心率事件一致性 ≥90%</td><td>可疑传导异常片段、起搏器评估线索</td></tr>
+        <tr><td>缺血辅助</td><td>ST 趋势、症状事件关联、拒判机制</td><td>趋势一致性目标 ≥80%；不可判读率单独披露</td><td>症状时间轴、ST 趋势、复查建议</td></tr>
+        <tr><td>QT 安全</td><td>波形边界、T 波终点、QTc 校正</td><td>QTNet 参考 MAE≈12 ms；内部目标 QTc MAE ≤15 ms</td><td>用药前后 QT/QTc 趋势、风险提示</td></tr>
+        <tr><td>慢病随访</td><td>多事件聚合、风险分层、项目质控</td><td>有效采集率 ≥85%-90%；阳性事件医生确认</td><td>个人心律档案、阳性清单、区域报表</td></tr>
+        <tr><td>HRV 恢复</td><td>NN 清洗、HRV 特征、个体基线</td><td>公开压力二分类 90%+；产品输出趋势不做诊断</td><td>恢复评分、压力负荷趋势、健康附页</td></tr>
+      </tbody>
+    </table>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>模块</th><th>报告项目</th></tr></thead>
+      <tbody>
+        <tr><td>基础统计</td><td>总监测时长、有效时长、总心搏数、平均/最高/最低心率</td></tr>
+        <tr><td>房颤/房扑</td><td>疑似发作次数、最长发作、总负荷、典型片段</td></tr>
+        <tr><td>早搏负荷</td><td>PAC/PVC 数量、负荷比例、成对/短阵、昼夜分布</td></tr>
+        <tr><td>心率事件</td><td>心动过缓、心动过速、长间歇、突发突止事件</td></tr>
+        <tr><td>传导风险</td><td>漏搏、长 RR、夜间低心率、可疑传导异常片段</td></tr>
+        <tr><td>缺血辅助</td><td>ST 趋势、症状事件关联、活动状态对照、可疑片段</td></tr>
+        <tr><td>QT 安全</td><td>QT/QTc 趋势、用药前后对比、不可判读率、异常片段提示</td></tr>
+        <tr><td>慢病随访</td><td>个人心律档案、异常事件摘要、阳性患者清单、区域质控报表</td></tr>
+        <tr><td>HRV 附页</td><td>SDNN、RMSSD、夜间恢复、压力负荷趋势</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sheet" id="evidence" data-page="15">
+    <div class="section-head">
+      <div>
+        <p class="label">Evidence & Reproducibility Summary</p>
+        <h2>用公开基准和真实世界数据建立可信算法证据</h2>
+      </div>
+      <p class="lead">正文只展示客户需要快速理解的验证框架。详细 SOTA、可复现数据集和算法实现应进入技术附录或白皮书。</p>
+    </div>
+    <div class="evidence-band">
+      <div class="evidence"><b>A 级：公开可复现</b><span>PhysioNet/CinC、MIT-BIH、Long-Term AF、PTB-XL、LUDB、QTDB 等公开数据集。</span></div>
+      <div class="evidence"><b>B 级：论文 SOTA 参考</b><span>大规模商业或医院数据训练模型，说明行业上限和技术可行性。</span></div>
+      <div class="evidence"><b>C 级：产品内部验证</b><span>自采贴片数据、医生双盲标注、外部医院验证，用于最终性能承诺。</span></div>
+    </div>
+    <div class="two-col">
+      <div class="panel"><h3>可展示的关键结论</h3><ul class="plain-list"><li>R 峰检测和 RR 间期分析可作为稳定底座。</li><li>PhysioNet/CinC 2017 可作为短时单导联 AF 分类基准。</li><li>MIT-BIH AF 和 Long-Term AF 可用于 AF burden 复现。</li><li>早搏分类需患者级拆分或 AAMI 标准。</li><li>ST、QT/QTc 和 HRV 更适合作趋势提示，并配置不可判读机制。</li><li>慢病项目验证应加入报告周转、阳性闭环和区域质控指标。</li></ul></div>
+      <div class="panel"><h3>不建议使用的表述</h3><ul class="plain-list"><li>算法自动诊断房颤，无需医生确认。</li><li>心电贴片可诊断精神压力、焦虑、抑郁。</li><li>单导联即可替代 12 导联 ECG 完成心肌缺血诊断。</li><li>公开论文结果即为本产品临床性能。</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="safety" data-page="16">
+    <div class="section-head">
+      <div>
+        <p class="label">Instructions & Safety</p>
+        <h2>医疗场景使用说明与安全注意事项</h2>
+      </div>
+      <p class="lead">适用于医疗机构、体检机构和项目现场使用。具体贴敷位置、佩戴时长、禁忌和清洁消毒流程，应以正式说明书和院内操作规范为准。</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>使用步骤</h3>
+        <ol>
+          <li>核对患者身份、适应场景和监测时长。</li>
+          <li>检查皮肤情况，避开破损、感染、皮疹和明显过敏区域。</li>
+          <li>清洁并擦干贴敷区域，必要时处理胸毛。</li>
+          <li>按说明书贴附心电贴片，确认设备启动和信号质量。</li>
+          <li>告知患者佩戴期间的活动、洗浴、睡眠和症状记录要求。</li>
+          <li>佩戴结束后上传数据，进行算法预分析和医生审核。</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>注意事项</h3>
+        <ul class="plain-list">
+          <li>急性胸痛、严重呼吸困难、晕厥进行中等急重症场景，应优先急诊处理。</li>
+          <li>产品不替代 12 导联 ECG、心肌酶、影像检查或医生临床判断。</li>
+          <li>单导联贴片对 ST 段缺血判断、P 波识别和复杂心律诊断存在局限。</li>
+          <li>长时程佩戴可能出现局部皮肤刺激，过敏或不适时应停止使用。</li>
+          <li>数据报告应由医生审核后作为临床参考。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><strong>合规声明：</strong>如产品以医疗器械形式上市，适用范围、禁忌症、警示信息和性能指标应以注册证、产品技术要求、说明书和标签为准。</div>
+  </section>
+
+  <section class="sheet" id="specs" data-page="17">
+    <div class="section-head">
+      <div>
+        <p class="label">Specification Matrix</p>
+        <h2>设备、贴片与系统规格矩阵</h2>
+      </div>
+      <p class="lead">将采集、佩戴、数据、平台和对接能力集中展示，便于医院和项目方快速完成初筛。</p>
+    </div>
+    <table>
+      <thead><tr><th>类别</th><th>参数项</th><th>建议规格</th></tr></thead>
+      <tbody>
+        <tr><td>ECG 采集</td><td>导联形式</td><td>单导联贴片式 ECG，可扩展多导联方案</td></tr>
+        <tr><td>ECG 采集</td><td>采样率</td><td>250 Hz / 500 Hz 可选</td></tr>
+        <tr><td>ECG 采集</td><td>分辨率</td><td>12 bit / 16 bit 可选</td></tr>
+        <tr><td>佩戴能力</td><td>监测时长</td><td>24 h / 72 h / 7 d / 14 d</td></tr>
+        <tr><td>佩戴能力</td><td>佩戴方式</td><td>胸前贴附，低负担连续监测</td></tr>
+        <tr><td>传感能力</td><td>辅助传感</td><td>三轴加速度、佩戴状态、电量状态</td></tr>
+        <tr><td>数据能力</td><td>存储方式</td><td>本地缓存、蓝牙同步、云端上传</td></tr>
+        <tr><td>平台能力</td><td>报告系统</td><td>自动预分析、医生审核、PDF/结构化报告</td></tr>
+        <tr><td>管理能力</td><td>后台</td><td>机构管理、患者管理、项目管理、质控统计</td></tr>
+        <tr><td>对接能力</td><td>系统接口</td><td>HIS/EMR/区域平台/API 对接可定制</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>贴片耗材特点：</strong>医用级皮肤接触材料，关注低致敏、持粘性和佩戴舒适度；支持一次性贴片、可回收主机 + 一次性电极耗材组合；支持批号追溯、有效期管理、包装定制和院内物资管理。</div>
+  </section>
+
+  <section class="sheet" id="program" data-page="18">
+    <div class="section-head">
+      <div>
+        <p class="label">Hospital & Government Program</p>
+        <h2>面向医院与卫健委的项目化交付能力</h2>
+      </div>
+      <p class="lead">系统可按单院部署、医联体部署、区域筛查项目和体检中心合作四类模式交付。</p>
+    </div>
+    <table>
+      <thead><tr><th>模式</th><th>适用客户</th><th>交付内容</th></tr></thead>
+      <tbody>
+        <tr><td>单院动态心电</td><td>三甲/二级医院心内科</td><td>贴片设备、分析平台、医生工作站、报告模板</td></tr>
+        <tr><td>区域心电中心</td><td>卫健委、医共体、医联体</td><td>基层采集、上级医院审核、区域质控后台</td></tr>
+        <tr><td>房颤筛查项目</td><td>卒中中心、老年健康项目</td><td>高危人群建档、批量筛查、阳性随访</td></tr>
+        <tr><td>体检中心合作</td><td>体检机构、商保渠道</td><td>心律风险增项、HRV 附页、复查转诊</td></tr>
+      </tbody>
+    </table>
+    <div class="rule"></div>
+    <div class="step-flow">
+      <div class="step"><b>需求确认</b><span>目标人群、场景、监测时长、报告责任方、医保/自费路径。</span></div>
+      <div class="step"><b>试点部署</b><span>设备投放、医护培训、报告模板确认、质控规则设置。</span></div>
+      <div class="step"><b>数据验证</b><span>采集成功率、有效时长、算法召回、医生审核耗时。</span></div>
+      <div class="step"><b>流程对接</b><span>院内开单、报告归档、区域平台或随访系统对接。</span></div>
+      <div class="step"><b>规模推广</b><span>按科室、院区、医共体或筛查项目扩大覆盖。</span></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="contact" data-page="19">
+    <div class="footer-contact">
+      <div>
+        <p class="label">Business Contact</p>
+        <h2>样机试用、临床试点与区域项目合作</h2>
+        <p class="lead">面向医院、卫健委、医联体、体检中心和慢病管理机构，提供样机试用、方案设计、试点部署、报告模板配置、平台对接和批量交付服务。</p>
+        <div class="scenario-grid">
+          <div class="scenario-card"><h3>产品演示</h3><p>贴片佩戴、数据上传、医生审核、报告生成。</p></div>
+          <div class="scenario-card"><h3>试点方案</h3><p>选择科室、患者类型、监测时长和评价指标。</p></div>
+          <div class="scenario-card"><h3>平台对接</h3><p>账号体系、机构架构、报告模板、API 接口。</p></div>
+          <div class="scenario-card"><h3>项目复盘</h3><p>采集质量、检出结果、审核效率和推广建议。</p></div>
+        </div>
+        <div class="callout"><strong>合规声明：</strong>本资料用于商务沟通和方案介绍。涉及医疗适应症、诊断结论、算法性能、医保支付、收费项目和临床证据的内容，应以正式注册资料、临床评价、检测报告、医院制度和当地政策为准。</div>
+      </div>
+      <div>
+        <div class="qr">ECG PATCH<span>合作二维码占位</span></div>
+        <div class="contact-list">
+          <div><strong>商务咨询：</strong>样机 / 报价 / 项目试点</div>
+          <div><strong>合作内容：</strong>贴片、平台、医生工作站</div>
+          <div><strong>交付支持：</strong>培训、对接、质控、复盘</div>
+          <div><strong>联系信息：</strong>以正式商务名片为准</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="appendix" data-page="A1">
+    <div class="section-head">
+      <div>
+        <p class="label">Appendix · Evidence Sources</p>
+        <h2>算法 SOTA 与可复现数据源</h2>
+      </div>
+      <p class="lead">附录用于技术白皮书或投标附件。正文彩页只保留验证体系摘要，避免把公开论文结果直接写成本产品承诺。</p>
+    </div>
+    <table>
+      <thead><tr><th>算法能力</th><th>代表论文/数据</th><th>可复现性</th><th>对产品的意义</th></tr></thead>
+      <tbody>
+        <tr><td>R 峰/QRS 检测</td><td>Pan-Tompkins；MIT-BIH Arrhythmia</td><td>高</td><td>支撑心率、RR、HRV、长间歇、房颤初筛</td></tr>
+        <tr><td>短时单导联 AF 分类</td><td>PhysioNet/CinC 2017</td><td>高</td><td>证明单导联房颤/其他节律/噪声分类可行</td></tr>
+        <tr><td>长程 AF 负荷</td><td>MIT-BIH AF、Long-Term AF</td><td>高</td><td>复现 AF 发作检测、AF burden、最长发作</td></tr>
+        <tr><td>传导/长间歇风险</td><td>MIT-BIH Arrhythmia、长程贴片自采数据</td><td>中高</td><td>验证长 RR、漏搏候选和夜间低心率事件</td></tr>
+        <tr><td>ST 趋势辅助</td><td>自采贴片数据 + 标准 12 导联对照</td><td>中</td><td>用于症状事件关联和趋势提示，不做强诊断</td></tr>
+        <tr><td>QT/QTc 风险提示</td><td>QTNet；LUDB；QTDB</td><td>中</td><td>药物安全随访扩展方向</td></tr>
+        <tr><td>慢病随访风险</td><td>区域项目自采数据、医生审核结果</td><td>中</td><td>验证阳性检出率、报告周转和闭环随访价值</td></tr>
+        <tr><td>HRV 压力识别</td><td>WESAD、SWELL-KW、SELF-CARE</td><td>中</td><td>健康管理附页，不作为医疗诊断</td></tr>
+      </tbody>
+    </table>
+    <ol class="source-list">
+      <li><a href="https://physionet.org/content/challenge-2017/1.0.0/">PhysioNet/CinC Challenge 2017</a>：短时单导联 AF 分类基准。</li>
+      <li><a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>：经典动态 ECG 标注数据。</li>
+      <li><a href="https://physionet.org/content/afdb/1.0.0/">MIT-BIH Atrial Fibrillation Database</a>：长程 AF 记录。</li>
+      <li><a href="https://physionet.org/content/ltafdb/1.0.0/">Long-Term AF Database</a>：长时程房颤负荷验证。</li>
+      <li><a href="https://physionet.org/content/challenge-2020/1.0.2/">PhysioNet/CinC Challenge 2020</a>：12 导联多标签 ECG 分类。</li>
+      <li><a href="https://arxiv.org/abs/1707.01836">Cardiologist-Level Arrhythmia Detection with CNNs</a>：单导联多心律分类参考。</li>
+      <li><a href="https://arxiv.org/abs/2002.10633">Adaptive QRS Detection for Ultra-Long-Term ECG</a>：超长程 ECG QRS 检测。</li>
+      <li><a href="https://arxiv.org/abs/2401.05378">QTNet</a>：单导联 ECG 检测 QT 延长。</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('.tabs a[href^="#"]'));
+  var sections=links.map(function(link){
+    var id=link.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  });
+  function setActive(link){
+    links.forEach(function(item){ item.classList.toggle('is-active',item===link); });
+  }
+  links.forEach(function(link){
+    link.addEventListener('click',function(){ setActive(link); });
+  });
+  var ticking=false;
+  function sync(){
+    ticking=false;
+    var marker=window.innerHeight*.32;
+    var best=0;
+    var distance=Infinity;
+    sections.forEach(function(section,index){
+      if(!section)return;
+      var rect=section.getBoundingClientRect();
+      if(rect.bottom<0 || rect.top>window.innerHeight)return;
+      var d=Math.abs(rect.top-marker);
+      if(rect.top<=marker && rect.bottom>=marker){
+        best=index;
+        distance=0;
+      }else if(d<distance){
+        best=index;
+        distance=d;
+      }
+    });
+    if(links[best])setActive(links[best]);
+  }
+  function requestSync(){
+    if(ticking)return;
+    ticking=true;
+    requestAnimationFrame(sync);
+  }
+  window.addEventListener('scroll',requestSync,{passive:true});
+  window.addEventListener('resize',requestSync);
+  sync();
+})();
+</script>
+</body>
+</html>
