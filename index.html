@@ -1,1594 +1,840 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>医疗级可穿戴心电贴片产品册</title>
-<meta name="description" content="面向医院、卫健委、医联体与体检中心的医疗级可穿戴心电贴片产品册">
-<style>
-:root{
-  --bg:oklch(92.5% .014 218);
-  --paper:oklch(99% .002 230);
-  --surface:oklch(96% .01 218);
-  --surface-2:oklch(91% .017 218);
-  --ink:oklch(23% .035 229);
-  --ink-soft:oklch(33% .034 229);
-  --muted:oklch(45% .025 229);
-  --rule:oklch(84% .022 218);
-  --rule-strong:oklch(74% .038 218);
-  --teal:oklch(42% .087 204);
-  --teal-deep:oklch(30% .074 204);
-  --teal-tint:oklch(93% .026 196);
-  --blue:oklch(40% .067 246);
-  --blue-tint:oklch(93% .023 246);
-  --red:oklch(43% .135 24);
-  --red-tint:oklch(94% .03 24);
-  --amber:oklch(53% .101 78);
-  --amber-tint:oklch(94% .035 78);
-  --green:oklch(43% .08 156);
-  --green-tint:oklch(93% .029 156);
-  --radius:8px;
-  --page-pad:clamp(28px,4.4vw,54px);
-  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --mono:"SF Mono","Roboto Mono","Cascadia Mono","Menlo",Consolas,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:linear-gradient(180deg,oklch(94% .011 218),var(--bg) 420px,oklch(89.5% .018 218));
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.66;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-::selection{background:oklch(80% .07 204 / .38)}
-a{color:inherit}
-main,section,div,article,header,nav,table,h2,h3,p,li,th,td,a,span,b{min-width:0}
-h2,h3,p,li,th,td,a,span,b{overflow-wrap:anywhere}
-button,input,textarea,select{font:inherit}
-.appbar{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:oklch(97.2% .006 218);
-  border-bottom:1px solid var(--rule);
-  padding:.7rem clamp(1rem,3vw,2rem) 0;
-}
-.brand{
-  display:flex;
-  align-items:baseline;
-  gap:.72rem;
-  margin-bottom:.55rem;
-  flex-wrap:wrap;
-}
-.brand-mark{
-  width:.58rem;
-  height:.58rem;
-  border-radius:2px;
-  background:var(--teal);
-  transform:translateY(-.05em);
-}
-.brand h1{
-  margin:0;
-  color:var(--ink);
-  font-size:clamp(1rem,2.2vw,1.24rem);
-  line-height:1.2;
-  font-weight:800;
-  letter-spacing:-.01em;
-}
-.brand-note{
-  margin-left:auto;
-  color:var(--red);
-  font-size:.72rem;
-  font-weight:700;
-}
-.tabs{
-  display:flex;
-  gap:.18rem;
-  overflow-x:auto;
-  scrollbar-width:thin;
-  padding-bottom:0;
-}
-.tab{
-  flex:0 0 auto;
-  display:flex;
-  flex-direction:column;
-  gap:.08rem;
-  padding:.52rem .68rem;
-  border:1px solid transparent;
-  border-radius:8px 8px 0 0;
-  color:var(--muted);
-  text-decoration:none;
-  line-height:1.3;
-  min-width:96px;
-}
-.tab strong{
-  color:inherit;
-  font-size:.84rem;
-  font-weight:700;
-}
-.tab span{
-  color:var(--muted);
-  font-size:.7rem;
-}
-.tab:hover,
-.tab:focus-visible,
-.tab.is-active{
-  background:var(--paper);
-  color:var(--teal-deep);
-  border-color:var(--rule);
-}
-.tab.is-active span{color:var(--teal)}
-.catalog{
-  max-width:1240px;
-  margin:0 auto;
-  padding:24px clamp(14px,2.4vw,28px) 72px;
-}
-.sheet{
-  min-height:780px;
-  background:linear-gradient(180deg,var(--paper),oklch(98.6% .004 220));
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:var(--page-pad);
-  margin:0 0 24px;
-  position:relative;
-  overflow:hidden;
-  scroll-margin-top:118px;
-  box-shadow:0 2px 8px oklch(28% .03 229 / .06);
-}
-.sheet::after{
-  content:attr(data-page);
-  position:absolute;
-  right:24px;
-  bottom:18px;
-  color:oklch(58% .018 229);
-  font-family:var(--mono);
-  font-size:.78rem;
-  font-variant-numeric:tabular-nums;
-}
-.sheet:target{
-  border-color:oklch(69% .065 204);
-  outline:3px solid oklch(80% .055 204 / .24);
-}
-.section-head{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(280px,430px);
-  gap:clamp(24px,3.4vw,44px);
-  align-items:end;
-  padding-bottom:20px;
-  margin-bottom:30px;
-  border-bottom:1px solid var(--rule);
-}
-.label{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin:0 0 12px;
-  color:var(--teal-deep);
-  font-size:.86rem;
-  font-weight:750;
-}
-.label::before{
-  content:"";
-  width:8px;
-  height:8px;
-  border-radius:2px;
-  background:var(--teal);
-}
-h2,h3,p{margin-top:0}
-h2{
-  margin-bottom:0;
-  max-width:760px;
-  color:var(--ink);
-  font-size:clamp(1.55rem,2.8vw,2.55rem);
-  line-height:1.12;
-  font-weight:850;
-  letter-spacing:-.02em;
-  text-wrap:balance;
-}
-h3{
-  margin-bottom:9px;
-  color:var(--ink);
-  font-size:1.08rem;
-  line-height:1.35;
-  font-weight:820;
-  text-wrap:balance;
-}
-.lead{
-  max-width:780px;
-  color:var(--ink-soft);
-  font-size:1.08rem;
-  line-height:1.76;
-  text-wrap:pretty;
-}
-.muted{color:var(--muted)}
-.rule{
-  height:1px;
-  background:var(--rule);
-  margin:28px 0;
-}
-.cover-grid{
-  display:grid;
-  grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
-  gap:clamp(30px,3.8vw,46px);
-  align-items:center;
-  min-height:620px;
-}
-.cover-title{
-  margin:0 0 24px;
-  max-width:790px;
-  font-size:clamp(2.25rem,4.4vw,4rem);
-  line-height:1.04;
-  letter-spacing:-.025em;
-  font-weight:880;
-  text-wrap:balance;
-}
-.cover-title br{display:block}
-.cover-brief{
-  display:grid;
-  gap:0;
-  max-width:680px;
-  margin-top:30px;
-  border-top:1px solid var(--rule);
-}
-.cover-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:22px;
-}
-.cover-tags span{
-  display:inline-flex;
-  align-items:center;
-  min-height:30px;
-  padding:4px 10px;
-  border:1px solid oklch(77% .04 204);
-  border-radius:6px;
-  background:oklch(95% .02 198);
-  color:var(--teal-deep);
-  font-size:.82rem;
-  font-weight:800;
-}
-.brief-row{
-  display:grid;
-  grid-template-columns:128px minmax(0,1fr);
-  gap:16px;
-  padding:14px 0;
-  border-bottom:1px solid var(--rule);
-}
-.brief-row b{color:var(--teal-deep)}
-.brief-row span{color:var(--ink-soft)}
-.visual-panel{
-  position:relative;
-  min-height:500px;
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  background:
-    linear-gradient(135deg,oklch(98.5% .006 220),oklch(92.8% .025 204));
-  overflow:hidden;
-}
-.visual-panel::before{
-  content:"";
-  position:absolute;
-  inset:28px;
-  border:1px solid oklch(77% .04 204 / .62);
-  border-radius:6px;
-}
-.hero-visual{display:grid;place-items:center}
-.patch-device{
-  position:relative;
-  width:min(380px,86%);
-  height:310px;
-  z-index:1;
-}
-.patch-body{
-  position:absolute;
-  left:50%;
-  top:60px;
-  width:280px;
-  height:126px;
-  transform:translateX(-50%) rotate(-5deg);
-  border-radius:64px;
-  background:var(--paper);
-  border:1px solid oklch(78% .023 218);
-}
-.patch-body::before{
-  content:"";
-  position:absolute;
-  inset:22px;
-  border-radius:44px;
-  border:2px solid oklch(66% .069 204 / .55);
-}
-.patch-body::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:46px;
-  height:46px;
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  background:linear-gradient(145deg,oklch(94% .01 218),white);
-  border:1px solid oklch(72% .026 218);
-}
-.module{
-  position:absolute;
-  right:8px;
-  bottom:24px;
-  width:148px;
-  height:210px;
-  border-radius:18px;
-  background:linear-gradient(160deg,oklch(26% .032 229),oklch(17% .025 229));
-}
-.module-screen{
-  position:absolute;
-  left:18px;
-  right:18px;
-  top:18px;
-  height:94px;
-  border-radius:12px;
-  background:oklch(13% .021 229);
-  border:1px solid oklch(80% .01 229 / .28);
-}
-.module-screen svg{
-  position:absolute;
-  inset:16px 10px;
-  width:calc(100% - 20px);
-  height:52px;
-}
-.module small{
-  position:absolute;
-  left:18px;
-  right:18px;
-  bottom:28px;
-  color:oklch(92% .012 204);
-  font-family:var(--mono);
-  font-size:.8rem;
-  font-weight:800;
-  text-align:center;
-}
-.report-card{
-  position:absolute;
-  left:18px;
-  bottom:34px;
-  width:205px;
-  min-height:152px;
-  border-radius:8px;
-  border:1px solid var(--rule);
-  background:white;
-  padding:16px;
-}
-.report-card b{
-  display:block;
-  color:var(--teal-deep);
-  margin-bottom:12px;
-}
-.report-line{
-  height:8px;
-  border-radius:99px;
-  background:var(--surface-2);
-  margin:9px 0;
-}
-.report-line:nth-child(3){width:72%;background:var(--teal-tint)}
-.report-line:nth-child(4){width:88%}
-.report-line:nth-child(5){width:56%;background:var(--red-tint)}
-.signal-card,
-.quality-card{
-  position:absolute;
-  z-index:2;
-  border:1px solid var(--rule);
-  border-radius:8px;
-  background:oklch(99% .002 230 / .96);
-  padding:12px;
-}
-.signal-card{
-  left:24px;
-  top:24px;
-  width:202px;
-}
-.signal-card b,
-.quality-card b{
-  display:block;
-  color:var(--teal-deep);
-  font-size:.78rem;
-  margin-bottom:3px;
-}
-.signal-card span,
-.quality-card span{
-  color:var(--muted);
-  font-size:.74rem;
-  font-weight:700;
-}
-.signal-card svg{
-  display:block;
-  width:100%;
-  height:46px;
-  margin-top:6px;
-}
-.quality-card{
-  right:24px;
-  bottom:24px;
-  width:156px;
-}
-.quality-meter{
-  height:8px;
-  border-radius:999px;
-  background:var(--surface-2);
-  margin-top:10px;
-  overflow:hidden;
-}
-.quality-meter::before{
-  content:"";
-  display:block;
-  width:92%;
-  height:100%;
-  border-radius:inherit;
-  background:var(--teal);
-}
-.stat-strip{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-  margin-top:30px;
-}
-.stat{
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  background:var(--surface);
-  padding:15px;
-}
-.stat b{
-  display:block;
-  color:var(--teal-deep);
-  font-size:1rem;
-}
-.stat span{
-  display:block;
-  color:var(--muted);
-  font-size:.82rem;
-  margin-top:3px;
-}
-.path-table,
-table{
-  width:100%;
-  border-collapse:separate;
-  border-spacing:0;
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  overflow:hidden;
-  table-layout:fixed;
-  font-size:.92rem;
-}
-th,td{
-  border-bottom:1px solid var(--rule);
-  padding:10px 12px;
-  text-align:left;
-  vertical-align:top;
-}
-th{
-  background:oklch(91.5% .018 218);
-  color:var(--ink);
-  font-weight:800;
-}
-td{color:var(--ink-soft)}
-tbody tr:last-child td{border-bottom:0}
-.scenario-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-.scenario-card{
-  display:flex;
-  flex-direction:column;
-  text-decoration:none;
-  color:inherit;
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:18px;
-  background:white;
-  min-height:172px;
-}
-.scenario-card:hover,
-.scenario-card:focus-visible{
-  border-color:var(--teal);
-  outline:2px solid oklch(80% .055 204 / .18);
-  outline-offset:2px;
-}
-.scenario-card[data-tone="red"]{background:linear-gradient(180deg,var(--red-tint),white 72%)}
-.scenario-card[data-tone="teal"]{background:linear-gradient(180deg,var(--teal-tint),white 72%)}
-.scenario-card[data-tone="blue"]{background:linear-gradient(180deg,var(--blue-tint),white 72%)}
-.scenario-card[data-tone="amber"]{background:linear-gradient(180deg,var(--amber-tint),white 72%)}
-.scenario-card[data-tone="red"]{--tone:var(--red)}
-.scenario-card[data-tone="teal"]{--tone:var(--teal)}
-.scenario-card[data-tone="blue"]{--tone:var(--blue)}
-.scenario-card[data-tone="amber"]{--tone:var(--amber)}
-.scenario-card h3{
-  display:flex;
-  align-items:flex-start;
-  gap:9px;
-}
-.scenario-card h3::before{
-  content:"";
-  flex:0 0 auto;
-  width:9px;
-  height:9px;
-  margin-top:.42em;
-  border-radius:50%;
-  background:var(--tone,var(--teal));
-}
-.scenario-card p{
-  color:var(--ink-soft);
-  font-size:.92rem;
-  margin-bottom:0;
-}
-.chip-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:auto;
-  padding-top:14px;
-}
-.chip{
-  display:inline-flex;
-  align-items:center;
-  min-height:28px;
-  padding:3px 9px;
-  border:1px solid var(--rule);
-  border-radius:999px;
-  background:white;
-  color:var(--ink-soft);
-  font-size:.78rem;
-  font-weight:700;
-}
-.application-page{
-  display:grid;
-  grid-template-columns:minmax(290px,.68fr) minmax(0,1.32fr);
-  gap:clamp(34px,4vw,52px);
-  align-items:start;
-}
-.app-visual{
-  position:sticky;
-  top:132px;
-  min-height:560px;
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  background:linear-gradient(180deg,oklch(95.8% .013 218),white);
-  overflow:hidden;
-  display:grid;
-  place-items:center;
-}
-.app-visual::after{
-  content:"ECG · CLOUD · REVIEW";
-  position:absolute;
-  top:18px;
-  right:18px;
-  color:var(--muted);
-  font-size:.68rem;
-  font-weight:850;
-}
-.torso{
-  position:relative;
-  width:210px;
-  height:390px;
-  border:2px solid oklch(43% .03 229 / .28);
-  border-radius:105px 105px 64px 64px;
-}
-.torso::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:-92px;
-  width:78px;
-  height:78px;
-  transform:translateX(-50%);
-  border:2px solid oklch(43% .03 229 / .28);
-  border-radius:50%;
-}
-.chest-patch{
-  position:absolute;
-  left:50%;
-  top:38%;
-  width:116px;
-  height:54px;
-  transform:translate(-50%,-50%) rotate(-8deg);
-  border-radius:32px;
-  border:2px solid var(--teal);
-  background:white;
-}
-.chest-patch::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:18px;
-  height:18px;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  background:var(--teal);
-}
-.app-badge{
-  position:absolute;
-  left:24px;
-  right:24px;
-  bottom:24px;
-  border:1px solid var(--rule);
-  border-radius:8px;
-  background:oklch(99% .002 230 / .97);
-  padding:15px;
-}
-.app-badge b{display:block;color:var(--teal-deep);margin-bottom:4px}
-.app-badge span{color:var(--muted);font-size:.88rem}
-.info-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:14px;
-  margin-top:22px;
-}
-.application-page .info-grid{
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  align-items:stretch;
-}
-.application-page .info-card{
-  grid-column:span 3;
-}
-.application-page .info-card.algo-card{
-  grid-column:span 2;
-}
-.info-card{
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:18px;
-  background:white;
-  min-height:138px;
-}
-.info-card.algo-card{
-  background:linear-gradient(180deg,oklch(92.8% .031 196),oklch(97.5% .01 196));
-  border-color:oklch(76% .046 204);
-}
-.info-card.algo-card p strong{
-  color:var(--teal-deep);
-  font-weight:850;
-}
-.info-card.algo-card h3{color:var(--teal-deep)}
-.info-card h3{
-  color:var(--teal-deep);
-  font-size:.98rem;
-  margin-bottom:10px;
-}
-.info-card p:last-child{margin-bottom:0}
-.info-card p,
-.info-card li{
-  color:var(--ink-soft);
-  font-size:.92rem;
-}
-.info-card ul{
-  margin:0;
-  padding:0;
-  list-style:none;
-}
-.info-card li{
-  position:relative;
-  padding-left:14px;
-  margin:7px 0;
-}
-.info-card li::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:.72em;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--teal);
-}
-.plain-list{
-  list-style:none;
-  margin:0;
-  padding:0;
-}
-.plain-list li{
-  position:relative;
-  margin:8px 0;
-  padding-left:14px;
-  color:var(--ink-soft);
-  font-size:.93rem;
-}
-.plain-list li::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:.72em;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--teal);
-}
-.app-titlebar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  align-items:center;
-  margin-bottom:10px;
-}
-.tag{
-  display:inline-flex;
-  align-items:center;
-  min-height:28px;
-  padding:3px 9px;
-  border-radius:5px;
-  background:var(--teal-deep);
-  color:white;
-  font-size:.78rem;
-  font-weight:800;
-}
-.tag.red{background:var(--red)}
-.tag.blue{background:var(--blue)}
-.tag.amber{background:var(--amber);color:oklch(19% .024 78)}
-.tag.green{background:var(--green)}
-.code{
-  color:var(--muted);
-  font-family:var(--mono);
-  font-weight:800;
-  font-size:.82rem;
-}
-.two-col{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-}
-.panel{
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  background:white;
-  padding:24px;
-}
-.panel p{color:var(--ink-soft)}
-.step-flow{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:10px;
-}
-.step{
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  background:white;
-  padding:15px;
-  min-height:128px;
-}
-.step b{
-  display:block;
-  color:var(--teal-deep);
-  font-variant-numeric:tabular-nums;
-  margin-bottom:8px;
-}
-.step span{color:var(--ink-soft);font-size:.9rem}
-.stack{
-  display:grid;
-  gap:9px;
-}
-.layer{
-  display:grid;
-  grid-template-columns:132px minmax(0,1fr);
-  gap:16px;
-  align-items:center;
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  background:white;
-  padding:12px 16px;
-}
-.layer b{color:var(--teal-deep)}
-.layer span{color:var(--ink-soft)}
-.evidence-band{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin:20px 0;
-}
-.evidence{
-  border:1px solid var(--rule);
-  border-radius:var(--radius);
-  padding:18px;
-  background:white;
-}
-.evidence b{display:block;color:var(--teal-deep);font-size:1.04rem;margin-bottom:8px}
-.evidence span{color:var(--ink-soft);font-size:.92rem}
-.callout{
-  border:1px solid oklch(78% .075 78);
-  border-radius:var(--radius);
-  background:var(--amber-tint);
-  color:oklch(31% .062 78);
-  padding:17px;
-  margin-top:20px;
-}
-.callout strong{color:oklch(25% .069 78)}
-.footer-contact{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 260px;
-  gap:36px;
-  align-items:end;
-  min-height:520px;
-}
-.qr{
-  width:188px;
-  height:188px;
-  border:1px solid var(--rule);
-  border-radius:8px;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  color:var(--teal-deep);
-  font-weight:850;
-  background:white;
-}
-.qr span{display:block;color:var(--muted);font-size:.78rem;margin-top:8px;font-weight:700}
-.contact-list{
-  margin-top:18px;
-  color:var(--ink-soft);
-  font-size:.94rem;
-}
-.contact-list div{
-  padding:9px 0;
-  border-bottom:1px solid var(--rule);
-}
-.source-list{
-  columns:2 320px;
-  column-gap:30px;
-  margin:18px 0 0;
-  padding-left:18px;
-}
-.source-list li{
-  break-inside:avoid;
-  color:var(--ink-soft);
-  margin:8px 0;
-}
-.source-list a{color:var(--teal-deep);font-weight:700}
-@media (max-width:960px){
-  .cover-grid,
-  .section-head,
-  .application-page,
-  .two-col,
-  .footer-contact{
-    grid-template-columns:1fr;
-  }
-  .app-visual{position:relative;top:auto;min-height:420px}
-  .evidence-band{grid-template-columns:1fr}
-  .scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .visual-panel{min-height:420px}
-  .sheet{min-height:auto}
-}
-@media (max-width:640px){
-  body{font-size:15px}
-  .appbar{width:100%;max-width:100%;overflow:hidden;padding:.58rem .9rem 0}
-  .brand-note{display:none}
-  .brand h1{font-size:.98rem}
-  .tabs{max-width:100%}
-  .tab{min-width:92px;padding:.55rem .62rem}
-  .tab span{display:none}
-  .catalog{width:100%;max-width:100%;padding:14px 10px 48px}
-  .sheet{width:100%;max-width:100%;padding:24px 22px}
-  .cover-grid,
-  .section-head,
-  .application-page,
-  .two-col,
-  .scenario-grid,
-  .info-grid,
-  .application-page .info-grid,
-  .step-flow,
-  .evidence-band,
-  .visual-panel,
-  .cover-brief{width:100%;max-width:100%}
-  .lead,
-  .brief-row span,
-  .brief-row b,
-  .label,
-  .panel p,
-  .info-card p,
-  .scenario-card p,
-  .cover-tags{max-width:min(100%, 19.5rem)}
-  h2,h3{max-width:min(100%, 20.5rem)}
-  .cover-title{
-    font-size:clamp(1.8rem,9.8vw,2.5rem);
-    line-height:1.12;
-  }
-  .cover-title br{display:none}
-  .scenario-grid{grid-template-columns:1fr}
-  .application-page .info-grid{grid-template-columns:1fr}
-  .application-page .info-card,
-  .application-page .info-card.algo-card{grid-column:auto}
-  .brief-row{grid-template-columns:1fr;gap:5px}
-  .stat-strip{grid-template-columns:1fr}
-  .layer{grid-template-columns:1fr;gap:5px}
-  table{display:block;overflow-x:auto}
-  th,td{padding:9px 8px;font-size:.86rem;min-width:110px}
-}
-@media print{
-  body{background:white}
-  .appbar{display:none}
-  .catalog{max-width:none;padding:0}
-  .sheet{
-    min-height:100vh;
-    border:0;
-    border-radius:0;
-    margin:0;
-    page-break-after:always;
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="元心电多场景连续监测解决方案：连续 ECG、多模态感知、云端智能分析与医生审核报告。">
+  <title>元心电｜多场景连续监测解决方案</title>
+  <link rel="stylesheet" href="visual-system.css">
+  <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
-<header class="appbar">
-  <div class="brand">
-    <span class="brand-mark" aria-hidden="true"></span>
-    <h1>医疗级可穿戴心电贴片产品册</h1>
-    <span class="brand-note">医院 / 卫健委 / 区域心电中心</span>
-  </div>
-  <nav class="tabs" aria-label="产品册目录">
-    <a class="tab is-active" href="#cover"><strong>封面</strong><span>系统定位</span></a>
-    <a class="tab" href="#value"><strong>价值</strong><span>医保场景</span></a>
-    <a class="tab" href="#matrix"><strong>矩阵</strong><span>临床应用</span></a>
-    <a class="tab" href="#af"><strong>房颤</strong><span>负荷筛查</span></a>
-    <a class="tab" href="#premature"><strong>早搏</strong><span>负荷分析</span></a>
-    <a class="tab" href="#rhythm"><strong>心率</strong><span>长间歇</span></a>
-    <a class="tab" href="#conduction"><strong>传导</strong><span>病窦风险</span></a>
-    <a class="tab" href="#ischemia"><strong>缺血</strong><span>ST 趋势</span></a>
-    <a class="tab" href="#qt"><strong>QT</strong><span>药物安全</span></a>
-    <a class="tab" href="#chronic"><strong>慢病</strong><span>随访筛查</span></a>
-    <a class="tab" href="#hrv"><strong>HRV</strong><span>恢复评估</span></a>
-    <a class="tab" href="#product"><strong>产品</strong><span>MEP-7</span></a>
-    <a class="tab" href="#workflow"><strong>流程</strong><span>医生审核</span></a>
-    <a class="tab" href="#algorithm"><strong>算法</strong><span>报告能力</span></a>
-    <a class="tab" href="#evidence"><strong>验证</strong><span>公开基准</span></a>
-    <a class="tab" href="#safety"><strong>安全</strong><span>使用说明</span></a>
-    <a class="tab" href="#specs"><strong>规格</strong><span>参数矩阵</span></a>
-    <a class="tab" href="#program"><strong>项目</strong><span>合作交付</span></a>
-    <a class="tab" href="#contact"><strong>商务</strong><span>试点交付</span></a>
-    <a class="tab" href="#appendix"><strong>附录</strong><span>SOTA 数据</span></a>
-  </nav>
-</header>
+  <a class="skip-link" href="#cover">跳到正文</a>
 
-<main class="catalog">
-  <section class="sheet" id="cover" data-page="01">
-    <div class="cover-grid">
-      <div>
-        <p class="label">产品型录 · Wearable ECG Patch System</p>
-        <h2 class="cover-title">医疗级可穿戴<br>心电贴片监测系统</h2>
-        <p class="lead">面向心律失常筛查、动态心电监测、慢病随访和区域心电管理场景，提供“贴片采集 + 云端分析 + 医生审核 + 结构化报告”的一体化解决方案。</p>
-        <div class="cover-tags" aria-label="核心能力">
-          <span>动态心电报告</span>
-          <span>医生审核闭环</span>
-          <span>区域筛查质控</span>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" href="#cover" aria-label="返回封面">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>元心电</strong><span>META ECG SYSTEM</span></span>
+      </a>
+      <nav class="chapter-tabs" aria-label="产品册章节">
+        <button class="chapter-tab is-active" type="button" data-group="overview">产品总览</button>
+        <button class="chapter-tab" type="button" data-group="scenes">应用场景</button>
+        <button class="chapter-tab" type="button" data-group="algorithms">算法能力</button>
+        <button class="chapter-tab" type="button" data-group="delivery">产品交付</button>
+      </nav>
+      <a class="materials-hub-link" href="materials.html#hub">产品资料</a>
+      <button class="scene-index-toggle" id="sceneIndexToggle" type="button" aria-haspopup="dialog" aria-controls="sceneIndexDialog" aria-expanded="false">
+        <span>8</span> 场景索引
+      </button>
+      <a class="header-action" href="#contact">申请场景演示</a>
+    </div>
+    <nav class="subnav" aria-label="页面目录">
+      <span class="subnav-label">本章</span>
+      <a class="nav-link is-active" data-nav-group="overview" href="#cover">封面</a>
+      <a class="nav-link" data-nav-group="overview" href="#architecture">产品架构</a>
+      <a class="nav-link" data-nav-group="overview" href="#scene-map">场景地图</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-outpatient" hidden>01 门诊观察</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-screening" hidden>02 区域筛查</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-followup" hidden>03 术后随访</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-sleep" hidden>04 睡眠监测</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-mental" hidden>05 精神心理</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-altitude" hidden>06 高原适应</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-rehab" hidden>07 运动康复</a>
+      <a class="nav-link" data-nav-group="scenes" href="#scene-dialysis" hidden>08 透析慢病</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#algorithm-base" hidden>算法底座</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#af" hidden>房颤/房扑</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#premature" hidden>房早/室早</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#rhythm" hidden>节律事件</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#qt" hidden>ST / QT</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#hrv" hidden>自主神经</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#fusion" hidden>多模态融合</a>
+      <a class="nav-link" data-nav-group="algorithms" href="#validation" hidden>验证体系</a>
+      <a class="nav-link" data-nav-group="delivery" href="#product" hidden>产品组合</a>
+      <a class="nav-link" data-nav-group="delivery" href="#workflow" hidden>交付流程</a>
+      <a class="nav-link" data-nav-group="delivery" href="#deployment" hidden>部署方式</a>
+      <a class="nav-link" data-nav-group="delivery" href="#safety" hidden>安全合规</a>
+      <a class="nav-link" data-nav-group="delivery" href="#contact" hidden>联系我们</a>
+    </nav>
+    <div class="reading-progress" aria-hidden="true"><i id="readingProgress"></i></div>
+  </header>
+
+  <dialog class="scene-index-dialog" id="sceneIndexDialog" aria-labelledby="sceneIndexTitle">
+    <div class="dialog-head">
+      <div><span>QUICK ACCESS</span><h2 id="sceneIndexTitle">八大产品场景</h2></div>
+      <button class="dialog-close" id="sceneIndexClose" type="button" aria-label="关闭场景索引">×</button>
+    </div>
+    <p class="dialog-intro">选择一个场景，直接进入该产品方案的第一页。</p>
+    <nav class="scene-index-grid" aria-label="八大产品场景快速索引">
+      <a href="#scene-outpatient" data-scene-link="outpatient"><b>01</b><span><strong>门诊症状捕捉</strong><small>症状与节律关联</small></span></a>
+      <a href="#scene-screening" data-scene-link="screening"><b>02</b><span><strong>区域心律筛查</strong><small>基层采集 / 专家复核</small></span></a>
+      <a href="#scene-followup" data-scene-link="followup"><b>03</b><span><strong>术后与用药随访</strong><small>院外连续观察</small></span></a>
+      <a href="#scene-sleep" data-scene-link="sleep"><b>04</b><span><strong>睡眠质量监测</strong><small>夜间多模态趋势</small></span></a>
+      <a href="#scene-mental" data-scene-link="mental"><b>05</b><span><strong>精神心理辅助筛查</strong><small>自主神经与用药安全</small></span></a>
+      <a href="#scene-altitude" data-scene-link="altitude"><b>06</b><span><strong>高原适应早筛</strong><small>基线至适应轨迹</small></span></a>
+      <a href="#scene-rehab" data-scene-link="rehab"><b>07</b><span><strong>运动与心脏康复</strong><small>训练 / 响应 / 恢复</small></span></a>
+      <a href="#scene-dialysis" data-scene-link="dialysis"><b>08</b><span><strong>透析与高危慢病</strong><small>关键治疗窗口</small></span></a>
+    </nav>
+    <a class="dialog-materials-link" href="materials.html#hub"><strong>进入产品资料中心</strong><span>查看八套详细方案与八份样例报告 →</span></a>
+  </dialog>
+
+  <nav class="page-controls" aria-label="产品册翻页">
+    <button id="prevPage" type="button" aria-label="上一页">←</button>
+    <button class="page-index-button" id="pageIndexButton" type="button" aria-label="打开全册目录，当前第 1 页" aria-haspopup="dialog" aria-controls="catalogIndexDialog" aria-expanded="false"><span class="page-menu-mark" aria-hidden="true">▦</span><span class="page-index-count"><span id="currentPage">01</span><i id="pageDivider">/</i><span id="pageTotal">28</span></span><strong id="currentPageTitle">封面</strong></button>
+    <button id="nextPage" type="button" aria-label="下一页">→</button>
+  </nav>
+
+  <div class="sr-only" id="pageStatus" aria-live="polite"></div>
+
+  <main class="catalog" id="catalogMain" tabindex="-1">
+    <section class="sheet sheet-dark" id="cover" data-group="overview">
+      <span class="folio">01 / 28</span>
+      <div class="section-head">Meta ECG · Multi-scenario Monitoring</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="kicker cyan">一套底座 · 八种场景</span>
+          <h1 class="display">从一张心电图，<br>到一段<em>真实生活</em></h1>
+          <p class="lede">连续 ECG × 多模态感知 × 云端智能分析 × 医生审核报告</p>
+          <div class="hero-meta">
+            <span class="pill">医院专科</span><span class="pill">区域筛查</span><span class="pill">睡眠中心</span>
+            <span class="pill">精神心理</span><span class="pill">高原医学</span><span class="pill">运动康复</span>
+          </div>
         </div>
-        <div class="cover-brief">
-          <div class="brief-row"><b>产品主线</b><span>医疗级心电贴片、动态心电分析平台、医生工作站、区域筛查管理后台、HRV 健康评估模块。</span></div>
-          <div class="brief-row"><b>面向客户</b><span>医院、医联体/医共体、区域心电中心、卫健委项目、体检中心、慢病管理机构。</span></div>
-          <div class="brief-row"><b>系统交付</b><span>贴片设备、移动端、云平台、医生审核端、管理后台和项目质控报表。</span></div>
+        <div class="cover-visual" aria-hidden="true">
+          <div class="orbit"></div><div class="orbit o2"></div>
+          <div class="patch-device"></div>
+          <span class="orbit-label l1">SLEEP</span><span class="orbit-label l2">ALTITUDE</span>
+          <span class="orbit-label l3">RECOVERY</span><span class="orbit-label l4">RHYTHM</span>
+          <svg class="pulse-line" viewBox="0 0 600 70"><path d="M0 40h105l14-4 10 4h45l8-15 12 30 12-47 13 49 11-17h42l12-6 12 6h70l14-3 12 3h148" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
         </div>
       </div>
-      <div class="visual-panel hero-visual" aria-label="心电贴片、采集模块和报告界面示意">
-        <div class="signal-card" aria-hidden="true">
-          <b>实时信号质量</b>
-          <span>SQI 92% · 有效片段充足</span>
-          <svg viewBox="0 0 180 48">
-            <polyline points="0,26 24,26 30,18 36,34 43,8 52,26 78,26 84,20 90,31 97,26 124,26 130,16 138,36 146,26 180,26" fill="none" stroke="oklch(42% .087 204)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="footer-line"><span>元心电多场景连续监测解决方案</span><span>PRODUCT CATALOG · 2026</span></div>
+    </section>
+
+    <section class="sheet sheet-cyan" id="architecture" data-group="overview">
+      <span class="folio">02 / 28</span>
+      <div class="section-head">Product Architecture</div>
+      <h2 class="headline">一套基础设施，<br>按场景组合成不同产品</h2>
+      <p class="lede">以连续 ECG 为统一时间轴，灵活叠加血氧、PPG、体动、体位和呼吸模块；从轻量采集到医生报告，形成完整交付。</p>
+      <div class="architecture">
+        <article class="arch-col" data-index="01 · SENSE">
+          <h3>连续采集</h3><p>把院内的一次检查延伸到真实生活，持续记录关键时段。</p>
+          <div class="chip-stack"><span class="chip">ECG</span><span class="chip">体动</span><span class="chip">事件标记</span><span class="chip">本地存储</span><span class="chip">BLE</span></div>
+        </article>
+        <article class="arch-col featured" data-index="02 · UNDERSTAND">
+          <h3>智能分析</h3><p>自动整理长时数据，聚焦医生最需要查看的趋势、事件和片段。</p>
+          <div class="chip-stack"><span class="chip">信号质量</span><span class="chip">节律事件</span><span class="chip">AF 负荷</span><span class="chip">HRV</span><span class="chip">多模态融合</span></div>
+        </article>
+        <article class="arch-col" data-index="03 · DELIVER">
+          <h3>产品交付</h3><p>同一平台覆盖单院科室、多中心项目和区域健康管理。</p>
+          <div class="chip-stack"><span class="chip">医生工作台</span><span class="chip">专项报告</span><span class="chip">队列管理</span><span class="chip">数据导出</span><span class="chip">API</span></div>
+        </article>
+      </div>
+      <div class="benefit">标准化硬件底座，场景化软件交付；一次部署，持续扩展。</div>
+    </section>
+
+    <section class="sheet" id="scene-map" data-group="overview">
+      <span class="folio">03 / 28</span>
+      <div class="section-head">Eight Productized Scenarios</div>
+      <h2 class="headline">不是八种设备，<br>而是八种产品化解决方案</h2>
+      <p class="lede">面向不同科室与项目目标，预配置采集组合、分析流程、报告模板和运营指标。</p>
+      <div class="scene-map">
+        <a class="scene-tile" href="#scene-outpatient"><span class="num">SCENE 01</span><h3>门诊症状捕捉</h3><p>让偶发症状有迹可循</p><i>01</i></a>
+        <a class="scene-tile" href="#scene-screening"><span class="num">SCENE 02</span><h3>区域心律筛查</h3><p>基层采集，专家复核</p><i>02</i></a>
+        <a class="scene-tile" href="#scene-followup"><span class="num">SCENE 03</span><h3>术后与用药随访</h3><p>把观察窗口带回家</p><i>03</i></a>
+        <a class="scene-tile" href="#scene-sleep"><span class="num">SCENE 04</span><h3>睡眠质量监测</h3><p>看见一夜如何恢复</p><i>04</i></a>
+        <a class="scene-tile" href="#scene-mental"><span class="num">SCENE 05</span><h3>精神心理辅助筛查</h3><p>连续生理画像与用药安全</p><i>05</i></a>
+        <a class="scene-tile" href="#scene-altitude"><span class="num">SCENE 06</span><h3>高原适应早筛</h3><p>从平原基线到适应轨迹</p><i>06</i></a>
+        <a class="scene-tile" href="#scene-rehab"><span class="num">SCENE 07</span><h3>运动与心脏康复</h3><p>训练、响应与恢复闭环</p><i>07</i></a>
+        <a class="scene-tile" href="#scene-dialysis"><span class="num">SCENE 08</span><h3>透析与高危慢病</h3><p>聚焦关键治疗窗口</p><i>08</i></a>
+      </div>
+    </section>
+
+    <section class="sheet sheet-cyan" id="scene-outpatient" data-group="scenes" data-scene="outpatient">
+      <span class="folio">04 / 28</span>
+      <div class="section-head">Scene 01 · Ambulatory Symptom Capture</div>
+      <div class="scene-entry"><div><span>产品场景 01 / 08</span><strong>门诊症状捕捉与院外连续观察</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#outpatient-plan">查看详细资料</a></div></div>
+      <div class="scene-grid">
+        <div class="scene-art" aria-label="门诊患者在日常生活中佩戴心电贴片并标记症状的示意图">
+          <svg viewBox="0 0 620 520" role="img">
+            <path class="svg-thin" d="M48 420H572M94 420V225h155v195M118 225v-55h107v55M370 420V125h165v295M398 125V83h109v42"/>
+            <circle class="svg-line" cx="303" cy="174" r="46"/>
+            <path class="svg-line" d="M255 326c0-58 22-105 48-105s48 47 48 105v94h-96z"/>
+            <path class="svg-line" d="M255 275l-43 62M351 275l47 58M276 420l-7 54M330 420l12 54"/>
+            <rect x="284" y="260" width="42" height="25" rx="13" class="svg-white" stroke="currentColor" stroke-width="3" transform="rotate(-6 305 272)"/>
+            <circle cx="305" cy="272" r="5" class="svg-cyan"/>
+            <rect x="405" y="263" width="108" height="146" rx="16" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <path class="svg-line" d="M422 315h16l8-8 8 22 11-39 10 32 8-7h15"/>
+            <circle cx="459" cy="367" r="20" class="svg-coral"/>
+            <path d="M459 356v22M448 367h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <path class="svg-thin" d="M122 309h86M421 288h76"/>
+            <text x="113" y="298" fill="currentColor" font-size="13" font-family="monospace">REAL LIFE</text>
+            <text x="418" y="438" fill="currentColor" font-size="12" font-family="monospace">SYMPTOM EVENT · 19:42</text>
           </svg>
         </div>
-        <div class="quality-card" aria-hidden="true">
-          <b>报告状态</b>
-          <span>算法预筛完成，待医生审核</span>
-          <div class="quality-meter"></div>
-        </div>
-        <div class="patch-device">
-          <div class="patch-body"></div>
-          <div class="module">
-            <div class="module-screen">
-              <svg viewBox="0 0 150 58" role="img" aria-label="ECG 波形">
-                <polyline points="0,31 21,31 27,18 34,46 42,7 52,31 78,31 85,21 92,39 99,31 150,31" fill="none" stroke="oklch(75% .105 204)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <small>MEP-7 ECG PATCH</small>
+        <div class="copy-stack">
+          <span class="kicker">门诊观察 · 24 h–14 d</span>
+          <h2 class="headline-sm">门诊里没有发作，<br>不代表问题不存在</h2>
+          <p class="lede">让患者回到真实生活中连续佩戴，把短暂的心悸、胸闷、头晕与乏力变成可回看的时间线。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">适用人群</span><h3>间歇性症状</h3><p>常规静态心电未捕捉到异常，但症状反复出现的人群。</p></article>
+            <article class="card"><span class="card-label">产品组合</span><h3>ECG + 体动 + 事件</h3><p>患者一键标记症状，平台自动定位前后波形与活动状态。</p></article>
+            <article class="card"><span class="card-label">报告输出</span><h3>症状与节律关联</h3><p>事件时间线、全天心率、节律摘要、典型片段与医生结论。</p></article>
+            <article class="card"><span class="card-label">临床价值</span><h3>让复诊更聚焦</h3><p>从“描述感受”升级为直接查看症状发生前后的 ECG 证据。</p></article>
           </div>
-          <div class="report-card">
-            <b>动态心电报告</b>
-            <div class="report-line"></div>
-            <div class="report-line"></div>
-            <div class="report-line"></div>
-            <div class="report-line"></div>
+          <div class="benefit">让偶发症状有迹可循，让下一次复诊拥有完整上下文。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="scene-screening" data-group="scenes" data-scene="screening">
+      <span class="folio">05 / 28</span>
+      <div class="section-head">Scene 02 · Regional Screening</div>
+      <div class="scene-entry"><div><span>产品场景 02 / 08</span><strong>区域心律失常与高风险人群筛查</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#screening-plan">查看详细资料</a></div></div>
+      <div class="scene-grid reverse">
+        <div class="copy-stack">
+          <span class="kicker cyan">医联体 · 县域医共体 · 公卫项目</span>
+          <h2 class="headline-sm">从一次义诊，<br>升级为持续管理路径</h2>
+          <p class="lede">面向老年、卒中后与心脑血管高风险人群，建立“基层采集 → 云端初筛 → 上级复核 → 分层转诊”的区域模式。</p>
+          <div class="flow">
+            <div class="flow-step"><b>01</b><h3>基层建档</h3><p>批量入组、扫码绑定、标准佩戴。</p></div>
+            <div class="flow-step"><b>02</b><h3>连续采集</h3><p>院外完成 1–14 天真实生活记录。</p></div>
+            <div class="flow-step"><b>03</b><h3>云端初筛</h3><p>自动生成疑似异常优先队列。</p></div>
+            <div class="flow-step"><b>04</b><h3>专家闭环</h3><p>集中复核、转诊与后续随访。</p></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><strong>1:N</strong><span>一个专家中心服务多个基层点</span></div>
+            <div class="stat"><strong>14 d</strong><span>可配置长时程筛查窗口</span></div>
+            <div class="stat"><strong>4 层</strong><span>项目、机构、医生、受检者权限</span></div>
+            <div class="stat"><strong>闭环</strong><span>发现、复核、转诊与随访</span></div>
+          </div>
+        </div>
+        <div class="scene-art" aria-label="区域心电筛查网络示意图">
+          <svg viewBox="0 0 620 560" role="img">
+            <circle cx="310" cy="268" r="82" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <path class="svg-line" d="M274 270h22l10-12 12 28 15-48 15 38 10-8h26"/>
+            <text x="268" y="318" fill="currentColor" font-family="monospace" font-size="13">EXPERT CENTER</text>
+            <g class="svg-line"><path d="M237 216L145 142M383 216l92-74M228 303l-110 74M392 305l103 72"/></g>
+            <g fill="#fff" stroke="currentColor" stroke-width="3">
+              <rect x="61" y="72" width="164" height="92" rx="17"/><rect x="395" y="72" width="164" height="92" rx="17"/>
+              <rect x="38" y="357" width="164" height="92" rx="17"/><rect x="418" y="357" width="164" height="92" rx="17"/>
+            </g>
+            <g fill="currentColor" font-family="monospace" font-size="12"><text x="89" y="123">COMMUNITY 01</text><text x="423" y="123">COUNTY 02</text><text x="65" y="408">MOBILE 03</text><text x="445" y="408">HOSPITAL 04</text></g>
+            <g class="svg-cyan"><circle cx="145" cy="142" r="8"/><circle cx="475" cy="142" r="8"/><circle cx="118" cy="377" r="8"/><circle cx="495" cy="377" r="8"/></g>
+            <path class="svg-thin" d="M90 487h440"/><text x="180" y="516" fill="currentColor" font-family="monospace" font-size="12">COLLECT · REVIEW · REFER · FOLLOW</text>
+          </svg>
+        </div>
+      </div>
+      <div class="benefit">筛查不止于发现一张异常图，更要把发现、复核、转诊和随访连成一条路径。</div>
+    </section>
+
+    <section class="sheet sheet-dark" id="scene-screening-report" data-group="scenes" data-scene="screening" data-nav-parent="scene-screening">
+      <span class="folio">06 / 28</span>
+      <div class="section-head">Regional Program Command Center</div>
+      <div class="scene-entry scene-entry-continuation"><div><span>产品场景 02 / 08 · 第 2 页</span><strong>区域筛查项目驾驶舱</strong></div><div class="scene-entry-actions"><a href="#scene-screening">返回方案首页</a><a class="scene-material-link" href="materials.html#screening-report">完整样例报告</a></div></div>
+      <h2 class="headline">一张驾驶舱，<br>看清项目进度与人群风险</h2>
+      <p class="lede">项目负责人关注完成率与机构效率，医生关注高价值事件，管理者关注转诊闭环；各自看到最需要的信息。</p>
+      <div class="dashboard">
+        <div class="panel">
+          <h3>项目完成趋势 · 近 12 周</h3>
+          <div class="chart"><svg viewBox="0 0 680 160" preserveAspectRatio="none"><path d="M0 137C62 128 74 111 132 116S205 95 255 100s92-54 148-38 93-20 134-33 99-8 143-24" fill="none" stroke="#08777c" stroke-width="5"/><path d="M0 137C62 128 74 111 132 116S205 95 255 100s92-54 148-38 93-20 134-33 99-8 143-24V160H0z" fill="#d9f1f1" opacity=".8"/></svg></div>
+          <div class="chart-labels"><span>W01</span><span>W04</span><span>W08</span><span>W12</span></div>
+          <div class="stat-row">
+            <div class="stat"><strong>2,480</strong><span>累计入组</span></div><div class="stat"><strong>92%</strong><span>完成佩戴</span></div>
+            <div class="stat"><strong>181</strong><span>优先复核</span></div><div class="stat"><strong>73</strong><span>进入随访</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>异常事件分布</h3>
+          <div class="bar-list">
+            <div class="bar-item"><span>疑似 AF/AFL</span><div class="bar-track"><i style="width:84%"></i></div><b>84</b></div>
+            <div class="bar-item"><span>频发 PVC</span><div class="bar-track"><i style="width:61%"></i></div><b>61</b></div>
+            <div class="bar-item"><span>显著过缓</span><div class="bar-track"><i style="width:38%"></i></div><b>38</b></div>
+            <div class="bar-item"><span>长 RR</span><div class="bar-track"><i style="width:24%"></i></div><b>24</b></div>
+          </div>
+          <h3 style="margin-top:28px">今日优先队列</h3>
+          <div class="event-list"><div class="event"><time>09:12</time><b>AF 负荷 18.6%</b><em>高</em></div><div class="event"><time>10:45</time><b>PVC 负荷 12.1%</b><em>中</em></div><div class="event"><time>13:08</time><b>最长 RR 3.2 s</b><em>高</em></div></div>
+        </div>
+      </div>
+      <div class="card-grid four">
+        <article class="card"><span class="card-label">01</span><h3>个体报告</h3><p>每位受检者一份可复核心电筛查报告。</p></article>
+        <article class="card"><span class="card-label">02</span><h3>优先清单</h3><p>按事件价值组织医生审核顺序。</p></article>
+        <article class="card"><span class="card-label">03</span><h3>项目周报</h3><p>机构进度、质量和转诊漏斗。</p></article>
+        <article class="card"><span class="card-label">04</span><h3>研究数据</h3><p>按项目约定交付去标识化数据集。</p></article>
+      </div>
+    </section>
+
+    <section class="sheet sheet-coral" id="scene-followup" data-group="scenes" data-scene="followup">
+      <span class="folio">07 / 28</span>
+      <div class="section-head">Scene 03 · Post-discharge Follow-up</div>
+      <div class="scene-entry"><div><span>产品场景 03 / 08</span><strong>术后、消融后与药物安全随访</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#followup-plan">查看详细资料</a></div></div>
+      <div class="scene-grid">
+        <div class="scene-art" aria-label="术后患者居家随访时间线示意图">
+          <svg viewBox="0 0 620 540" role="img">
+            <path class="svg-line" d="M122 124h376v296H122zM122 192h376M199 94v58M421 94v58"/>
+            <g fill="currentColor" font-family="monospace" font-size="12"><text x="151" y="231">D+1</text><text x="251" y="231">D+7</text><text x="351" y="231">D+14</text><text x="451" y="231">D+30</text></g>
+            <g class="svg-cyan"><circle cx="165" cy="282" r="10"/><circle cx="265" cy="330" r="10"/><circle cx="365" cy="298" r="10"/><circle cx="465" cy="349" r="10"/></g>
+            <path class="svg-line" d="M165 282c46 0 57 48 100 48s55-32 100-32 57 51 100 51"/>
+            <path class="svg-coral" d="M266 333l24-52 25 35 30-79 25 62 28-18" fill="none" stroke-width="4"/>
+            <rect x="202" y="373" width="216" height="82" rx="18" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <path class="svg-line" d="M226 413h31l10-12 13 24 17-43 16 36 13-8h68"/>
+            <text x="229" y="477" fill="currentColor" font-family="monospace" font-size="12">HOME FOLLOW-UP · REVIEW READY</text>
+          </svg>
+        </div>
+        <div class="copy-stack">
+          <span class="kicker coral">术后 · 消融后 · 启药/调药期</span>
+          <h2 class="headline-sm">把住院后的关键观察窗口，<br>完整带回家</h2>
+          <p class="lede">持续记录复发线索、节律负荷、心率变化，以及用药调整后的动态趋势。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">节律随访</span><h3>负荷而非单次有无</h3><p>AF/AFL 总负荷、最长发作、时间分布与典型片段。</p></article>
+            <article class="card"><span class="card-label">用药节点</span><h3>事件对齐趋势</h3><p>心率、节律与 QT/QTc 相对服药、复诊节点的变化。</p></article>
+            <article class="card"><span class="card-label">患者体验</span><h3>在家轻量完成</h3><p>扫码佩戴、症状标记、到期上传，减少额外往返。</p></article>
+            <article class="card"><span class="card-label">医生工作台</span><h3>一页回顾全周期</h3><p>按随访节点汇总重点变化，直接进入原始 ECG 复核。</p></article>
+          </div>
+          <div class="benefit">让出院不等于观察中断，让每一次随访都拥有完整连续数据。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet-blue" id="scene-sleep" data-group="scenes" data-scene="sleep">
+      <span class="folio">08 / 28</span>
+      <div class="section-head">Scene 04 · Sleep Quality Monitoring</div>
+      <div class="scene-entry"><div><span>产品场景 04 / 08</span><strong>睡眠质量与睡眠呼吸风险辅助评估</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#sleep-plan">查看详细资料</a></div></div>
+      <div class="scene-grid reverse">
+        <div class="copy-stack">
+          <span class="kicker cyan">一夜连续观察 · 居家可重复</span>
+          <h2 class="headline-sm">不只记录“睡了多久”，<br>更看见身体如何恢复</h2>
+          <p class="lede">用一夜连续心电连接血氧、脉搏、体动、体位与呼吸信息，快速发现值得关注的夜间时段。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">基础版</span><h3>ECG + 体动</h3><p>夜间心率、HRV、节律事件与睡眠连续性线索。</p></article>
+            <article class="card"><span class="card-label">增强版</span><h3>+ PPG / SpO₂</h3><p>血氧下降、脉搏变化与同期 ECG 反应对齐。</p></article>
+            <article class="card"><span class="card-label">专业版</span><h3>+ 呼吸 / 体位</h3><p>接入呼吸气流、呼吸努力和体位，适配专科工作流。</p></article>
+            <article class="card"><span class="card-label">医生端</span><h3>一条时间轴</h3><p>点击血氧、体动或心率事件，联动回放原始波形。</p></article>
+          </div>
+        </div>
+        <div class="scene-art" aria-label="睡眠中多信号连续监测示意图">
+          <svg viewBox="0 0 620 560" role="img">
+            <path class="svg-thin" d="M56 443h508M87 443V236h398c48 0 87 39 87 87v120M87 305h398M111 235v-60h164v60"/>
+            <circle class="svg-line" cx="256" cy="281" r="32"/>
+            <path class="svg-line" d="M285 291c61 9 104 35 142 80M205 307c-31 20-49 52-54 96"/>
+            <path class="svg-line" d="M157 326c74 20 174 25 300 7 27-4 50 16 50 44v66H137v-71c0-22 4-39 20-46z"/>
+            <rect x="303" y="330" width="48" height="28" rx="14" fill="#fff" stroke="currentColor" stroke-width="3" transform="rotate(10 327 344)"/>
+            <circle cx="327" cy="344" r="5" class="svg-cyan"/>
+            <path class="svg-cyan" d="M93 120c57-28 101-16 126 37" fill="none" stroke-width="4"/>
+            <path class="svg-line" d="M92 120h36l11-13 13 29 17-50 16 42 12-8h22"/>
+            <circle cx="443" cy="142" r="55" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <path d="M462 98a47 47 0 1 0 27 70 53 53 0 0 1-27-70z" class="svg-cyan"/>
+            <text x="383" y="218" fill="currentColor" font-family="monospace" font-size="12">ECG · SpO₂ · MOTION · RESP</text>
+          </svg>
+        </div>
+      </div>
+      <div class="scope-note">具体诊疗用途与传感器组合按对应产品注册范围及机构流程配置。</div>
+    </section>
+
+    <section class="sheet" id="scene-sleep-report" data-group="scenes" data-scene="sleep" data-nav-parent="scene-sleep">
+      <span class="folio">09 / 28</span>
+      <div class="section-head">Overnight Report · One Timeline</div>
+      <div class="scene-entry scene-entry-continuation"><div><span>产品场景 04 / 08 · 第 2 页</span><strong>一夜睡眠专项报告</strong></div><div class="scene-entry-actions"><a href="#scene-sleep">返回方案首页</a><a class="scene-material-link" href="materials.html#sleep-report">完整样例报告</a></div></div>
+      <h2 class="headline">一夜睡眠，<br>从复杂信号到清晰故事</h2>
+      <p class="lede">总览先回答“这一夜发生了什么”，再让医生一键下钻到任意重点时段。</p>
+      <div class="signal-stack">
+        <div class="signal-row"><b>SLEEP</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 10h90v14h84v12h105V19h85v17h98V12h78v24h129V20h105v16h126" fill="none" stroke="#3f75bd" stroke-width="3"/></svg></div><span>睡眠连续性</span></div>
+        <div class="signal-row"><b>SpO₂</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 10c81 0 85 2 155 2s76-2 142-2 50 28 88 28 33-26 77-26 43 20 79 20 34-20 79-20 70 2 128 2 90-4 152-4" fill="none" stroke="#08777c" stroke-width="3"/></svg></div><span>下降事件</span></div>
+        <div class="signal-row"><b>HR / HRV</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 26c60-5 87 6 132 0s80-12 121 0 68 7 105-5 65-12 103 4 76 9 116-4 71-15 109 5 62 9 105-4 69 4 109-1" fill="none" stroke="#e66852" stroke-width="3"/></svg></div><span>夜间恢复</span></div>
+        <div class="signal-row"><b>MOTION</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 39h96l8-28 8 28h130l8-18 8 18h183l8-31 8 31h80l8-22 8 22h211l8-15 8 15h116" fill="none" stroke="#e2a83b" stroke-width="3"/></svg></div><span>体动 / 体位</span></div>
+        <div class="signal-row"><b>ECG EVENTS</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 23h120l8-3 7 3h40l7-10 9 22 11-32 10 31 8-11h95l8-3 8 3h134l7-10 9 22 11-32 10 31 8-11h210l8-3 7 3h88" fill="none" stroke="#082f35" stroke-width="3"/></svg></div><span>节律片段</span></div>
+      </div>
+      <div class="card-grid four">
+        <article class="card"><span class="card-label">睡眠总览</span><h3>时长与连续性</h3><p>有效记录、睡眠窗口、觉醒线索和体动分布。</p></article>
+        <article class="card"><span class="card-label">自主神经</span><h3>夜间恢复</h3><p>静息心率、HRV 与个人基线变化。</p></article>
+        <article class="card"><span class="card-label">血氧呼吸</span><h3>多信号联动</h3><p>可选血氧下降、呼吸事件与心率反应。</p></article>
+        <article class="card"><span class="card-label">心律事件</span><h3>重点片段</h3><p>夜间疑似心律失常及原始 ECG 回放。</p></article>
+      </div>
+      <div class="benefit">面向睡眠中心、呼吸科、耳鼻喉科、心内科、精神科与体检中心的模块化夜间方案。</div>
+    </section>
+
+    <section class="sheet sheet-lime" id="scene-mental" data-group="scenes" data-scene="mental">
+      <span class="folio">10 / 28</span>
+      <div class="section-head">Scene 05 · Mental Health &amp; Autonomic Profile</div>
+      <div class="scene-entry"><div><span>产品场景 05 / 08</span><strong>精神心理风险辅助筛查与用药安全</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#mental-plan">查看详细资料</a></div></div>
+      <div class="scene-grid">
+        <div class="scene-art" aria-label="精神心理随访中的自主神经和昼夜节律示意图">
+          <svg viewBox="0 0 620 560" role="img">
+            <circle class="svg-line" cx="232" cy="215" r="66"/>
+            <path class="svg-line" d="M191 211c11-37 70-47 88-8M207 239c15 13 39 13 54 0M179 353c8-59 26-103 53-103s48 44 57 103v93H179z"/>
+            <rect x="212" y="313" width="45" height="27" rx="14" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <circle cx="234" cy="326" r="5" class="svg-cyan"/>
+            <circle cx="442" cy="218" r="104" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <path class="svg-thin" d="M442 130v176M354 218h176"/>
+            <path class="svg-cyan" d="M442 218c-4-56 28-78 51-58 30 28-7 68-51 58zM442 218c40 26 39 64 5 71-34 6-38-42-5-71zM442 218c-38 21-73 1-66-31 8-31 48-9 66 31z" opacity=".55"/>
+            <path class="svg-line" d="M132 476h350l17-5 12 5h21"/>
+            <g fill="currentColor" font-family="monospace" font-size="11"><text x="348" y="347">STRESS</text><text x="438" y="347">RECOVERY</text><text x="130" y="508">BASELINE · DAY/NIGHT · FOLLOW-UP</text></g>
+          </svg>
+        </div>
+        <div class="copy-stack">
+          <span class="kicker">辅助筛查 · 精神科 · 心身医学 · 科研队列</span>
+          <h2 class="headline-sm">把访谈之外的生理变化，<br>带入连续管理</h2>
+          <p class="lede">观察压力、恢复、睡眠与活动在真实生活中的动态关系，为精神心理风险辅助筛查、临床随访和数字表型研究提供统一数据底座。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">个体画像</span><h3>昼夜节律</h3><p>静息心率、活动关联、夜间恢复与清晨唤醒趋势。</p></article>
+            <article class="card"><span class="card-label">自主神经</span><h3>HRV 趋势</h3><p>RMSSD、SDNN 等分时段指标与个人基线对比。</p></article>
+            <article class="card"><span class="card-label">真实世界</span><h3>量表与事件</h3><p>对齐睡眠、压力事件、症状、服药和活动记录。</p></article>
+            <article class="card"><span class="card-label">连续随访</span><h3>前后对比</h3><p>从住院到出院、复诊，形成纵向生理趋势。</p></article>
+          </div>
+          <div class="benefit">让压力与恢复从一次主观评分，延展为可连续观察的个人生理画像。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="scene-mental-report" data-group="scenes" data-scene="mental" data-nav-parent="scene-mental">
+      <span class="folio">11 / 28</span>
+      <div class="section-head">Clinical Management × Research Cohort</div>
+      <div class="scene-entry scene-entry-continuation"><div><span>产品场景 05 / 08 · 第 2 页</span><strong>临床管理与科研队列双轨交付</strong></div><div class="scene-entry-actions"><a href="#scene-mental">返回方案首页</a><a class="scene-material-link" href="materials.html#mental-report">完整样例报告</a></div></div>
+      <h2 class="headline">同一套设备，<br>交付临床与科研两条产品线</h2>
+      <div class="split-grid" style="margin-top:36px">
+        <div>
+          <span class="kicker coral">临床管理轨</span>
+          <h3 class="headline-sm">用药安全与复诊摘要</h3>
+          <div class="timeline">
+            <div class="time-point"><strong>用药前</strong><span>ECG、心率与 QT/QTc 个体基线</span></div>
+            <div class="time-point"><strong>启药</strong><span>连续记录心率和节律响应</span></div>
+            <div class="time-point"><strong>加量</strong><span>自动形成节点前后趋势</span></div>
+            <div class="time-point"><strong>复诊</strong><span>重点片段进入医生复核</span></div>
+            <div class="time-point"><strong>随访</strong><span>纵向对比与协作会诊</span></div>
+          </div>
+          <div class="report-preview" style="min-height:260px;margin-top:24px">
+            <div class="report-head"><strong>用药安全随访摘要</strong><small>VISIT 03</small></div>
+            <div class="report-metrics"><div class="mini-metric"><b>68</b><span>AVG HR · BPM</span></div><div class="mini-metric"><b>426</b><span>QTc · ms</span></div><div class="mini-metric"><b>7 d</b><span>有效记录</span></div></div>
+            <div class="ecg-strip"><svg viewBox="0 0 500 80" preserveAspectRatio="none"><path d="M0 43h55l7-4 7 4h33l9-16 10 37 14-58 13 54 10-17h60l7-4 7 4h33l9-16 10 37 14-58 13 54 10-17h79l8-4 8 4h50" fill="none" stroke="#08777c" stroke-width="3"/></svg></div>
+          </div>
+        </div>
+        <div>
+          <span class="kicker cyan">科研扩展轨</span>
+          <h3 class="headline-sm">多模态数字表型队列</h3>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">数据维度</span><h3>ECG × 睡眠 × 活动</h3><p>叠加量表、用药和生活事件，形成统一时间轴。</p></article>
+            <article class="card"><span class="card-label">队列管理</span><h3>连续访视</h3><p>按诊断、治疗与访视节点组织研究对象。</p></article>
+            <article class="card"><span class="card-label">研究交付</span><h3>标准化数据包</h3><p>去标识化导出、数据字典与质量标签。</p></article>
+            <article class="card"><span class="card-label">共创方向</span><h3>院内模型研究</h3><p>支持疗效分层、复发预测和个体基线模型。</p></article>
+          </div>
+          <a class="cta-panel cta-link" href="materials.html#mental-plan" aria-label="进入精神心理场景详细方案"><div><h3>从一项试点开始</h3><p>把量表、访视、设备与报告模板配置成院内研究方案。</p></div><div class="qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet-blue" id="scene-altitude" data-group="scenes" data-scene="altitude">
+      <span class="folio">12 / 28</span>
+      <div class="section-head">Scene 06 · High-altitude Adaptation</div>
+      <div class="scene-entry"><div><span>产品场景 06 / 08</span><strong>高原适应与高原反应风险早筛</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#altitude-plan">查看详细资料</a></div></div>
+      <div class="scene-grid reverse">
+        <div class="copy-stack">
+          <span class="kicker coral">平原基线 → 抵达 → 24 h → 48 h</span>
+          <h2 class="headline-sm">高原适应不是一个数值，<br>而是一条连续变化曲线</h2>
+          <p class="lede">以 ECG 为时间轴，同步心率、HRV、血氧、活动和海拔信息，呈现每个人不同的适应轨迹。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">出发前</span><h3>个人基线</h3><p>平原静息心率、HRV、血氧与睡眠恢复画像。</p></article>
+            <article class="card"><span class="card-label">抵达后</span><h3>阶段趋势</h3><p>6/12/24/48 小时心率、血氧和恢复变化。</p></article>
+            <article class="card"><span class="card-label">移动端</span><h3>行程与症状</h3><p>海拔、活动负荷和症状量表与生理信号对齐。</p></article>
+            <article class="card"><span class="card-label">重点输出</span><h3>基线偏离</h3><p>夜间恢复、异常时段和个体关注等级。</p></article>
+          </div>
+        </div>
+        <div class="scene-art" aria-label="高原环境下心电、血氧与活动连续监测示意图">
+          <svg viewBox="0 0 620 560" role="img">
+            <path d="M35 441L187 219l77 103L377 109l208 332z" fill="#d9f1f1" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M337 168l40-59 48 70-27-9-18 21-18-24z" fill="#fff"/>
+            <circle class="svg-line" cx="273" cy="282" r="31"/>
+            <path class="svg-line" d="M250 407c4-58 8-99 23-99s30 40 39 99M250 336l-45 63M305 336l44 62M255 407l-9 55M302 407l12 55"/>
+            <rect x="263" y="333" width="34" height="22" rx="11" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <circle cx="280" cy="344" r="4" class="svg-cyan"/>
+            <path class="svg-coral" d="M64 139h44l10-13 13 28 16-47 16 41 11-9h34" fill="none" stroke-width="4"/>
+            <path class="svg-line" d="M434 280c0-39 31-70 70-70s70 31 70 70-31 70-70 70-70-31-70-70z"/>
+            <text x="467" y="272" fill="currentColor" font-size="13" font-family="monospace">SpO₂</text><text x="472" y="304" fill="currentColor" font-size="27" font-weight="bold" font-family="monospace">89%</text>
+            <text x="57" y="493" fill="currentColor" font-family="monospace" font-size="12">ECG · SpO₂ · HRV · ACTIVITY · ALTITUDE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="benefit">面向高原医学、科考、施工、训练、驻留与群体保障的连续多模态方案。</div>
+    </section>
+
+    <section class="sheet sheet-dark" id="scene-altitude-report" data-group="scenes" data-scene="altitude" data-nav-parent="scene-altitude">
+      <span class="folio">13 / 28</span>
+      <div class="section-head">Altitude Cohort Dashboard</div>
+      <div class="scene-entry scene-entry-continuation"><div><span>产品场景 06 / 08 · 第 2 页</span><strong>群体保障驾驶舱与个体适应报告</strong></div><div class="scene-entry-actions"><a href="#scene-altitude">返回方案首页</a><a class="scene-material-link" href="materials.html#altitude-report">完整样例报告</a></div></div>
+      <h2 class="headline">群体保障看分层，<br>个体报告看适应轨迹</h2>
+      <div class="dashboard">
+        <div class="panel">
+          <h3>个体适应曲线 · 平原至海拔 3,650 m</h3>
+          <div class="chart"><svg viewBox="0 0 680 160" preserveAspectRatio="none"><path d="M0 122C70 118 80 116 145 119s83-42 132-34 68-17 114-12 77-16 132-6 86-12 157-9" fill="none" stroke="#3f75bd" stroke-width="4"/><path d="M0 36c72-2 78 0 145 0s80 54 132 58 75 10 114 13 76 7 132 8 92 10 157 11" fill="none" stroke="#e66852" stroke-width="4"/></svg></div>
+          <div class="chart-labels"><span>平原基线</span><span>抵达 6 h</span><span>24 h</span><span>48 h</span></div>
+          <div class="stat-row"><div class="stat"><strong>3,650 m</strong><span>当前海拔</span></div><div class="stat"><strong>89%</strong><span>夜间最低 SpO₂</span></div><div class="stat"><strong>+18</strong><span>静息心率变化</span></div><div class="stat"><strong>48 h</strong><span>连续观察</span></div></div>
+        </div>
+        <div class="panel">
+          <h3>群体关注队列</h3>
+          <div class="event-list">
+            <div class="event"><time>A-017</time><b>基线偏离显著</b><em>优先</em></div><div class="event"><time>A-042</time><b>夜间恢复不足</b><em>关注</em></div><div class="event"><time>B-008</time><b>症状与趋势联动</b><em>优先</em></div><div class="event"><time>B-026</time><b>适应趋势稳定</b><em style="color:#08777c;background:#d9f1f1">稳定</em></div>
+          </div>
+          <h3 style="margin-top:26px">多模态组合</h3>
+          <div class="chip-stack"><span class="chip">ECG</span><span class="chip">SpO₂</span><span class="chip">HRV</span><span class="chip">体动</span><span class="chip">海拔</span><span class="chip">症状量表</span></div>
+        </div>
+      </div>
+      <div class="card-grid three">
+        <article class="card"><span class="card-label">个体报告</span><h3>四阶段适应曲线</h3><p>基线、抵达、24 小时和 48 小时连续对比。</p></article>
+        <article class="card"><span class="card-label">群体驾驶舱</span><h3>按偏离程度分层</h3><p>医疗人员快速聚焦需要优先关注的人员。</p></article>
+        <article class="card"><span class="card-label">科研共创</span><h3>现场真实世界数据</h3><p>支持适应机制、个体差异与风险模型研究。</p></article>
+      </div>
+    </section>
+
+    <section class="sheet sheet-lime" id="scene-rehab" data-group="scenes" data-scene="rehab">
+      <span class="folio">14 / 28</span>
+      <div class="section-head">Scene 07 · Exercise &amp; Cardiac Rehabilitation</div>
+      <div class="scene-entry"><div><span>产品场景 07 / 08</span><strong>运动负荷与心脏康复过程管理</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#rehab-plan">查看详细资料</a></div></div>
+      <div class="scene-grid">
+        <div class="scene-art" aria-label="运动和心脏康复训练监测示意图">
+          <svg viewBox="0 0 620 550" role="img">
+            <circle class="svg-line" cx="206" cy="156" r="36"/>
+            <path class="svg-line" d="M198 194l45 97 74 13M241 288l-62 79M223 254l-73-9M177 368l-27 83M180 367l65 70"/>
+            <circle class="svg-line" cx="350" cy="407" r="84"/><circle class="svg-line" cx="150" cy="407" r="84"/>
+            <path class="svg-line" d="M150 407l92-119 108 119-122-1 45-105M239 288h89"/>
+            <rect x="207" y="225" width="38" height="24" rx="12" fill="#fff" stroke="currentColor" stroke-width="3" transform="rotate(23 226 237)"/>
+            <circle cx="226" cy="237" r="4" class="svg-cyan"/>
+            <path class="svg-coral" d="M368 149h34l9-10 11 22 14-39 13 34 10-7h56" fill="none" stroke-width="4"/>
+            <path class="svg-thin" d="M368 183h128M368 213h90"/>
+            <text x="367" y="254" fill="currentColor" font-family="monospace" font-size="13">TARGET ZONE · 110–128 BPM</text>
+            <text x="367" y="278" fill="currentColor" font-family="monospace" font-size="13">RECOVERY · -24 BPM / 2 MIN</text>
+          </svg>
+        </div>
+        <div class="copy-stack">
+          <span class="kicker">训练 · 响应 · 恢复 · 调整</span>
+          <h2 class="headline-sm">让每一次训练，<br>都有数据反馈</h2>
+          <p class="lede">连续记录训练中的心率响应、节律事件与训练后恢复，把一次康复处方变成可量化、可复盘的管理过程。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">训练负荷</span><h3>目标心率区间</h3><p>训练时长、达标时间、活动强度与处方完成率。</p></article>
+            <article class="card"><span class="card-label">恢复能力</span><h3>心率恢复曲线</h3><p>训练结束后的下降速度与个人趋势对比。</p></article>
+            <article class="card"><span class="card-label">安全观察</span><h3>节律事件关联</h3><p>训练中的疑似异常、症状和原始 ECG 片段。</p></article>
+            <article class="card"><span class="card-label">周期管理</span><h3>连续进阶</h3><p>按周汇总执行情况，为处方调整提供依据。</p></article>
+          </div>
+          <div class="benefit">让康复计划根据身体的真实反应持续进阶。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet-cyan" id="scene-dialysis" data-group="scenes" data-scene="dialysis">
+      <span class="folio">15 / 28</span>
+      <div class="section-head">Scene 08 · Dialysis &amp; High-risk Chronic Care</div>
+      <div class="scene-entry"><div><span>产品场景 08 / 08</span><strong>透析及高风险慢病时段监测</strong></div><div class="scene-entry-actions"><button type="button" data-open-scene-index>查看全部场景</button><a class="scene-material-link" href="materials.html#dialysis-plan">查看详细资料</a></div></div>
+      <div class="scene-grid reverse">
+        <div class="copy-stack">
+          <span class="kicker coral">治疗前 · 治疗中 · 治疗后</span>
+          <h2 class="headline-sm">聚焦最关键的治疗窗口，<br>看清事件发生的上下文</h2>
+          <p class="lede">围绕透析、输液或其他高风险治疗时段持续记录，把治疗节点、症状和心律变化清晰对齐。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">时段分层</span><h3>前中后对比</h3><p>心率、HRV 与节律事件按治疗阶段自动汇总。</p></article>
+            <article class="card"><span class="card-label">事件识别</span><h3>重点片段</h3><p>疑似 AF/AFL、早搏、显著过缓/过速和长 RR。</p></article>
+            <article class="card"><span class="card-label">多次治疗</span><h3>纵向趋势</h3><p>同一患者不同治疗日的事件和恢复情况对比。</p></article>
+            <article class="card"><span class="card-label">护理协同</span><h3>一键标记节点</h3><p>治疗开始、症状、干预和结束均可快速记录。</p></article>
+          </div>
+        </div>
+        <div class="scene-art" aria-label="透析治疗时段心电连续监测示意图">
+          <svg viewBox="0 0 620 550" role="img">
+            <path class="svg-line" d="M93 426V191h252v235M93 238h252M125 191v-55h188v55"/>
+            <circle class="svg-line" cx="214" cy="266" r="34"/>
+            <path class="svg-line" d="M171 401c6-63 20-101 43-101s38 38 44 101M173 338l-57 56M255 338l57 56"/>
+            <rect x="196" y="343" width="38" height="24" rx="12" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <circle cx="215" cy="355" r="4" class="svg-cyan"/>
+            <rect x="398" y="130" width="130" height="260" rx="19" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <circle cx="463" cy="190" r="30" class="svg-cyan"/>
+            <path class="svg-line" d="M422 261h20l7-10 10 24 13-42 12 35 9-7h13"/>
+            <path class="svg-thin" d="M421 309h84M421 338h61"/>
+            <path class="svg-line" d="M398 352c-67 0-80-37-126-37"/>
+            <text x="393" y="430" fill="currentColor" font-family="monospace" font-size="12">SESSION EVENT TIMELINE</text>
+            <path class="svg-coral" d="M79 476h96l10-4 10 4h82l9-13 11 29 14-48 13 40 10-8h208" fill="none" stroke-width="4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="benefit">为肾内科、慢病中心和高风险治疗单元提供可连续、可复核的数据支撑。</div>
+    </section>
+
+    <section class="sheet" id="algorithm-base" data-group="algorithms">
+      <span class="folio">16 / 28</span>
+      <div class="section-head">Algorithm Foundation</div>
+      <div class="algorithm-map">
+        <div>
+          <span class="kicker cyan">元心电算法底座</span>
+          <h2 class="headline-sm">先把每一秒信号，<br>变得可信、可读、可回放</h2>
+          <p class="body-copy">算法不是一个黑盒结论，而是从原始信号到医生审核的完整证据链。</p>
+        </div>
+        <div class="algorithm-steps">
+          <div class="algorithm-step"><b>01</b><div><h3>信号质量门控</h3><p>佩戴脱落、运动伪差、基线漂移与噪声时段识别</p></div><span>QUALITY</span></div>
+          <div class="algorithm-step"><b>02</b><div><h3>心搏定位</h3><p>R 峰、RR 间期、心率与心搏模板</p></div><span>BEAT</span></div>
+          <div class="algorithm-step"><b>03</b><div><h3>节律分段</h3><p>稳定节律、异常片段与上下文窗口</p></div><span>RHYTHM</span></div>
+          <div class="algorithm-step"><b>04</b><div><h3>多事件分类</h3><p>房颤、早搏、过速、过缓、停搏与其他线索</p></div><span>EVENTS</span></div>
+          <div class="algorithm-step"><b>05</b><div><h3>报告编排</h3><p>趋势、负荷、时间分布、典型片段与医生修改追踪</p></div><span>REPORT</span></div>
+        </div>
+      </div>
+      <div class="benefit">把几百万个心搏整理成医生可以快速审核的重点事件、趋势和原始证据。</div>
+    </section>
+
+    <section class="sheet sheet-cyan" id="af" data-group="algorithms">
+      <span class="folio">17 / 28</span>
+      <div class="section-head">Meta ECG Algorithm · AF / AFL</div>
+      <div class="scene-grid">
+        <div class="report-preview">
+          <div class="report-head"><strong>AF / AFL 长时程筛查报告</strong><small>REVIEW READY</small></div>
+          <div class="report-metrics"><div class="mini-metric"><b>8.4%</b><span>AF 总负荷</span></div><div class="mini-metric"><b>42 min</b><span>最长发作</span></div><div class="mini-metric"><b>06</b><span>疑似片段</span></div></div>
+          <div class="chart"><svg viewBox="0 0 600 160" preserveAspectRatio="none"><path d="M0 118c45-13 58 2 97-7s57-39 97-17 58-55 95-28 58-26 98-7 56-21 96-11 67-13 117-7" fill="none" stroke="#08777c" stroke-width="4"/><g fill="#e66852"><rect x="105" y="15" width="48" height="130" opacity=".13"/><rect x="274" y="15" width="87" height="130" opacity=".13"/><rect x="474" y="15" width="45" height="130" opacity=".13"/></g></svg></div>
+          <div class="chart-labels"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+          <div class="ecg-strip" style="margin-top:20px"><svg viewBox="0 0 600 80" preserveAspectRatio="none"><path d="M0 44c20-4 31 6 48 0s25-29 42 1 29-8 47 0 27 19 44-1 30-2 47 0 27-26 45 2 30-7 49-1 28 18 45-2 31 4 50 2 29-22 48-2 31-1 50 0 31 13 55-2" fill="none" stroke="#082f35" stroke-width="3"/></svg></div>
+          <div class="report-note"><strong>医生审核摘要：</strong>疑似 AF/AFL 片段已按负荷与持续时间排序，可回放发作前后完整原始波形。</div>
+        </div>
+        <div class="copy-stack">
+          <span class="kicker coral">优先级 1 · 长时程筛查</span>
+          <h2 class="headline-sm">房颤 / 房扑<br>负荷与发作时间线</h2>
+          <p class="lede">从长时记录中自动定位疑似 AF/AFL 片段，汇总总负荷、最长发作、发作次数与时间分布。</p>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">算法输入</span><h3>节律 + 形态 + 质量</h3><p>RR 不规则性、P 波线索、节律稳定性和片段上下文。</p></article>
+            <article class="card"><span class="card-label">报告输出</span><h3>负荷而非有无</h3><p>总负荷、最长发作、最快心室率与分时段分布。</p></article>
+            <article class="card"><span class="card-label">场景关联</span><h3>症状与睡眠</h3><p>对齐患者事件、活动及夜间时段，理解发作背景。</p></article>
+            <article class="card"><span class="card-label">医生复核</span><h3>原始 ECG 证据</h3><p>一键回放算法标注并记录医生修改与最终结论。</p></article>
           </div>
         </div>
       </div>
-    </div>
-    <div class="stat-strip">
-      <div class="stat"><b>24h-14d</b><span>监测时长可选</span></div>
-      <div class="stat"><b>ECG 连续采集</b><span>贴片式低负担佩戴</span></div>
-      <div class="stat"><b>医生审核</b><span>保留原始波形证据</span></div>
-      <div class="stat"><b>区域管理</b><span>基层采集 / 上级审核</span></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sheet" id="value" data-page="02">
-    <div class="section-head">
-      <div>
-        <p class="label">Medical Payment Fit · Hospital Workflow</p>
-        <h2>围绕医院可开单场景设计产品价值</h2>
+    <section class="sheet" id="premature" data-group="algorithms">
+      <span class="folio">18 / 28</span>
+      <div class="section-head">Meta ECG Algorithm · PAC / PVC</div>
+      <h2 class="headline">异位心搏分析，<br>从零散事件到全天模式</h2>
+      <p class="lede">识别 PAC/PVC、成对、二联律、三联律与短阵事件，按负荷、时间和形态自动组织。</p>
+      <div class="dashboard">
+        <div class="panel">
+          <h3>逐小时异位心搏热图</h3>
+          <div style="display:grid;grid-template-columns:repeat(24,1fr);gap:5px;height:160px;align-items:end">
+            <i style="height:12%;background:#d9f1f1"></i><i style="height:18%;background:#d9f1f1"></i><i style="height:9%;background:#d9f1f1"></i><i style="height:15%;background:#d9f1f1"></i><i style="height:21%;background:#d9f1f1"></i><i style="height:18%;background:#d9f1f1"></i><i style="height:32%;background:#9ddadd"></i><i style="height:43%;background:#9ddadd"></i><i style="height:58%;background:#58c8d0"></i><i style="height:77%;background:#08777c"></i><i style="height:64%;background:#58c8d0"></i><i style="height:38%;background:#9ddadd"></i><i style="height:46%;background:#9ddadd"></i><i style="height:69%;background:#58c8d0"></i><i style="height:84%;background:#08777c"></i><i style="height:92%;background:#e66852"></i><i style="height:79%;background:#08777c"></i><i style="height:52%;background:#58c8d0"></i><i style="height:42%;background:#9ddadd"></i><i style="height:35%;background:#9ddadd"></i><i style="height:25%;background:#d9f1f1"></i><i style="height:19%;background:#d9f1f1"></i><i style="height:14%;background:#d9f1f1"></i><i style="height:11%;background:#d9f1f1"></i>
+          </div>
+          <div class="chart-labels"><span>00</span><span>06</span><span>12</span><span>18</span><span>24 h</span></div>
+          <div class="ecg-strip" style="margin-top:22px"><svg viewBox="0 0 700 80" preserveAspectRatio="none"><path d="M0 43h45l8-4 8 4h24l9-15 11 36 14-58 13 53 10-16h66l8-4 8 4h24l9-15 11 36 14-58 13 53 10-16h41l8-3 8 3h18l9-21 12 42 15-60 14 55 10-16h77l8-4 8 4h24l9-15 11 36 14-58 13 53 10-16h65" fill="none" stroke="#082f35" stroke-width="3"/></svg></div>
+        </div>
+        <div class="panel">
+          <h3>分类与负荷</h3>
+          <div class="stat-row" style="grid-template-columns:1fr 1fr"><div class="stat"><strong>8.2%</strong><span>PVC 总负荷</span></div><div class="stat"><strong>1.1%</strong><span>PAC 总负荷</span></div></div>
+          <div class="bar-list" style="margin-top:22px"><div class="bar-item"><span>单发 PVC</span><div class="bar-track"><i style="width:88%"></i></div><b>6,248</b></div><div class="bar-item"><span>成对 PVC</span><div class="bar-track"><i style="width:48%"></i></div><b>164</b></div><div class="bar-item"><span>二联律</span><div class="bar-track"><i style="width:31%"></i></div><b>38</b></div><div class="bar-item"><span>短阵</span><div class="bar-track"><i style="width:16%"></i></div><b>07</b></div></div>
+        </div>
       </div>
-      <p class="lead">产品不只面向消费级健康管理，而是嵌入医院已有的心电检查、动态心电、心律失常筛查、慢病随访和区域心电服务流程。</p>
-    </div>
-    <table class="path-table">
-      <thead><tr><th>应用路径</th><th>目标客户</th><th>价值点</th><th>支付/项目落点</th></tr></thead>
-      <tbody>
-        <tr><td>门诊动态心电</td><td>心内科、全科、老年科</td><td>替代或补充传统 Holter，提升佩戴舒适度</td><td>动态心电/心电监测相关项目</td></tr>
-        <tr><td>房颤筛查项目</td><td>卫健委、医联体、卒中中心</td><td>早筛高危人群，降低阵发性房颤漏诊</td><td>区域筛查、公共卫生/专项项目</td></tr>
-        <tr><td>体检异常复查</td><td>体检中心、健康管理中心</td><td>对心悸、早搏、房颤风险做延伸检查</td><td>自费 + 商保 + 院内检查</td></tr>
-        <tr><td>慢病随访</td><td>高血压、糖尿病、冠心病人群</td><td>发现并发心律异常，形成长期档案</td><td>慢病管理/门诊随访</td></tr>
-        <tr><td>术后和用药随访</td><td>消融术后、抗心律失常药物</td><td>监测复发、QT 风险、疗效变化</td><td>专科随访/院外管理</td></tr>
-      </tbody>
-    </table>
-    <div class="rule"></div>
-    <div class="two-col">
-      <div class="panel"><h3>医保支付落点说明</h3><p>动态心电、心电监测、远程心电、心律失常筛查和慢病随访在多地具有医疗服务项目或临床服务基础。具体收费、报销比例、门诊/住院适用范围和医保结算方式，以当地医保局、物价项目和医院 HIS/医保接口配置为准。</p></div>
-      <div class="panel"><h3>产品落地逻辑</h3><p>通过低负担长时程佩戴，提高阵发性心律失常捕捉率；通过算法预筛和医生审核，降低心电数据处理压力；通过结构化报告和区域后台，支持多机构协同管理。</p></div>
-    </div>
-  </section>
+      <div class="card-grid four"><article class="card"><span class="card-label">总量</span><h3>事件与负荷</h3></article><article class="card"><span class="card-label">模式</span><h3>成对与周期</h3></article><article class="card"><span class="card-label">时间</span><h3>高负荷时段</h3></article><article class="card"><span class="card-label">证据</span><h3>模板与片段</h3></article></div>
+    </section>
 
-  <section class="sheet" id="matrix" data-page="03">
-    <div class="section-head">
-      <div>
-        <p class="label">Clinical Portfolio</p>
-        <h2>面向医保友好场景的心电贴片应用矩阵</h2>
+    <section class="sheet sheet-coral" id="rhythm" data-group="algorithms">
+      <span class="folio">19 / 28</span>
+      <div class="section-head">Meta ECG Algorithm · Rhythm Events</div>
+      <h2 class="headline">过速、过缓、长 RR 与传导线索，<br>自动进入重点队列</h2>
+      <p class="lede">结合阈值、上下文和形态，把需要优先查看的节律事件集中呈现。</p>
+      <div class="card-grid four">
+        <article class="card"><span class="card-label">TACHY</span><h3>心动过速</h3><p>最快心率、持续时间、发生时段和活动上下文。</p></article>
+        <article class="card"><span class="card-label">BRADY</span><h3>心动过缓</h3><p>最低心率、夜间分布、持续时长和代表片段。</p></article>
+        <article class="card"><span class="card-label">PAUSE</span><h3>长 RR / 停搏</h3><p>最长 RR、事件次数、前后节律与原始波形。</p></article>
+        <article class="card"><span class="card-label">CONDUCTION</span><h3>传导异常线索</h3><p>可疑房室或束支传导异常片段的优先提示。</p></article>
       </div>
-      <p class="lead">以可形成报告、可进入临床流程的动态心电监测为核心，HRV 压力/恢复作为健康管理附加模块。</p>
-    </div>
-    <div class="scenario-grid">
-      <a class="scenario-card" data-tone="red" href="#af">
-        <h3>房颤/房扑</h3>
-        <p>长时程筛查、负荷统计、发作时间、疑似片段回放。</p>
-        <div class="chip-row"><span class="chip">优先级 1</span><span class="chip">医保匹配强</span><span class="chip">算法难度中</span><span class="chip">查看单页</span></div>
+      <div class="report-preview" style="min-height:320px;margin-top:26px">
+        <div class="report-head"><strong>节律事件优先队列</strong><small>24 H OVERVIEW</small></div>
+        <div class="event-list" style="margin-top:18px">
+          <div class="event"><time>02:17</time><b>最长 RR 3.24 s · 夜间</b><em>优先</em></div>
+          <div class="event"><time>06:42</time><b>显著心动过缓 · 38 bpm</b><em>复核</em></div>
+          <div class="event"><time>14:08</time><b>短阵心动过速 · 168 bpm</b><em>优先</em></div>
+          <div class="event"><time>20:36</time><b>症状事件 · 心悸 · 活动后</b><em>关联</em></div>
+        </div>
+        <div class="ecg-strip" style="margin-top:20px"><svg viewBox="0 0 900 90" preserveAspectRatio="none"><path d="M0 48h90l9-4 9 4h52l10-16 12 39 15-64 14 59 11-18h142l8-3 8 3h171l10-16 12 39 15-64 14 59 11-18h188" fill="none" stroke="#08777c" stroke-width="3"/></svg></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="qt" data-group="algorithms">
+      <span class="folio">20 / 28</span>
+      <div class="section-head">Meta ECG Algorithm · ST / QT / QTc</div>
+      <div class="split-grid">
+        <div class="copy-stack">
+          <span class="kicker cyan">ST TREND</span><h2 class="headline-sm">长时趋势，聚焦相对变化</h2>
+          <p class="lede">将 ST 相对基线变化与心率、活动和症状时段对齐，自动推荐重点复核区间。</p>
+          <div class="chart" style="height:250px;margin-top:26px"><svg viewBox="0 0 600 250" preserveAspectRatio="none"><path d="M0 142c62-6 84 5 130-3s72-21 113-7 70 8 115-4 71-55 112-48 62 47 130 39" fill="none" stroke="#08777c" stroke-width="5"/><path d="M0 180h600M0 100h600" stroke="#b9cdcc" stroke-width="1" stroke-dasharray="5 5"/></svg></div>
+          <div class="chart-labels"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        </div>
+        <div class="copy-stack">
+          <span class="kicker coral">QT / QTc</span><h2 class="headline-sm">用药节点前后，一页看清</h2>
+          <p class="lede">汇总 QT、RR 与 QTc 的动态趋势，支持启药、加量和联合用药阶段的专项随访。</p>
+          <div class="report-preview" style="min-height:310px;margin-top:26px">
+            <div class="report-head"><strong>QTc 趋势摘要</strong><small>MEDICATION FOLLOW-UP</small></div>
+            <div class="report-metrics"><div class="mini-metric"><b>418</b><span>基线 QTc · ms</span></div><div class="mini-metric"><b>426</b><span>当前 QTc · ms</span></div><div class="mini-metric"><b>+8</b><span>相对变化 · ms</span></div></div>
+            <div class="chart" style="height:120px"><svg viewBox="0 0 500 120" preserveAspectRatio="none"><path d="M0 83c62-4 75-7 124-3s70-22 115-13 65-6 103 2 64-11 158-3" fill="none" stroke="#e66852" stroke-width="4"/><g fill="#08777c"><circle cx="0" cy="83" r="5"/><circle cx="124" cy="80" r="5"/><circle cx="239" cy="67" r="5"/><circle cx="342" cy="69" r="5"/><circle cx="500" cy="66" r="5"/></g></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="scope-note">ST 与 QT/QTc 自动分析用于辅助筛选和趋势观察，医生可在原始波形中复测并完成最终审核。</div>
+    </section>
+
+    <section class="sheet sheet-lime" id="hrv" data-group="algorithms">
+      <span class="folio">21 / 28</span>
+      <div class="section-head">Autonomic &amp; Recovery Analytics</div>
+      <h2 class="headline">从 HRV 数字，<br>到个人恢复趋势</h2>
+      <p class="lede">优先展示个人基线、日内节律与连续随访变化，并与睡眠、活动、症状和事件共同解读。</p>
+      <div class="dashboard">
+        <div class="panel">
+          <h3>24 小时自主神经节律</h3>
+          <div class="chart" style="height:240px"><svg viewBox="0 0 700 240" preserveAspectRatio="none"><path d="M0 156c45-22 71-31 114-19s66 30 106 14 67-73 108-66 69 53 110 42 67-46 108-37 84 31 154 14" fill="none" stroke="#08777c" stroke-width="5"/><path d="M0 156c45-22 71-31 114-19s66 30 106 14 67-73 108-66 69 53 110 42 67-46 108-37 84 31 154 14V240H0z" fill="#d9f1f1"/></svg></div>
+          <div class="chart-labels"><span>00:00</span><span>睡眠</span><span>清晨</span><span>日间</span><span>晚间</span></div>
+        </div>
+        <div class="panel">
+          <h3>个人基线对比</h3>
+          <div class="stat-row" style="grid-template-columns:1fr 1fr"><div class="stat"><strong>46 ms</strong><span>RMSSD · 夜间</span></div><div class="stat"><strong>118 ms</strong><span>SDNN · 24 h</span></div><div class="stat"><strong>+12%</strong><span>恢复趋势</span></div><div class="stat"><strong>7 d</strong><span>连续观察</span></div></div>
+          <div class="chip-stack" style="margin-top:22px"><span class="chip">静息</span><span class="chip">活动</span><span class="chip">夜间</span><span class="chip">训练</span><span class="chip">恢复</span></div>
+        </div>
+      </div>
+      <div class="card-grid four"><article class="card"><span class="card-label">时域</span><h3>SDNN · RMSSD</h3></article><article class="card"><span class="card-label">频域</span><h3>VLF · LF · HF</h3></article><article class="card"><span class="card-label">非线性</span><h3>Poincaré · 熵</h3></article><article class="card"><span class="card-label">场景化</span><h3>睡眠 · 压力 · 恢复</h3></article></div>
+    </section>
+
+    <section class="sheet sheet-blue" id="fusion" data-group="algorithms">
+      <span class="folio">22 / 28</span>
+      <div class="section-head">Multi-modal Fusion</div>
+      <h2 class="headline">所有信号，<br>共享一条时间轴</h2>
+      <p class="lede">ECG 是连续主轴，其他传感器和生活事件提供上下文；系统自动关联“何时发生、同时发生了什么”。</p>
+      <div class="signal-stack">
+        <div class="signal-row"><b>ECG</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 24h100l8-3 8 3h30l9-13 11 28 14-42 13 38 10-11h140l8-3 8 3h30l9-13 11 28 14-42 13 38 10-11h250l9-13 11 28 14-42 13 38 10-11h113" fill="none" stroke="#082f35" stroke-width="3"/></svg></div><span>连续主轴</span></div>
+        <div class="signal-row"><b>SpO₂ / PPG</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 12c160 0 130 2 262 2s77 25 122 25 39-26 89-26 45 15 88 15 43-15 92-15 133 2 247 2" fill="none" stroke="#08777c" stroke-width="3"/></svg></div><span>血氧与脉搏</span></div>
+        <div class="signal-row"><b>MOTION</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><path d="M0 39h109l8-26 9 26h78l8-18 8 18h222l8-31 9 31h88l8-22 8 22h237" fill="none" stroke="#e2a83b" stroke-width="3"/></svg></div><span>活动与体位</span></div>
+        <div class="signal-row"><b>CONTEXT</b><div class="signal-track"><svg viewBox="0 0 900 46" preserveAspectRatio="none"><g fill="#e66852"><circle cx="117" cy="23" r="7"/><circle cx="452" cy="23" r="7"/><circle cx="655" cy="23" r="7"/></g><path d="M0 23h900" stroke="#b9cdcc" stroke-width="2"/></svg></div><span>症状 · 服药 · 海拔</span></div>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><b>01</b><h3>时间同步</h3><p>统一时钟与数据质量标记。</p></div><div class="flow-step"><b>02</b><h3>单信号检测</h3><p>各模块识别趋势与事件。</p></div><div class="flow-step"><b>03</b><h3>上下文关联</h3><p>判断多信号是否同时变化。</p></div><div class="flow-step"><b>04</b><h3>重点排序</h3><p>形成场景化摘要与复核入口。</p></div>
+      </div>
+      <div class="benefit">血氧下降时查看心率反应，运动或高原时理解活动上下文，精神心理随访中对齐睡眠与量表。</div>
+    </section>
+
+    <section class="sheet" id="validation" data-group="algorithms">
+      <span class="folio">23 / 28</span>
+      <div class="section-head">Validation System</div>
+      <h2 class="headline">从公开数据到真实世界，<br>建立可持续验证体系</h2>
+      <p class="lede">算法、设备、医生与场景项目四层联动，让每次版本升级都有依据、每份报告都有追溯。</p>
+      <div class="architecture">
+        <article class="arch-col" data-index="01 · ALGORITHM"><h3>算法工程验证</h3><p>公开数据、内部标注集、版本冻结与自动回归。</p><div class="chip-stack"><span class="chip">Sensitivity</span><span class="chip">PPV</span><span class="chip">F1</span><span class="chip">按事件评估</span></div></article>
+        <article class="arch-col featured" data-index="02 · SYSTEM"><h3>设备系统验证</h3><p>信号质量、续航、完整性、传输稳定性与异常恢复。</p><div class="chip-stack"><span class="chip">有效信号</span><span class="chip">数据完整</span><span class="chip">断点续传</span><span class="chip">压力测试</span></div></article>
+        <article class="arch-col" data-index="03 · REAL WORLD"><h3>医生与场景验证</h3><p>医生一致性、争议仲裁，以及按科室任务评价实际交付。</p><div class="chip-stack"><span class="chip">双人复核</span><span class="chip">盲法评估</span><span class="chip">项目指标</span><span class="chip">版本追踪</span></div></article>
+      </div>
+      <div class="scope-note">具体性能指标、适用人群和注册用途，以对应型号的验证资料、注册文件与项目方案为准。</div>
+    </section>
+
+    <section class="sheet sheet-cyan" id="product" data-group="delivery">
+      <span class="folio">24 / 28</span>
+      <div class="section-head">Product Portfolio</div>
+      <h2 class="headline">按任务选择组合，<br>按项目扩展能力</h2>
+      <div class="table-wrap"><table class="spec-table">
+        <thead><tr><th>产品层</th><th>建议配置</th><th>典型任务</th><th>核心交付</th></tr></thead>
+        <tbody>
+          <tr><td>ECG 贴片标准版</td><td>单导联 ECG、体动、事件标记；24 h–14 d 可配置</td><td>门诊、筛查、术后、康复、透析</td><td>节律、负荷、趋势、片段与医生报告</td></tr>
+          <tr><td>多模态扩展版</td><td>ECG + PPG/SpO₂ + 体动/体位</td><td>睡眠、高原、复合慢病</td><td>多信号联动与场景专项报告</td></tr>
+          <tr><td>专业研究版</td><td>多导/多模块接入、开放数据与研究接口</td><td>睡眠实验室、多中心科研、算法验证</td><td>数据字典、质量标签与研究数据包</td></tr>
+          <tr><td>云端工作台</td><td>自动分析、波形回放、报告审核、队列管理</td><td>单科室、医联体与区域项目</td><td>医生工作台、项目驾驶舱与运营报表</td></tr>
+        </tbody>
+      </table></div>
+      <div class="card-grid four">
+        <article class="card"><span class="card-label">采样</span><h3>250 / 500 Hz</h3><p>按硬件和任务方案配置。</p></article>
+        <article class="card"><span class="card-label">时长</span><h3>24 h–14 d</h3><p>匹配门诊、随访与筛查周期。</p></article>
+        <article class="card"><span class="card-label">连接</span><h3>本地缓存 + BLE</h3><p>支持断点续传和批量设备管理。</p></article>
+        <article class="card"><span class="card-label">安全</span><h3>加密 + 权限</h3><p>分级访问、审计与数据导出控制。</p></article>
+      </div>
+      <div class="scope-note">表中为方案级建议配置，最终参数以具体硬件型号、技术协议和注册资料为准。</div>
+    </section>
+
+    <section class="sheet" id="workflow" data-group="delivery">
+      <span class="folio">25 / 28</span>
+      <div class="section-head">From Wear to Report</div>
+      <h2 class="headline">六步完成，<br>从佩戴到医生报告的闭环</h2>
+      <div class="flow flow-six" style="margin-top:52px">
+        <div class="flow-step"><b>01</b><h3>建档</h3><p>选择场景模板与佩戴时长。</p></div><div class="flow-step"><b>02</b><h3>佩戴</h3><p>扫码绑定并完成贴附。</p></div><div class="flow-step"><b>03</b><h3>记录</h3><p>连续采集并标记事件。</p></div><div class="flow-step"><b>04</b><h3>上传</h3><p>检查完整性并进入平台。</p></div><div class="flow-step"><b>05</b><h3>分析</h3><p>生成趋势、事件与片段。</p></div><div class="flow-step"><b>06</b><h3>审核</h3><p>医生回放并签发报告。</p></div>
+      </div>
+      <div class="split-grid" style="margin-top:48px">
+        <div class="report-preview">
+          <div class="report-head"><strong>场景化专项报告</strong><small>ONE REPORT · FULL CONTEXT</small></div>
+          <div class="report-metrics"><div class="mini-metric"><b>7 d</b><span>连续记录</span></div><div class="mini-metric"><b>96%</b><span>有效信号</span></div><div class="mini-metric"><b>12</b><span>重点事件</span></div></div>
+          <div class="ecg-strip"><svg viewBox="0 0 650 80" preserveAspectRatio="none"><path d="M0 43h72l8-4 8 4h38l9-15 11 36 14-58 13 53 10-16h100l8-4 8 4h38l9-15 11 36 14-58 13 53 10-16h125l8-4 8 4h70" fill="none" stroke="#08777c" stroke-width="3"/></svg></div>
+          <div class="report-note">标准摘要 + 场景指标 + 重点事件 + 原始波形 + 医生审核结论。</div>
+        </div>
+        <div class="copy-stack">
+          <span class="kicker">四类标准交付</span>
+          <div class="card-grid two">
+            <article class="card"><span class="card-label">01</span><h3>动态心电摘要</h3><p>心率、节律、负荷与事件。</p></article><article class="card"><span class="card-label">02</span><h3>场景专项报告</h3><p>睡眠、高原、康复与精神心理。</p></article><article class="card"><span class="card-label">03</span><h3>项目管理报表</h3><p>进度、质量、队列与转诊闭环。</p></article><article class="card"><span class="card-label">04</span><h3>科研数据包</h3><p>去标识化数据、字典和质量标签。</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet-lime" id="deployment" data-group="delivery">
+      <span class="folio">26 / 28</span>
+      <div class="section-head">Deployment &amp; Co-creation</div>
+      <h2 class="headline">从单科室试点，<br>到区域规模化部署</h2>
+      <p class="lede">从最小可行场景出发，快速验证流程，再把设备、算法、报告和运营模板固化成可复制产品。</p>
+      <div class="architecture">
+        <article class="arch-col" data-index="01 · PILOT"><h3>单科室试点</h3><p>设备套装、云端账号、报告模板和使用培训，4–8 周完成真实流程验证。</p><div class="chip-stack"><span class="chip">门诊</span><span class="chip">睡眠</span><span class="chip">康复</span></div></article>
+        <article class="arch-col featured" data-index="02 · PLATFORM"><h3>多科室共享</h3><p>以心电能力中心向睡眠、精神、康复、肾内和体检等科室提供标准化服务。</p><div class="chip-stack"><span class="chip">统一设备池</span><span class="chip">报告中心</span><span class="chip">权限隔离</span></div></article>
+        <article class="arch-col" data-index="03 · SCALE"><h3>区域 / 科研项目</h3><p>机构分级、任务批发、专家集中复核、项目驾驶舱和多中心数据交付。</p><div class="chip-stack"><span class="chip">医联体</span><span class="chip">队列研究</span><span class="chip">API</span></div></article>
+      </div>
+      <div class="timeline"><div class="time-point"><strong>需求共创</strong><span>明确人群、场景与目标</span></div><div class="time-point"><strong>方案设计</strong><span>选择传感器和报告</span></div><div class="time-point"><strong>小规模试点</strong><span>跑通完整工作流</span></div><div class="time-point"><strong>指标复盘</strong><span>评估质量与效率</span></div><div class="time-point"><strong>规模部署</strong><span>产品固化与复制</span></div></div>
+    </section>
+
+    <section class="sheet" id="safety" data-group="delivery">
+      <span class="folio">27 / 28</span>
+      <div class="section-head">Safety, Compliance &amp; Boundaries</div>
+      <h2 class="headline">让产品表达更有力，<br>也让交付边界更清晰</h2>
+      <div class="card-grid two" style="margin-top:36px">
+        <article class="card"><span class="card-label">专业审核</span><h3>算法辅助，医生结论</h3><p>平台自动结果用于辅助分析，最终结论由专业人员结合临床资料审核。</p></article>
+        <article class="card"><span class="card-label">场景配置</span><h3>按任务选择传感器</h3><p>佩戴时长、信号组合与诊疗路径按机构规范、注册范围和项目方案配置。</p></article>
+        <article class="card"><span class="card-label">专科路径</span><h3>连续数据补充决策</h3><p>睡眠、高原和精神心理等任务遵循相应专科流程，本方案提供生理趋势与风险线索。</p></article>
+        <article class="card"><span class="card-label">皮肤与设备</span><h3>规范贴附和观察</h3><p>遵循禁忌、皮肤评估、贴附更换、设备清洁和不良事件处理要求。</p></article>
+        <article class="card"><span class="card-label">数据安全</span><h3>全链路权限与审计</h3><p>落实知情同意、最小权限、传输存储加密、访问审计和科研去标识化。</p></article>
+        <article class="card"><span class="card-label">传播口径</span><h3>连续监测与辅助评估</h3><p>对外优先使用“连续监测、风险筛查、趋势观察、辅助评估、医生审核报告”。</p></article>
+      </div>
+      <a class="cta-panel cta-link" href="materials.html#hub" aria-label="进入产品资料中心">
+        <div><h3>查看产品资料、配置说明与样例报告</h3><p>进入八场景资料中心，查看详细方案、演示报告与试点交付内容。</p></div>
+        <div class="cta-arrow" aria-hidden="true">→</div>
       </a>
-      <a class="scenario-card" data-tone="teal" href="#premature">
-        <h3>室早/房早/早搏负荷</h3>
-        <p>早搏次数、负荷比例、二联律/三联律、成对早搏。</p>
-        <div class="chip-row"><span class="chip">优先级 2</span><span class="chip">医生高频需求</span><span class="chip">长程监测适配</span><span class="chip">查看单页</span></div>
-      </a>
-      <a class="scenario-card" data-tone="blue" href="#rhythm">
-        <h3>心动过缓/过速/长间歇</h3>
-        <p>阈值告警、发作记录、持续时间统计，适合规则模型。</p>
-        <div class="chip-row"><span class="chip">优先级 3</span><span class="chip">规则清晰</span><span class="chip">审核效率高</span><span class="chip">查看单页</span></div>
-      </a>
-      <a class="scenario-card" data-tone="amber" href="#conduction">
-        <h3>传导阻滞/病窦风险</h3>
-        <p>漏搏、长 RR 间期、夜间低心率、可疑传导异常。</p>
-        <div class="chip-row"><span class="chip">优先级 4</span><span class="chip">晕厥评估</span><span class="chip">起搏器随访</span><span class="chip">查看单页</span></div>
-      </a>
-      <a class="scenario-card" data-tone="blue" href="#ischemia">
-        <h3>冠心病/心肌缺血辅助监测</h3>
-        <p>ST 段趋势、症状事件关联、活动状态对照；单导联需谨慎表达。</p>
-        <div class="chip-row"><span class="chip">趋势提示</span><span class="chip">不替代 12 导联</span><span class="chip">查看单页</span></div>
-      </a>
-      <a class="scenario-card" data-tone="red" href="#qt">
-        <h3>药物性 QT 延长风险</h3>
-        <p>QT/QTc 趋势、异常片段提示、用药前后对比。</p>
-        <div class="chip-row"><span class="chip">二期扩展</span><span class="chip">药物安全</span><span class="chip">需拒判机制</span><span class="chip">查看单页</span></div>
-      </a>
-      <a class="scenario-card" data-tone="teal" href="#chronic">
-        <h3>慢病人群心律风险</h3>
-        <p>高血压、糖尿病、冠心病人群并发心律异常筛查。</p>
-        <div class="chip-row"><span class="chip">随访档案</span><span class="chip">区域项目</span><span class="chip">查看单页</span></div>
-      </a>
-      <a class="scenario-card" data-tone="amber" href="#hrv">
-        <h3>精神压力/疲劳/恢复</h3>
-        <p>HRV 压力评分、夜间恢复、疲劳趋势，作为附加值模块。</p>
-        <div class="chip-row"><span class="chip">健康管理</span><span class="chip">不做精神疾病诊断</span><span class="chip">查看单页</span></div>
-      </a>
-    </div>
-  </section>
+    </section>
 
-  <section class="sheet" id="af" data-page="04">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>AF / AFL 负荷筛查</b><span>发作时间轴 · 总负荷 · 最长发作 · 典型片段</span></div>
-      </div>
-      <div>
-        <p class="label">Application Scene · Atrial Fibrillation</p>
-        <div class="app-titlebar"><span class="tag red">优先级 1</span><span class="code">AF / AFL SCREENING</span></div>
-        <h2>房颤/房扑长时程筛查</h2>
-        <p class="lead">贴片连续采集 ECG 信号，系统基于 R 峰检测、RR 间期不规则性、P 波可疑缺失、节律稳定性和噪声质量评分，对疑似房颤/房扑片段进行自动标注。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>连续 ECG 采集结合节律分析，输出发作次数、最长发作时长、总负荷和典型片段。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于疑似阵发性房颤、卒中高危、心悸、老年体检、术后随访和慢病管理人群。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>完成患者建档并选择佩戴时长。</li><li>按推荐位置贴附胸前贴片。</li><li>佩戴结束后上传数据并进入医生审核。</li></ul></div>
-          <div class="info-card"><h3>规格特点</h3><ul><li>疑似 AF 片段自动标注。</li><li>发作负荷统计和事件时间轴。</li><li>原始波形回放与医生复核。</li></ul></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>R 峰检测 + RR 间期不规则性 + 信号质量门控 + 片段分类模型，输出疑似 AF/AFL episode。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开基准：</strong>PhysioNet/CinC 2017 单导联 AF 四分类第一梯队综合 F1 约 0.83。<strong>内部目标：</strong>AF sensitivity ≥90%、PPV ≥85%，同步评估 AF burden 误差。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>房颤总负荷、最长发作、发作时间轴、典型 ECG 片段和医生审核结论。</p></div>
+    <section class="sheet sheet-dark" id="contact" data-group="delivery">
+      <span class="folio">28 / 28</span>
+      <div class="section-head">Start With One Scenario</div>
+      <div class="contact-grid">
+        <div>
+          <span class="kicker cyan">一个贴片 · 更多入口</span>
+          <h2 class="display">从一个场景开始，<br>把连续数据变成<em>产品能力</em></h2>
+          <p class="lede">在线查看八类场景方案与样例报告，也可申请演示、发起科室试点或共建科研队列。</p>
+          <div class="contact-list">
+            <div class="contact-item"><span>MATERIALS</span><b>8 套场景方案 · 8 份样例报告</b></div>
+            <div class="contact-item"><span>DELIVERY</span><b>设备 · 平台 · 模板 · 培训 · 试点支持</b></div>
+            <div class="contact-item"><span>COOPERATION</span><b>科室试点 · 区域项目 · 科研共建</b></div>
+          </div>
         </div>
+        <a class="materials-entry-link" href="materials.html#hub" aria-label="进入产品资料中心，查看八套场景方案与八份样例报告">
+          <div class="materials-document-icon" aria-hidden="true"><b>8</b><span>SCENARIOS</span><i></i><i></i><i></i></div>
+          <strong>进入产品资料中心</strong>
+          <span>查看 8 套详细方案与 8 份样例报告 →</span>
+        </a>
       </div>
-    </div>
-  </section>
+      <div class="footer-line"><span>连续 ECG · 多模态感知 · 云端智能分析</span><span>END / 28</span></div>
+    </section>
 
-  <section class="sheet" id="premature" data-page="05">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>PAC / PVC 早搏负荷</b><span>总数 · 负荷比例 · 成对/短阵 · 昼夜分布</span></div>
+    <section class="sheet" id="sources" data-group="delivery" data-nav-parent="contact">
+      <span class="folio">A1</span>
+      <div class="section-head">Research &amp; Product References</div>
+      <h2 class="headline-sm">内容调研与方案依据</h2>
+      <div class="card-grid two" style="margin-top:30px">
+        <article class="card"><span class="card-label">动态心电</span><h3>ISHNE-HRS 共识</h3><p>心悸、晕厥、长程房颤监测与动态 ECG 设备选择。<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6931745/">pmc.ncbi.nlm.nih.gov</a></p></article>
+        <article class="card"><span class="card-label">睡眠</span><h3>AASM 诊断指南</h3><p>PSG/HSAT 的传感器组合和适用路径。<br><a href="https://aasm.org/resources/clinicalguidelines/diagnostic-testing-osa.pdf">aasm.org</a></p></article>
+        <article class="card"><span class="card-label">精神心理</span><h3>HRV 与 QTc 资料</h3><p>HRV 跨诊断综述与 APA 精神类药物 QTc 资源文件。<br><a href="https://pubmed.ncbi.nlm.nih.gov/37881808/">PubMed</a> · <a href="https://www.psychiatry.org/File%20Library/Psychiatrists/Directories/Library-and-Archive/resource_documents/Resource-Document-2018-QTc-Prolongation-and-Psychotropic-Med.pdf">APA</a></p></article>
+        <article class="card"><span class="card-label">高原</span><h3>WMS 与 Lake Louise</h3><p>高原病实践指南、评分体系及可穿戴 ECG/HRV 研究。<br><a href="https://journals.sagepub.com/doi/abs/10.1016/j.wem.2023.05.013">WMS</a> · <a href="https://ismm.org/wp-content/uploads/2020/04/ham.2017.pdf">LLS</a></p></article>
+        <article class="card"><span class="card-label">随访与筛查</span><h3>可穿戴 ECG 临床研究</h3><p>心脏术后与高风险房颤居家贴片监测研究。<br><a href="https://pubmed.ncbi.nlm.nih.gov/34448866/">Post-surgery</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29998336/">AF screening</a></p></article>
+        <article class="card"><span class="card-label">慢病与康复</span><h3>透析与康复研究</h3><p>14 天透析人群贴片监测和心脏康复可穿戴 ECG 应用。<br><a href="https://pubmed.ncbi.nlm.nih.gov/31564195/">Dialysis</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38032699/">Rehabilitation</a></p></article>
       </div>
-      <div>
-        <p class="label">Application Scene · Premature Beat Burden</p>
-        <div class="app-titlebar"><span class="tag">优先级 2</span><span class="code">PAC / PVC BURDEN</span></div>
-        <h2>室早/房早负荷分析</h2>
-        <p class="lead">系统通过 R 峰定位、搏动间期变化、QRS 形态聚类和代偿间歇特征，对房性早搏、室性早搏及可疑异常搏动进行分类统计。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>基于提前搏动、代偿间歇和 QRS 形态变化，自动聚合早搏事件和高负荷片段。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于心悸、胸闷、体检发现早搏、心肌病风险评估、用药随访及心内科门诊患者。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>患者佩戴期间可记录症状事件。</li><li>报告自动关联症状时间与 ECG 片段。</li><li>医生复核典型片段后签发结论。</li></ul></div>
-          <div class="info-card"><h3>规格特点</h3><ul><li>PAC/PVC 分型统计。</li><li>单发、成对、短阵和二联律/三联律识别。</li><li>昼夜分布与高负荷片段提示。</li></ul></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>R 峰定位 + RR 提前性 + 代偿间歇 + QRS 形态聚类，区分 PAC/PVC 和可疑异常搏动。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开基准：</strong>MIT-BIH/AAMI 患者级拆分下 PVC 通常可做到 90%+ sensitivity/PPV，PAC 更受单导联 P 波质量影响。<strong>内部目标：</strong>PVC 负荷误差 ≤10%。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>早搏总数、负荷比例、昼夜分布、成对/短阵、二联律/三联律和高负荷片段。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="scope-note">本页用于产品方案调研溯源。网页中的示例数字均为界面演示数据，不代表具体型号实际性能或临床结论。</div>
+    </section>
+  </main>
 
-  <section class="sheet" id="rhythm" data-page="06">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>心率异常与长间歇</b><span>低心率 · 高心率 · 长 RR · 突发突止</span></div>
-      </div>
-      <div>
-        <p class="label">Application Scene · Heart Rate Events</p>
-        <div class="app-titlebar"><span class="tag blue">优先级 3</span><span class="code">BRADY / TACHY / PAUSE</span></div>
-        <h2>心动过缓、心动过速与长间歇</h2>
-        <p class="lead">基于连续心率曲线和 RR 间期阈值规则，识别低心率、高心率、长 RR 间歇、突发突止性心动过速等事件。规则清晰、可解释性强，适合医生快速审核。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>连续 RR 间期分析结合信号质量评分，降低贴片脱落和强噪声导致的误报。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于晕厥、头晕、乏力、心悸、疑似病态窦房结综合征、起搏器术前评估和术后随访。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>按医嘱设置监测时长和关键阈值。</li><li>系统自动记录事件起止时间。</li><li>保留事件前后原始 ECG 片段。</li></ul></div>
-          <div class="info-card"><h3>规格特点</h3><ul><li>支持阈值配置和夜间低心率标识。</li><li>长间歇优先级提示。</li><li>事件级回放便于审核。</li></ul></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>连续 RR 序列规则判断 + SQI 伪差过滤，识别心动过缓、心动过速、长 RR 间歇和突发突止事件。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>算法底座：</strong>公开 QRS 检测研究可达 99% 级 sensitivity/PPV。<strong>内部目标：</strong>长 RR sensitivity ≥95%、长间歇 PPV ≥90%，并统计事件起止时间误差。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>最低/最高心率、事件次数、持续时长、夜间低心率标识和事件前后原始波形。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet" id="conduction" data-page="07">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>传导阻滞 / 病窦风险</b><span>漏搏 · 长 RR · 夜间低心率 · 可疑传导异常</span></div>
-      </div>
-      <div>
-        <p class="label">Application Scene · Conduction & Sick Sinus Risk</p>
-        <div class="app-titlebar"><span class="tag amber">优先级 4</span><span class="code">AV BLOCK / SSS RISK</span></div>
-        <h2>房室传导阻滞与病态窦房结风险提示</h2>
-        <p class="lead">围绕晕厥、头晕、夜间低心率和起搏器评估场景，系统通过长 RR、漏搏模式、低心率持续时间和事件片段回放，提示可疑传导异常和病窦风险。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>基于连续 RR 间期、心率趋势和事件上下文，筛选长间歇、疑似漏搏、夜间低心率和节律暂停片段。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于晕厥、头晕、乏力、老年低心率、疑似传导阻滞、起搏器术前评估和术后随访。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>设置长 RR 和低心率阈值。</li><li>结合患者症状按钮和活动状态。</li><li>医生复核长间歇前后波形。</li></ul></div>
-          <div class="info-card"><h3>合规边界</h3><p>单导联贴片用于风险提示和动态事件捕捉，复杂传导阻滞类型需结合 12 导联 ECG 和临床判断。</p></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>RR 序列规则 + 长间歇阈值 + 漏搏候选片段 + SQI 脱落过滤，优先保障事件级可解释性。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>算法底座：</strong>依赖 R 峰检测 99% 级性能和 SQI 拒判。<strong>内部目标：</strong>长间歇 PPV ≥90%、低心率事件一致性 ≥90%，假性脱落误报单独统计。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>长间歇次数、最长 RR、夜间低心率分布、可疑传导异常片段和起搏器评估随访建议。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet" id="ischemia" data-page="08">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>冠心病 / 心肌缺血辅助监测</b><span>ST 趋势 · 症状关联 · 活动状态对照</span></div>
-      </div>
-      <div>
-        <p class="label">Application Scene · Ischemia Trend Support</p>
-        <div class="app-titlebar"><span class="tag blue">趋势提示</span><span class="code">ST TREND / SYMPTOM LINK</span></div>
-        <h2>冠心病与心肌缺血辅助监测</h2>
-        <p class="lead">面向冠心病患者院外随访和胸闷胸痛症状关联场景，系统记录症状事件、活动状态和单导联 ST 趋势变化，为医生复查和进一步检查提供线索。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>在信号质量合格片段中观察 ST 段相对变化趋势，并与症状事件、心率和活动状态进行时间对照。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于冠心病随访、胸闷胸痛症状记录、体检异常复查和院外连续观察。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>佩戴期间记录胸闷、胸痛、运动和用药事件。</li><li>系统汇总 ST 趋势和事件时间轴。</li><li>异常提示需医生结合 12 导联和临床资料判断。</li></ul></div>
-          <div class="info-card"><h3>合规边界</h3><p>单导联贴片不替代标准 12 导联 ECG、心肌酶、影像检查或急诊胸痛流程。</p></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>基线校正 + ST 相对偏移估计 + 心率/活动状态对照 + 低质量片段拒判，输出趋势而非直接诊断。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>定位：</strong>单导联 ST 不做强诊断准确率承诺。<strong>内部目标：</strong>ST 趋势一致性 ≥80%、症状事件关联准确率 ≥85%，不可判读率和噪声误报率单独披露。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>症状事件时间轴、心率与活动对照、ST 趋势图、可疑片段回放和复查建议。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet" id="qt" data-page="09">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>药物性 QT 延长风险</b><span>QT/QTc 趋势 · 用药前后对比 · 拒判机制</span></div>
-      </div>
-      <div>
-        <p class="label">Application Scene · Drug Safety QT Monitoring</p>
-        <div class="app-titlebar"><span class="tag red">二期扩展</span><span class="code">QT / QTC SAFETY</span></div>
-        <h2>药物性 QT 延长风险监测</h2>
-        <p class="lead">面向抗心律失常药物、部分精神科药物、肿瘤相关药物等用药随访场景，系统可扩展 QT/QTc 趋势监测，辅助观察用药前后变化和长 QT 风险。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>在可判读心搏中进行 QRS 起点、T 波终点和 RR 间期估计，结合 Bazett/Fridericia 等校正公式观察 QTc 趋势。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于用药前后随访、药物安全管理、专科门诊复查和院外连续观察。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>采集用药前基线和用药后随访 ECG。</li><li>系统自动标记可判读与不可判读片段。</li><li>医生结合标准 ECG 复核 QT/QTc 风险。</li></ul></div>
-          <div class="info-card"><h3>合规边界</h3><p>QT/QTc 依赖 T 波终点质量，单导联场景需设置不可判读拒判机制，不替代标准 12 导联测量。</p></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>波形边界检测 + T 波终点估计 + 心率校正 + 可判读质量评分，输出 QT/QTc 趋势和风险提示。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开参考：</strong>QTNet 报告单导联 QT MAE 约 12 ms，药物性 QTc 延长检测 sensitivity 87%、specificity 77%。<strong>内部目标：</strong>QTc MAE ≤15 ms。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>用药前后 QT/QTc 趋势、异常片段、不可判读片段占比和药物安全随访提示。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet" id="chronic" data-page="10">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>慢病人群心律风险</b><span>高血压 · 糖尿病 · 冠心病 · 区域随访</span></div>
-      </div>
-      <div>
-        <p class="label">Application Scene · Chronic Disease Follow-up</p>
-        <div class="app-titlebar"><span class="tag green">区域项目</span><span class="code">CHRONIC CARE ECG RISK</span></div>
-        <h2>高血压/糖尿病慢病人群心律风险筛查</h2>
-        <p class="lead">面向基层慢病管理和区域筛查项目，系统将房颤、早搏负荷、心率异常、长间歇和 HRV 趋势汇总为随访档案，帮助慢病人群早期发现并发心律风险。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>以多次贴片监测结果形成个体心律档案，观察异常事件、负荷变化和随访趋势。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于高血压、糖尿病、冠心病、老年人群、基层家庭医生随访和区域筛查项目。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>按项目批量建档并分配贴片。</li><li>基层完成佩戴和数据上传。</li><li>上级医院审核阳性报告并转诊随访。</li></ul></div>
-          <div class="info-card"><h3>项目价值</h3><p>适合“基层采集 + 上级审核 + 区域质控”的医联体/医共体工作流。</p></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>组合 AF、PAC/PVC、心率事件、长间歇、SQI 和 HRV 趋势，形成慢病随访风险分层。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>项目指标：</strong>慢病筛查不以单一 accuracy 表达。<strong>内部目标：</strong>有效采集率 ≥85%-90%，阳性事件经医生审核确认，报告周转时间和转诊闭环率纳入质控。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>个人心律档案、异常事件摘要、随访趋势、阳性患者清单和区域项目质控报表。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet" id="hrv" data-page="11">
-    <div class="application-page">
-      <div class="app-visual">
-        <div class="torso"><div class="chest-patch"></div></div>
-        <div class="app-badge"><b>HRV 恢复评估</b><span>SDNN · RMSSD · 夜间恢复 · 个体基线</span></div>
-      </div>
-      <div>
-        <p class="label">Add-on Module · HRV Recovery Assessment</p>
-        <div class="app-titlebar"><span class="tag amber">附加模块</span><span class="code">HRV / RECOVERY</span></div>
-        <h2>自主神经与压力恢复辅助评估</h2>
-        <p class="lead">HRV 模块作为动态心电报告的健康管理附加能力，不作为精神疾病诊断工具。其价值在于帮助医院、体检中心和健康管理机构观察个体恢复状态、疲劳趋势和睡眠期自主神经变化。</p>
-        <div class="info-grid">
-          <div class="info-card"><h3>产品原理</h3><p>基于清洗后的 NN 间期计算 SDNN、RMSSD、pNN50、夜间 HRV、静息心率和个体基线偏离。</p></div>
-          <div class="info-card"><h3>适用范围</h3><p>适用于健康体检、高压职业人群管理、慢病随访、睡眠与疲劳评估、康复管理和保险健康服务。</p></div>
-          <div class="info-card"><h3>使用说明</h3><ul><li>建议采集至少 24 小时 ECG。</li><li>趋势评估建议周期性采集。</li><li>以个体历史基线为主要参照。</li></ul></div>
-          <div class="info-card"><h3>合规表达</h3><ul><li>压力负荷提示。</li><li>自主神经平衡评估。</li><li>恢复状态趋势。</li><li>避免焦虑/抑郁诊断表述。</li></ul></div>
-          <div class="info-card algo-card"><h3>算法实现</h3><p>NN 间期清洗 + SDNN/RMSSD/pNN50 + 夜间静息窗口 + 个体基线偏离评分。</p></div>
-          <div class="info-card algo-card"><h3>准确率参考</h3><p><strong>公开参考：</strong>WESAD 压力二分类研究可达 90%+，SELF-CARE 报告约 94% accuracy。<strong>产品口径：</strong>输出恢复/压力趋势，不做精神疾病诊断。</p></div>
-          <div class="info-card algo-card"><h3>报告输出</h3><p>夜间 HRV、恢复评分、压力负荷趋势、疲劳提示和体检/慢病随访附页。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet" id="product" data-page="12">
-    <div class="section-head">
-      <div>
-        <p class="label">Featured Product · Medical ECG Patch</p>
-        <h2>MEP-7 医疗级可穿戴心电贴片</h2>
-      </div>
-      <p class="lead">面向医院动态心电、基层筛查和区域心电项目的连续 ECG 采集终端。贴片小型化、低功耗、长时程采集，可与云端分析平台和医生工作站配套使用。</p>
-    </div>
-    <div class="two-col">
-      <div class="panel"><h3>产品原理</h3><p>贴片通过医用电极与皮肤形成稳定导电界面，连续采集胸前单导联 ECG 信号。设备端完成基础信号采集、时间戳记录、状态监测和本地缓存；云端平台完成信号质量评估、R 峰检测、节律分析、异常片段筛选和结构化报告生成。</p></div>
-      <div class="panel"><h3>适用范围</h3><p>适用于医疗机构开展动态心电监测、疑似心律失常筛查、术后随访、慢病人群心律风险评估、体检异常复查和区域心电筛查项目。</p></div>
-    </div>
-    <div class="rule"></div>
-    <table>
-      <thead><tr><th>型号</th><th>建议场景</th><th>监测时长</th><th>数据方式</th></tr></thead>
-      <tbody>
-        <tr><td>MEP-24</td><td>门诊动态心电、术前术后评估</td><td>24 小时</td><td>本地存储/蓝牙同步</td></tr>
-        <tr><td>MEP-72</td><td>阵发性心悸、短期筛查</td><td>72 小时</td><td>本地存储/云端上传</td></tr>
-        <tr><td>MEP-7</td><td>房颤筛查、早搏负荷、慢病随访</td><td>7 天</td><td>本地存储 + 云端分析</td></tr>
-        <tr><td>MEP-14</td><td>低频发作捕捉、区域筛查</td><td>14 天</td><td>长时程存储 + 批量上传</td></tr>
-      </tbody>
-    </table>
-    <div class="info-grid">
-      <div class="info-card"><h3>连续 ECG 采集</h3><p>适配长时程动态心电场景。</p></div>
-      <div class="info-card"><h3>低负担佩戴</h3><p>轻薄贴片式形态，降低传统 Holter 线缆负担。</p></div>
-      <div class="info-card"><h3>信号质量评分</h3><p>减少噪声片段对报告效率的影响。</p></div>
-      <div class="info-card"><h3>报告回放</h3><p>自动标注疑似异常事件，医生快速复核原始波形。</p></div>
-    </div>
-  </section>
-
-  <section class="sheet" id="workflow" data-page="13">
-    <div class="section-head">
-      <div>
-        <p class="label">Clinical Workflow</p>
-        <h2>从贴片采集到医生签发报告</h2>
-      </div>
-      <p class="lead">标准流程适配单院动态心电、区域心电中心和基层筛查项目。</p>
-    </div>
-    <div class="step-flow">
-      <div class="step"><b>01 建档开单</b><span>创建患者档案，选择监测时长和报告模板。</span></div>
-      <div class="step"><b>02 贴片佩戴</b><span>贴附设备，确认信号质量和设备状态。</span></div>
-      <div class="step"><b>03 事件记录</b><span>记录心悸、胸闷、运动、睡眠、用药等事件。</span></div>
-      <div class="step"><b>04 数据上传</b><span>本地导入、蓝牙同步或云端上传。</span></div>
-      <div class="step"><b>05 算法预分析</b><span>生成待审核事件列表和典型片段。</span></div>
-      <div class="step"><b>06 医生审核</b><span>查看原始波形，修改事件，填写意见。</span></div>
-      <div class="step"><b>07 随访管理</b><span>阳性结果转诊、复查、慢病档案管理。</span></div>
-    </div>
-    <div class="callout"><strong>区域管理能力：</strong>支持多机构账号、基层采集、上级医院审核、异常优先级队列、报告质控、项目统计和阳性患者随访管理。可按医院流程对接 HIS、LIS、EMR、区域平台、报告系统和医保项目字段。</div>
-  </section>
-
-  <section class="sheet" id="algorithm" data-page="14">
-    <div class="section-head">
-      <div>
-        <p class="label">AI-assisted ECG Analysis</p>
-        <h2>可解释的心电自动分析与医生审核工作流</h2>
-      </div>
-      <p class="lead">系统采用传统信号处理、规则模型和可解释机器学习相结合的方式，以提高医生审核效率为核心，而不是完全替代医生。</p>
-    </div>
-    <div class="stack">
-      <div class="layer"><b>信号预处理</b><span>带通滤波、工频抑制、基线漂移校正。</span></div>
-      <div class="layer"><b>质量评估</b><span>识别脱落、强运动干扰、肌电噪声和低质量片段。</span></div>
-      <div class="layer"><b>R 峰检测</b><span>定位每一次心搏，生成 RR 间期序列。</span></div>
-      <div class="layer"><b>节律分析</b><span>识别心率异常、节律不齐、疑似房颤和突发事件。</span></div>
-      <div class="layer"><b>形态分析</b><span>对 QRS 形态、早搏形态和异常搏动进行聚类。</span></div>
-      <div class="layer"><b>趋势分析</b><span>面向 ST、QT/QTc 和 HRV 输出趋势提示、不可判读片段和个体基线偏离。</span></div>
-      <div class="layer"><b>区域随访</b><span>聚合慢病人群异常事件、阳性清单、随访趋势和项目质控指标。</span></div>
-      <div class="layer"><b>医生复核</b><span>医生查看原始 ECG、修改事件类型并签发报告。</span></div>
-    </div>
-    <div class="rule"></div>
-    <table>
-      <thead><tr><th>产品应用页</th><th>核心算法模块</th><th>准确率 / 验证口径</th><th>报告输出</th></tr></thead>
-      <tbody>
-        <tr><td>房颤/房扑</td><td>RR 不规则性、片段分类、SQI 门控</td><td>公开 F1≈0.83；内部目标 Se ≥90%、PPV ≥85%</td><td>AF burden、最长发作、发作时间轴</td></tr>
-        <tr><td>室早/房早</td><td>提前搏动、代偿间歇、QRS 聚类</td><td>PVC 公开/内部可按 90%+ 目标推进；PAC 单独验证</td><td>早搏负荷、二联律/三联律、昼夜分布</td></tr>
-        <tr><td>心率异常</td><td>RR 阈值、突发突止、低质量过滤</td><td>QRS 底座 99% 级；长 RR Se ≥95%、PPV ≥90%</td><td>心动过缓/过速、长间歇、事件片段</td></tr>
-        <tr><td>传导/病窦</td><td>漏搏候选、长间歇、夜间低心率</td><td>长间歇 PPV ≥90%；低心率事件一致性 ≥90%</td><td>可疑传导异常片段、起搏器评估线索</td></tr>
-        <tr><td>缺血辅助</td><td>ST 趋势、症状事件关联、拒判机制</td><td>趋势一致性目标 ≥80%；不可判读率单独披露</td><td>症状时间轴、ST 趋势、复查建议</td></tr>
-        <tr><td>QT 安全</td><td>波形边界、T 波终点、QTc 校正</td><td>QTNet 参考 MAE≈12 ms；内部目标 QTc MAE ≤15 ms</td><td>用药前后 QT/QTc 趋势、风险提示</td></tr>
-        <tr><td>慢病随访</td><td>多事件聚合、风险分层、项目质控</td><td>有效采集率 ≥85%-90%；阳性事件医生确认</td><td>个人心律档案、阳性清单、区域报表</td></tr>
-        <tr><td>HRV 恢复</td><td>NN 清洗、HRV 特征、个体基线</td><td>公开压力二分类 90%+；产品输出趋势不做诊断</td><td>恢复评分、压力负荷趋势、健康附页</td></tr>
-      </tbody>
-    </table>
-    <div class="rule"></div>
-    <table>
-      <thead><tr><th>模块</th><th>报告项目</th></tr></thead>
-      <tbody>
-        <tr><td>基础统计</td><td>总监测时长、有效时长、总心搏数、平均/最高/最低心率</td></tr>
-        <tr><td>房颤/房扑</td><td>疑似发作次数、最长发作、总负荷、典型片段</td></tr>
-        <tr><td>早搏负荷</td><td>PAC/PVC 数量、负荷比例、成对/短阵、昼夜分布</td></tr>
-        <tr><td>心率事件</td><td>心动过缓、心动过速、长间歇、突发突止事件</td></tr>
-        <tr><td>传导风险</td><td>漏搏、长 RR、夜间低心率、可疑传导异常片段</td></tr>
-        <tr><td>缺血辅助</td><td>ST 趋势、症状事件关联、活动状态对照、可疑片段</td></tr>
-        <tr><td>QT 安全</td><td>QT/QTc 趋势、用药前后对比、不可判读率、异常片段提示</td></tr>
-        <tr><td>慢病随访</td><td>个人心律档案、异常事件摘要、阳性患者清单、区域质控报表</td></tr>
-        <tr><td>HRV 附页</td><td>SDNN、RMSSD、夜间恢复、压力负荷趋势</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="sheet" id="evidence" data-page="15">
-    <div class="section-head">
-      <div>
-        <p class="label">Evidence & Reproducibility Summary</p>
-        <h2>用公开基准和真实世界数据建立可信算法证据</h2>
-      </div>
-      <p class="lead">正文只展示客户需要快速理解的验证框架。详细 SOTA、可复现数据集和算法实现应进入技术附录或白皮书。</p>
-    </div>
-    <div class="evidence-band">
-      <div class="evidence"><b>A 级：公开可复现</b><span>PhysioNet/CinC、MIT-BIH、Long-Term AF、PTB-XL、LUDB、QTDB 等公开数据集。</span></div>
-      <div class="evidence"><b>B 级：论文 SOTA 参考</b><span>大规模商业或医院数据训练模型，说明行业上限和技术可行性。</span></div>
-      <div class="evidence"><b>C 级：产品内部验证</b><span>自采贴片数据、医生双盲标注、外部医院验证，用于最终性能承诺。</span></div>
-    </div>
-    <div class="two-col">
-      <div class="panel"><h3>可展示的关键结论</h3><ul class="plain-list"><li>R 峰检测和 RR 间期分析可作为稳定底座。</li><li>PhysioNet/CinC 2017 可作为短时单导联 AF 分类基准。</li><li>MIT-BIH AF 和 Long-Term AF 可用于 AF burden 复现。</li><li>早搏分类需患者级拆分或 AAMI 标准。</li><li>ST、QT/QTc 和 HRV 更适合作趋势提示，并配置不可判读机制。</li><li>慢病项目验证应加入报告周转、阳性闭环和区域质控指标。</li></ul></div>
-      <div class="panel"><h3>不建议使用的表述</h3><ul class="plain-list"><li>算法自动诊断房颤，无需医生确认。</li><li>心电贴片可诊断精神压力、焦虑、抑郁。</li><li>单导联即可替代 12 导联 ECG 完成心肌缺血诊断。</li><li>公开论文结果即为本产品临床性能。</li></ul></div>
-    </div>
-  </section>
-
-  <section class="sheet" id="safety" data-page="16">
-    <div class="section-head">
-      <div>
-        <p class="label">Instructions & Safety</p>
-        <h2>医疗场景使用说明与安全注意事项</h2>
-      </div>
-      <p class="lead">适用于医疗机构、体检机构和项目现场使用。具体贴敷位置、佩戴时长、禁忌和清洁消毒流程，应以正式说明书和院内操作规范为准。</p>
-    </div>
-    <div class="two-col">
-      <div class="panel">
-        <h3>使用步骤</h3>
-        <ol>
-          <li>核对患者身份、适应场景和监测时长。</li>
-          <li>检查皮肤情况，避开破损、感染、皮疹和明显过敏区域。</li>
-          <li>清洁并擦干贴敷区域，必要时处理胸毛。</li>
-          <li>按说明书贴附心电贴片，确认设备启动和信号质量。</li>
-          <li>告知患者佩戴期间的活动、洗浴、睡眠和症状记录要求。</li>
-          <li>佩戴结束后上传数据，进行算法预分析和医生审核。</li>
-        </ol>
-      </div>
-      <div class="panel">
-        <h3>注意事项</h3>
-        <ul class="plain-list">
-          <li>急性胸痛、严重呼吸困难、晕厥进行中等急重症场景，应优先急诊处理。</li>
-          <li>产品不替代 12 导联 ECG、心肌酶、影像检查或医生临床判断。</li>
-          <li>单导联贴片对 ST 段缺血判断、P 波识别和复杂心律诊断存在局限。</li>
-          <li>长时程佩戴可能出现局部皮肤刺激，过敏或不适时应停止使用。</li>
-          <li>数据报告应由医生审核后作为临床参考。</li>
-        </ul>
-      </div>
-    </div>
-    <div class="callout"><strong>合规声明：</strong>如产品以医疗器械形式上市，适用范围、禁忌症、警示信息和性能指标应以注册证、产品技术要求、说明书和标签为准。</div>
-  </section>
-
-  <section class="sheet" id="specs" data-page="17">
-    <div class="section-head">
-      <div>
-        <p class="label">Specification Matrix</p>
-        <h2>设备、贴片与系统规格矩阵</h2>
-      </div>
-      <p class="lead">将采集、佩戴、数据、平台和对接能力集中展示，便于医院和项目方快速完成初筛。</p>
-    </div>
-    <table>
-      <thead><tr><th>类别</th><th>参数项</th><th>建议规格</th></tr></thead>
-      <tbody>
-        <tr><td>ECG 采集</td><td>导联形式</td><td>单导联贴片式 ECG，可扩展多导联方案</td></tr>
-        <tr><td>ECG 采集</td><td>采样率</td><td>250 Hz / 500 Hz 可选</td></tr>
-        <tr><td>ECG 采集</td><td>分辨率</td><td>12 bit / 16 bit 可选</td></tr>
-        <tr><td>佩戴能力</td><td>监测时长</td><td>24 h / 72 h / 7 d / 14 d</td></tr>
-        <tr><td>佩戴能力</td><td>佩戴方式</td><td>胸前贴附，低负担连续监测</td></tr>
-        <tr><td>传感能力</td><td>辅助传感</td><td>三轴加速度、佩戴状态、电量状态</td></tr>
-        <tr><td>数据能力</td><td>存储方式</td><td>本地缓存、蓝牙同步、云端上传</td></tr>
-        <tr><td>平台能力</td><td>报告系统</td><td>自动预分析、医生审核、PDF/结构化报告</td></tr>
-        <tr><td>管理能力</td><td>后台</td><td>机构管理、患者管理、项目管理、质控统计</td></tr>
-        <tr><td>对接能力</td><td>系统接口</td><td>HIS/EMR/区域平台/API 对接可定制</td></tr>
-      </tbody>
-    </table>
-    <div class="callout"><strong>贴片耗材特点：</strong>医用级皮肤接触材料，关注低致敏、持粘性和佩戴舒适度；支持一次性贴片、可回收主机 + 一次性电极耗材组合；支持批号追溯、有效期管理、包装定制和院内物资管理。</div>
-  </section>
-
-  <section class="sheet" id="program" data-page="18">
-    <div class="section-head">
-      <div>
-        <p class="label">Hospital & Government Program</p>
-        <h2>面向医院与卫健委的项目化交付能力</h2>
-      </div>
-      <p class="lead">系统可按单院部署、医联体部署、区域筛查项目和体检中心合作四类模式交付。</p>
-    </div>
-    <table>
-      <thead><tr><th>模式</th><th>适用客户</th><th>交付内容</th></tr></thead>
-      <tbody>
-        <tr><td>单院动态心电</td><td>三甲/二级医院心内科</td><td>贴片设备、分析平台、医生工作站、报告模板</td></tr>
-        <tr><td>区域心电中心</td><td>卫健委、医共体、医联体</td><td>基层采集、上级医院审核、区域质控后台</td></tr>
-        <tr><td>房颤筛查项目</td><td>卒中中心、老年健康项目</td><td>高危人群建档、批量筛查、阳性随访</td></tr>
-        <tr><td>体检中心合作</td><td>体检机构、商保渠道</td><td>心律风险增项、HRV 附页、复查转诊</td></tr>
-      </tbody>
-    </table>
-    <div class="rule"></div>
-    <div class="step-flow">
-      <div class="step"><b>需求确认</b><span>目标人群、场景、监测时长、报告责任方、医保/自费路径。</span></div>
-      <div class="step"><b>试点部署</b><span>设备投放、医护培训、报告模板确认、质控规则设置。</span></div>
-      <div class="step"><b>数据验证</b><span>采集成功率、有效时长、算法召回、医生审核耗时。</span></div>
-      <div class="step"><b>流程对接</b><span>院内开单、报告归档、区域平台或随访系统对接。</span></div>
-      <div class="step"><b>规模推广</b><span>按科室、院区、医共体或筛查项目扩大覆盖。</span></div>
-    </div>
-  </section>
-
-  <section class="sheet" id="contact" data-page="19">
-    <div class="footer-contact">
-      <div>
-        <p class="label">Business Contact</p>
-        <h2>样机试用、临床试点与区域项目合作</h2>
-        <p class="lead">面向医院、卫健委、医联体、体检中心和慢病管理机构，提供样机试用、方案设计、试点部署、报告模板配置、平台对接和批量交付服务。</p>
-        <div class="scenario-grid">
-          <div class="scenario-card"><h3>产品演示</h3><p>贴片佩戴、数据上传、医生审核、报告生成。</p></div>
-          <div class="scenario-card"><h3>试点方案</h3><p>选择科室、患者类型、监测时长和评价指标。</p></div>
-          <div class="scenario-card"><h3>平台对接</h3><p>账号体系、机构架构、报告模板、API 接口。</p></div>
-          <div class="scenario-card"><h3>项目复盘</h3><p>采集质量、检出结果、审核效率和推广建议。</p></div>
-        </div>
-        <div class="callout"><strong>合规声明：</strong>本资料用于商务沟通和方案介绍。涉及医疗适应症、诊断结论、算法性能、医保支付、收费项目和临床证据的内容，应以正式注册资料、临床评价、检测报告、医院制度和当地政策为准。</div>
-      </div>
-      <div>
-        <div class="qr">ECG PATCH<span>合作二维码占位</span></div>
-        <div class="contact-list">
-          <div><strong>商务咨询：</strong>样机 / 报价 / 项目试点</div>
-          <div><strong>合作内容：</strong>贴片、平台、医生工作站</div>
-          <div><strong>交付支持：</strong>培训、对接、质控、复盘</div>
-          <div><strong>联系信息：</strong>以正式商务名片为准</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sheet" id="appendix" data-page="A1">
-    <div class="section-head">
-      <div>
-        <p class="label">Appendix · Evidence Sources</p>
-        <h2>算法 SOTA 与可复现数据源</h2>
-      </div>
-      <p class="lead">附录用于技术白皮书或投标附件。正文彩页只保留验证体系摘要，避免把公开论文结果直接写成本产品承诺。</p>
-    </div>
-    <table>
-      <thead><tr><th>算法能力</th><th>代表论文/数据</th><th>可复现性</th><th>对产品的意义</th></tr></thead>
-      <tbody>
-        <tr><td>R 峰/QRS 检测</td><td>Pan-Tompkins；MIT-BIH Arrhythmia</td><td>高</td><td>支撑心率、RR、HRV、长间歇、房颤初筛</td></tr>
-        <tr><td>短时单导联 AF 分类</td><td>PhysioNet/CinC 2017</td><td>高</td><td>证明单导联房颤/其他节律/噪声分类可行</td></tr>
-        <tr><td>长程 AF 负荷</td><td>MIT-BIH AF、Long-Term AF</td><td>高</td><td>复现 AF 发作检测、AF burden、最长发作</td></tr>
-        <tr><td>传导/长间歇风险</td><td>MIT-BIH Arrhythmia、长程贴片自采数据</td><td>中高</td><td>验证长 RR、漏搏候选和夜间低心率事件</td></tr>
-        <tr><td>ST 趋势辅助</td><td>自采贴片数据 + 标准 12 导联对照</td><td>中</td><td>用于症状事件关联和趋势提示，不做强诊断</td></tr>
-        <tr><td>QT/QTc 风险提示</td><td>QTNet；LUDB；QTDB</td><td>中</td><td>药物安全随访扩展方向</td></tr>
-        <tr><td>慢病随访风险</td><td>区域项目自采数据、医生审核结果</td><td>中</td><td>验证阳性检出率、报告周转和闭环随访价值</td></tr>
-        <tr><td>HRV 压力识别</td><td>WESAD、SWELL-KW、SELF-CARE</td><td>中</td><td>健康管理附页，不作为医疗诊断</td></tr>
-      </tbody>
-    </table>
-    <ol class="source-list">
-      <li><a href="https://physionet.org/content/challenge-2017/1.0.0/">PhysioNet/CinC Challenge 2017</a>：短时单导联 AF 分类基准。</li>
-      <li><a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>：经典动态 ECG 标注数据。</li>
-      <li><a href="https://physionet.org/content/afdb/1.0.0/">MIT-BIH Atrial Fibrillation Database</a>：长程 AF 记录。</li>
-      <li><a href="https://physionet.org/content/ltafdb/1.0.0/">Long-Term AF Database</a>：长时程房颤负荷验证。</li>
-      <li><a href="https://physionet.org/content/challenge-2020/1.0.2/">PhysioNet/CinC Challenge 2020</a>：12 导联多标签 ECG 分类。</li>
-      <li><a href="https://arxiv.org/abs/1707.01836">Cardiologist-Level Arrhythmia Detection with CNNs</a>：单导联多心律分类参考。</li>
-      <li><a href="https://arxiv.org/abs/2002.10633">Adaptive QRS Detection for Ultra-Long-Term ECG</a>：超长程 ECG QRS 检测。</li>
-      <li><a href="https://arxiv.org/abs/2401.05378">QTNet</a>：单导联 ECG 检测 QT 延长。</li>
-    </ol>
-  </section>
-</main>
-
-<script>
-(function(){
-  var links=Array.prototype.slice.call(document.querySelectorAll('.tabs a[href^="#"]'));
-  var sections=links.map(function(link){
-    var id=link.getAttribute('href').slice(1);
-    return document.getElementById(id);
-  });
-  function setActive(link){
-    links.forEach(function(item){ item.classList.toggle('is-active',item===link); });
-  }
-  links.forEach(function(link){
-    link.addEventListener('click',function(){ setActive(link); });
-  });
-  var ticking=false;
-  function sync(){
-    ticking=false;
-    var marker=window.innerHeight*.32;
-    var best=0;
-    var distance=Infinity;
-    sections.forEach(function(section,index){
-      if(!section)return;
-      var rect=section.getBoundingClientRect();
-      if(rect.bottom<0 || rect.top>window.innerHeight)return;
-      var d=Math.abs(rect.top-marker);
-      if(rect.top<=marker && rect.bottom>=marker){
-        best=index;
-        distance=0;
-      }else if(d<distance){
-        best=index;
-        distance=d;
-      }
-    });
-    if(links[best])setActive(links[best]);
-  }
-  function requestSync(){
-    if(ticking)return;
-    ticking=true;
-    requestAnimationFrame(sync);
-  }
-  window.addEventListener('scroll',requestSync,{passive:true});
-  window.addEventListener('resize',requestSync);
-  sync();
-})();
-</script>
+  <script src="visual-system.js"></script>
+  <script src="catalog.js"></script>
 </body>
 </html>
