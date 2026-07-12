@@ -1,0 +1,6 @@
+.DS_Store
+.impeccable/
+tmp/
+dist/
+场景参考/
+*.tgz
