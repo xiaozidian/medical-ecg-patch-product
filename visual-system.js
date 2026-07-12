@@ -1,75 +1,75 @@
 (() => {
-  const scenes = ["outpatient", "screening", "followup", "sleep", "mental", "altitude", "rehab", "dialysis"];
+  const scenes = ["sleep", "stress", "sport", "shift", "altitude", "heat", "lifestyle", "research"];
 
   const sceneMeta = {
-    outpatient: {
-      number: "01",
-      name: "门诊症状捕捉",
-      accent: "#58c8d0",
-      caption: "症状事件与连续 ECG 的关联窗口",
-      unit: "心率 bpm · 症状事件",
-      legends: ["连续 ECG", "症状标记", "关联窗口"]
-    },
-    screening: {
-      number: "02",
-      name: "区域心律筛查",
-      accent: "#08777c",
-      caption: "基层采集、专家复核与转诊闭环",
-      unit: "完成率 % · 人群数量",
-      legends: ["基层节点", "专家复核", "转诊路径"]
-    },
-    followup: {
-      number: "03",
-      name: "术后与用药随访",
-      accent: "#e66852",
-      caption: "治疗节点与节律负荷的纵向比较",
-      unit: "AF/AFL 负荷 % · 随访节点",
-      legends: ["随访节点", "节律负荷", "治疗事件"]
-    },
     sleep: {
-      number: "04",
-      name: "睡眠质量监测",
+      number: "01",
+      name: "睡眠与昼夜节律恢复",
       accent: "#3f75bd",
-      caption: "夜间 ECG、SpO₂、体动与体位同步轨道",
+      caption: "整夜 ECG、SpO₂、体动与呼吸的恢复轨道",
       unit: "SpO₂ % · 心率 bpm · 夜间时刻",
-      legends: ["心率", "血氧", "体动 / 体位"]
+      legends: ["睡眠心率", "血氧轨迹", "体动 / 呼吸"]
     },
-    mental: {
-      number: "05",
-      name: "精神心理辅助评估",
+    stress: {
+      number: "02",
+      name: "压力反应与自主神经恢复",
       accent: "#8ca33e",
-      caption: "昼夜节律、个人基线与压力恢复窗口",
-      unit: "RMSSD ms · 压力事件 · 昼夜节律",
-      legends: ["个人基线", "压力事件", "恢复区间"]
+      caption: "压力事件、个人基线与恢复窗口的连续对照",
+      unit: "RMSSD ms · 心率 bpm · 压力事件",
+      legends: ["个人基线", "压力窗口", "恢复区间"]
+    },
+    sport: {
+      number: "03",
+      name: "运动训练与恢复准备度",
+      accent: "#76953a",
+      caption: "训练负荷、运动后恢复与隔夜回落的连续轨迹",
+      unit: "心率 bpm · HRR bpm · 训练阶段",
+      legends: ["训练负荷", "心率恢复", "隔夜基线"]
+    },
+    shift: {
+      number: "04",
+      name: "工作节律与轮班适应",
+      accent: "#6577aa",
+      caption: "班前、班中与班后恢复的 72 小时节律窗口",
+      unit: "昼夜心率 bpm · HRV ms · 班次",
+      legends: ["班次窗口", "昼夜节律", "恢复睡眠"]
     },
     altitude: {
-      number: "06",
-      name: "高原适应早筛",
+      number: "05",
+      name: "高原旅行与低氧适应",
       accent: "#d69a2b",
-      caption: "平原基线至抵达后 72 小时适应轨迹",
+      caption: "平原基线至抵达后 72 小时的低氧适应轨迹",
       unit: "SpO₂ % · 静息心率 bpm · 海拔阶段",
-      legends: ["海拔阶段", "SpO₂", "静息心率"]
+      legends: ["海拔阶段", "血氧轨迹", "心率代偿"]
     },
-    rehab: {
+    heat: {
+      number: "06",
+      name: "高温作业与热负荷恢复",
+      accent: "#e66852",
+      caption: "暴露时段、热负荷峰值与离场恢复的联动轨迹",
+      unit: "心率 bpm · 体表温度 °C · 暴露时段",
+      legends: ["环境暴露", "热负荷", "恢复区间"]
+    },
+    lifestyle: {
       number: "07",
-      name: "运动与心脏康复",
-      accent: "#76953a",
-      caption: "热身、目标训练与运动后恢复区间",
-      unit: "心率 bpm · 目标区间 · 恢复斜率",
-      legends: ["训练心率", "目标区间", "恢复阶段"]
+      name: "生活方式干预与康养效果",
+      accent: "#58c8d0",
+      caption: "运动、睡眠与行为干预前后的个人基线变化",
+      unit: "静息心率 bpm · HRV ms · 干预周期",
+      legends: ["基线期", "干预执行", "效果对照"]
     },
-    dialysis: {
+    research: {
       number: "08",
-      name: "透析与高危慢病",
-      accent: "#6577aa",
-      caption: "治疗前、中、后节律事件同步窗口",
-      unit: "PVC events/h · 治疗阶段",
-      legends: ["治疗窗口", "节律事件", "症状标记"]
+      name: "科研试验与真实世界数据",
+      accent: "#08777c",
+      caption: "统一采集、事件对齐、数据质控与多中心交付",
+      unit: "有效时长 % · 数据完整率 % · 研究节点",
+      legends: ["研究节点", "数据质控", "队列交付"]
     }
   };
 
   const sceneBodies = {
-    outpatient: `
+    lifestyle: `
       <path class="meta-grid" d="M14 36H146M14 80H146M14 124H146"/>
       <path class="meta-primary meta-draw" pathLength="1" d="M12 101h23l5-3 5 3h14l6-12 7 26 9-42 8 37 7-10h19l6-4 6 4h27"/>
       <path class="meta-event" d="M91 23v113"/><path class="meta-risk" d="m91 19 7 7-7 7-7-7z"/>
@@ -77,7 +77,7 @@
       <path class="meta-accent meta-draw" pathLength="1" d="M68 58h11l4-7 5 15 7-26 7 23 5-6h20"/>
       <path class="meta-secondary" d="M74 72h48"/><circle class="meta-node" cx="91" cy="101" r="4"/>
     `,
-    screening: `
+    research: `
       <path class="meta-grid" d="M20 28H140M20 80H140M20 132H140"/>
       <path class="meta-secondary meta-draw" pathLength="1" d="M39 42 69 67M121 42 91 67M39 118 69 93M121 118 91 93"/>
       <g class="meta-fill-soft"><rect x="20" y="25" width="38" height="30" rx="7"/><rect x="102" y="25" width="38" height="30" rx="7"/><rect x="20" y="105" width="38" height="30" rx="7"/><rect x="102" y="105" width="38" height="30" rx="7"/></g>
@@ -85,7 +85,7 @@
       <circle class="meta-fill-accent" cx="80" cy="80" r="25"/><path class="meta-primary" d="M65 81h9l4-6 5 14 7-24 7 20 5-5h8"/>
       <g class="meta-node"><circle cx="39" cy="40" r="4"/><circle cx="121" cy="40" r="4"/><circle cx="39" cy="120" r="4"/><circle cx="121" cy="120" r="4"/></g>
     `,
-    followup: `
+    heat: `
       <path class="meta-grid" d="M18 35H142M18 80H142M18 125H142"/>
       <path class="meta-secondary meta-draw" pathLength="1" d="M20 111H140"/>
       <path class="meta-accent meta-draw" pathLength="1" d="M20 84c18-8 27-4 40-17s26-21 40-12 20-10 40-25"/>
@@ -102,7 +102,7 @@
       <path class="meta-event" d="M79 28v108"/><circle class="meta-risk" cx="79" cy="78" r="5"/>
       <path class="meta-fill-soft" d="M22 28h36v108H22zM94 28h36v108H94z"/>
     `,
-    mental: `
+    stress: `
       <circle class="meta-secondary" cx="80" cy="80" r="47"/><circle class="meta-grid" cx="80" cy="80" r="30"/>
       <path class="meta-fill-accent" d="M80 33a47 47 0 0 1 0 94V33z"/><path class="meta-primary meta-draw" pathLength="1" d="M80 33a47 47 0 1 0 0 94"/>
       <path class="meta-accent meta-draw" pathLength="1" d="M42 91c10-5 15-18 23-13s12 19 22 7 13-27 26-17 13 22 22 16"/>
@@ -117,7 +117,7 @@
       <path class="meta-risk meta-draw" pathLength="1" d="M16 104c20-1 29-10 43-7s24 13 37 8 18-12 29-10 13 7 19 8"/>
       <g class="meta-node"><circle cx="44" cy="68" r="4"/><circle cx="74" cy="85" r="4"/><circle cx="108" cy="101" r="4"/><circle cx="144" cy="101" r="4"/></g>
     `,
-    rehab: `
+    sport: `
       <path class="meta-grid" d="M16 38H144M16 80H144M16 122H144"/>
       <path class="meta-fill-accent" d="M16 54h128v38H16z"/><path class="meta-secondary" d="M16 54h128M16 92h128"/>
       <path class="meta-primary meta-draw" pathLength="1" d="M16 117c13-15 21-38 35-41s21 8 32-5 22-12 33 7 16 32 28 36"/>
@@ -125,7 +125,7 @@
       <g class="meta-node"><circle cx="51" cy="76" r="5"/><circle cx="83" cy="71" r="5"/><circle cx="116" cy="109" r="5"/></g>
       <path class="meta-risk" d="m83 60 6 6-6 6-6-6z"/>
     `,
-    dialysis: `
+    shift: `
       <path class="meta-grid" d="M16 34H144M16 80H144M16 126H144"/>
       <path class="meta-fill-soft" d="M18 38h30v88H18zM52 38h58v88H52zM114 38h28v88h-28z"/>
       <path class="meta-secondary" d="M48 30v104M110 30v104"/>
@@ -157,16 +157,19 @@
 
   const genericForId = {
     cover: "cover",
+    positioning: "map",
     architecture: "architecture",
     "scene-map": "map",
+    "medical-hub": "validation",
+    "medical-screening": "map",
+    "medical-recovery": "workflow",
+    "medical-specialty": "validation",
     "algorithm-base": "algorithm",
-    af: "af",
-    premature: "premature",
     rhythm: "rhythm",
+    brady: "rhythm",
     qt: "qt",
     hrv: "hrv",
     fusion: "fusion",
-    validation: "validation",
     product: "product",
     workflow: "workflow",
     deployment: "deployment",
@@ -183,8 +186,8 @@
   };
 
   const sceneGlyph = (scene, options = {}) => {
-    const meta = sceneMeta[scene] || sceneMeta.outpatient;
-    const body = sceneBodies[scene] || sceneBodies.outpatient;
+    const meta = sceneMeta[scene] || sceneMeta.sleep;
+    const body = sceneBodies[scene] || sceneBodies.sleep;
     const framed = options.framed
       ? `<path class="meta-secondary" d="M18 12h102l22 22v114H18zM120 12v22h22"/><g transform="translate(28 31) scale(.65)">${body}</g>`
       : body;
@@ -345,7 +348,7 @@
       contactDocument.append(stack);
     }
 
-    const referenceTypes = ["algorithm", "sleep", "mental", "altitude", "followup", "dialysis"];
+    const referenceTypes = ["algorithm", "sleep", "stress", "sport", "heat", "research"];
     document.querySelectorAll("#sources .card").forEach((card, index) => {
       if (card.querySelector(".reference-glyph")) return;
       const type = referenceTypes[index];
@@ -359,9 +362,9 @@
     });
 
     const chartUnits = {
-      "scene-screening-report": ["项目完成率 % · 近 12 周"],
+      "scene-shift-report": ["节律恢复指数 % · 72 h"],
       "scene-altitude-report": ["SpO₂ % · 静息心率 bpm · 72 h"],
-      af: ["AF/AFL 负荷 % · 24 h"],
+      "scene-heat-report": ["热负荷指数 · 暴露与恢复时段"],
       qt: ["相对 ST 趋势 · 24 h", "QTc · ms · 随访节点"],
       hrv: ["HRV · ms · 个人基线"]
     };
@@ -374,11 +377,6 @@
         chart.append(unit);
       });
     });
-
-    const prematureHeading = document.querySelector("#premature .panel h3");
-    if (prematureHeading && !prematureHeading.querySelector(".panel-unit")) {
-      prematureHeading.insertAdjacentHTML("beforeend", '<span class="panel-unit">events / h · 24 h</span>');
-    }
 
     document.querySelectorAll(".table-wrap").forEach((scroller) => {
       if (scroller.querySelector(":scope > .table-scroll-hint")) return;
@@ -472,7 +470,7 @@
     }
 
     document.querySelectorAll(".hub-item").forEach((item, index) => {
-      const scene = scenes[index];
+      const scene = item.dataset.hubScene || scenes[index];
       if (!scene || item.querySelector(".hub-item-glyph")) return;
       item.style.setProperty("--visual-accent", sceneMeta[scene].accent);
       const glyph = document.createElement("span");
