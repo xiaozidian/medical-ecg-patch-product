@@ -15,8 +15,8 @@
   const sceneMeta = { ...localSceneMeta, ...(window.MetaVisuals?.sceneMeta || {}) };
   const reportProfiles = window.MetaReportProfiles || {};
   const medicalConsultProfiles = {
-    "门诊症状与事件捕获": { code: "M01", config: "连续 ECG 贴片 + 症状事件标记 + 云端波形复核", pilot: "20–30 人 / 2–4 周", output: "症状—节律关联、全天负荷、代表性 ECG 与专业审核摘要" },
-    "区域人群心律筛查": { code: "M02", config: "批量 ECG 贴片 + 项目工作台 + 优先队列 + 专家复核", pilot: "1–2 个基层点 / 100–300 人", output: "项目完成率、高价值事件清单、分层转诊与随访闭环" },
+    "门诊症状与事件捕获": { code: "M01", config: "连续 ECG 贴片 + 症状事件标记 + 云端波形复核", pilot: "20–30 人 / 2–4 周", output: "症状与节律关联、全天负荷、代表性 ECG 与专业审核摘要" },
+    "区域人群心律筛查": { code: "M02", config: "批量 ECG 贴片 + 项目工作台 + 优先队列 + 专家复核", pilot: "1–2 个基层点 / 100–300 人", output: "项目完成率、高价值事件清单、分层转诊路径与随访记录" },
     "出院后恢复观察": { code: "M03", config: "连续 ECG + 体动 + 症状 / 用药日志 + 远程随访", pilot: "30 人 / 14–30 天", output: "院外活动与节律负荷、症状窗口、恢复趋势和复诊摘要" },
     "用药调整与心电安全": { code: "M04", config: "连续 ECG + 用药事件 + QT/QTc、ST 与节律模块", pilot: "20–30 人 / 至少 2 个用药节点", output: "调整前后心率、节律负荷、QT/QTc 趋势与重点波形" },
     "远程心脏康复": { code: "M05", config: "连续 ECG + 体动 / GPS + 训练任务 + 康复工作台", pilot: "20 人 / 4–6 周", output: "训练区间、HRR、运动相关事件、周期完成度与复核记录" },
@@ -44,25 +44,25 @@
   medicalConsultDialog.innerHTML = `
     <div class="medical-consult-shell">
       <header class="medical-consult-head">
-        <div><span id="medicalConsultCode">MEDICAL SOLUTION</span><h2 id="medicalConsultTitle">医疗方案咨询</h2></div>
-        <form method="dialog"><button class="medical-consult-close" value="close" aria-label="关闭医疗方案咨询">×</button></form>
+        <div><span id="medicalConsultCode">MEDICAL SOLUTION</span><h2 id="medicalConsultTitle">医疗方案配置</h2></div>
+        <form method="dialog"><button class="medical-consult-close" value="close" aria-label="关闭医疗方案配置">×</button></form>
       </header>
       <p class="medical-consult-summary" id="medicalConsultSummary"></p>
       <div class="medical-consult-grid">
         <dl>
           <div><dt>适用科室 / 周期</dt><dd id="medicalConsultAudience"></dd></div>
-          <div><dt>建议产品配置</dt><dd id="medicalConsultConfig"></dd></div>
-          <div><dt>建议首期试点</dt><dd id="medicalConsultPilot"></dd></div>
+          <div><dt>推荐产品配置</dt><dd id="medicalConsultConfig"></dd></div>
+          <div><dt>首期试点规模</dt><dd id="medicalConsultPilot"></dd></div>
           <div><dt>核心交付</dt><dd id="medicalConsultOutput"></dd></div>
         </dl>
         <section aria-labelledby="medicalConsultStepsTitle">
-          <span>STARTER PATH</span><h3 id="medicalConsultStepsTitle">三步形成可执行方案</h3>
-          <ol><li><b>01</b>确认目标人群、观察问题与纳排标准</li><li><b>02</b>锁定设备、佩戴周期、事件与审核配置</li><li><b>03</b>以样例报告和试点 KPI 对齐验收口径</li></ol>
+          <span>STARTER PATH</span><h3 id="medicalConsultStepsTitle">首期试点路径</h3>
+          <ol><li><b>01</b>目标人群、观察任务与纳排标准</li><li><b>02</b>设备组合、佩戴周期、事件与审核配置</li><li><b>03</b>样例报告、试点 KPI 与验收口径</li></ol>
         </section>
       </div>
       <footer class="medical-consult-actions">
-        <button type="button" data-medical-consult-close>继续浏览资料</button>
-        <a href="index.html#contact">前往申请演示（主产品册） →</a>
+        <button type="button" data-medical-consult-close>返回方案库</button>
+        <a href="index.html#contact">申请方案演示 →</a>
       </footer>
     </div>`;
   document.body.append(medicalConsultDialog);
@@ -83,18 +83,18 @@
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       const card = trigger.closest("article");
-      const title = card?.querySelector(":scope > b")?.textContent?.trim() || "医疗方案咨询";
+      const title = card?.querySelector(":scope > b")?.textContent?.trim() || "医疗方案配置";
       const profile = medicalConsultProfiles[title] || { code: "MED", config: "连续 ECG + 场景扩展模块 + 专业复核", pilot: "按目标人群与任务周期确定", output: "场景报告、原始波形与审核记录" };
       consultTitle.textContent = title;
       consultCode.textContent = `${profile.code} · MEDICAL SOLUTION`;
-      consultSummary.textContent = card?.querySelector(":scope > p")?.textContent?.trim() || "围绕明确医疗任务配置连续心电方案。";
+      consultSummary.textContent = card?.querySelector(":scope > p")?.textContent?.trim() || "连续心电方案覆盖采集、分析、复核与报告交付。";
       consultAudience.textContent = card?.querySelector(":scope > span")?.textContent?.trim() || "按项目确定";
       consultConfig.textContent = profile.config;
       consultPilot.textContent = profile.pilot;
       consultOutput.textContent = profile.output;
       if (typeof medicalConsultDialog.showModal === "function") medicalConsultDialog.showModal();
       else medicalConsultDialog.setAttribute("open", "");
-      if (materialStatus) materialStatus.textContent = `已打开${title}咨询方案`;
+      if (materialStatus) materialStatus.textContent = `已打开${title}方案配置`;
     });
   });
 
@@ -106,8 +106,8 @@
   const fallbackProfile = (scene) => {
     const meta = sceneMeta[scene] || localSceneMeta[scene];
     return {
-      title: `${meta.name}场景分析`,
-      subtitle: "动态心电核心指标与任务时间窗联合分析",
+      title: `${meta.name}专项分析`,
+      subtitle: "动态心电核心指标、任务窗口与原始波形",
       groups: [
         {
           tag: "SIGNAL / RATE",
@@ -144,15 +144,15 @@
         }
       ],
       analysis: {
-        title: `${meta.name}任务窗口算法`,
-        summary: "在动态心电质量门控和节律分析基础上，将任务事件、活动与扩展传感器对齐到统一时间轴。",
+        title: `${meta.name}任务窗口专项分析`,
+        summary: "任务事件、活动、扩展传感器与动态心电数据在统一时间轴呈现。",
         pipeline: ["信号质量门控", "逐搏心电分析", "任务事件对齐", "个人基线比较", "报告与波形复核"],
-        points: ["先校正体动和时段，再解释心率与 HRV 变化。", "场景指标与 PAC/PVC、AF/AFL、长 RR 等心电事件同时呈现。", "所有重点事件均保留原始波形和时间位置。"],
+        points: ["心率与 HRV 按活动强度和时段完成校正。", "PAC/PVC、AF/AFL、长 RR 与场景指标同轴呈现。", "重点事件保留原始波形、事件时间和审核状态。"],
         highlights: [["有效任务窗", "92%"], ["重点事件", "2 个"]]
       },
       windows: {
         title: "代表性任务窗口",
-        columns: ["阶段", "任务上下文", "心率 / HRV", "节律事件", "场景解读"],
+        columns: ["阶段", "任务上下文", "心率 / HRV", "节律事件", "专项分析结果"],
         rows: [
           ["基线", "日常参考窗口", "HR 68 / RMSSD 41", "散发 PAC", "建立个人范围"],
           ["任务", "目标事件窗口", "HR 84 / RMSSD 29", "无持续快速节律", "负荷相对升高"],
@@ -160,7 +160,7 @@
         ]
       },
       evidence: { title: "代表性窦性节律片段", time: "任务窗口 10:24:16", lead: "单导联 ECG", rate: "72 bpm", rr: "0.84 s", qt: "QTc 418 ms", pattern: "sinus" },
-      trace: { config: "连续 ECG / 单导联", modules: "按场景配置启用" }
+      trace: { config: "连续 ECG / 单导联", modules: "场景模块已配置" }
     };
   };
 
@@ -249,9 +249,9 @@
     section.dataset.generated = "ecg-metrics";
     section.innerHTML = `
       <header class="report-head"><div><h2>动态心电核心指标</h2><p>${profile.title}</p></div><div class="report-code"><b>PAGE 02</b><span>${reportCode}</span></div></header>
-      <div class="ecg-analysis-heading"><div><span>HOLTER METRICS</span><h3>从记录质量到可回放证据</h3></div><p>按动态心电报告结构呈现心率与 RR、房室性事件、HRV 时域/频域及 QTc/ST；场景相关指标优先展示。</p></div>
+      <div class="ecg-analysis-heading"><div><span>HOLTER METRICS</span><h3>动态心电核心指标与原始证据</h3></div><p>心率与 RR、房室性事件、HRV 时域/频域、QTc/ST 及场景专项指标完整呈现。</p></div>
       <div class="ecg-metric-groups">${renderMetricGroups(profile.groups)}</div>
-      <p class="report-scope">指标口径：动态心电核心指标 + 场景专项指标。全部数值为产品资料演示数据。</p>
+      <p class="report-scope">数据范围：动态心电核心指标与场景专项指标。本页数据均为产品资料演示数据。</p>
     `;
     section.style.setProperty("--visual-accent", sceneMeta[scene]?.accent || "var(--teal)");
     return section;
@@ -264,12 +264,12 @@
     section.innerHTML = `
       <header class="report-head"><div><h2>${profile.title}</h2><p>${profile.subtitle}</p></div><div class="report-code"><b>PAGE 03</b><span>${reportCode}</span></div></header>
       <section class="scenario-algorithm" aria-label="${profile.analysis.title}">
-        <div class="scenario-algorithm-copy"><span>SCENE ALGORITHM</span><h3>${profile.analysis.title}</h3><p>${profile.analysis.summary}</p><ol class="algorithm-pipeline">${(profile.analysis.pipeline || []).map((step, index) => `<li><b>${String(index + 1).padStart(2, "0")}</b><span>${step}</span></li>`).join("")}</ol></div>
-        <div class="scenario-algorithm-result"><h4>场景化算法解读</h4><ul>${(profile.analysis.points || []).map((point) => `<li>${point}</li>`).join("")}</ul><dl class="analysis-highlights">${(profile.analysis.highlights || []).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl></div>
+        <div class="scenario-algorithm-copy"><span>SPECIALTY ANALYSIS</span><h3>${profile.analysis.title}</h3><p>${profile.analysis.summary}</p><ol class="algorithm-pipeline">${(profile.analysis.pipeline || []).map((step, index) => `<li><b>${String(index + 1).padStart(2, "0")}</b><span>${step}</span></li>`).join("")}</ol></div>
+        <div class="scenario-algorithm-result"><h4>专项分析结论</h4><ul>${(profile.analysis.points || []).map((point) => `<li>${point}</li>`).join("")}</ul><dl class="analysis-highlights">${(profile.analysis.highlights || []).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl></div>
       </section>
       <section class="ecg-window-section"><div class="ecg-window-heading"><span>TIME WINDOW</span><h3>${profile.windows.title}</h3></div><div class="ecg-window-table-wrap" tabindex="0" role="region" aria-label="${profile.windows.title}，可横向滑动查看完整表格"><table class="ecg-window-table"><caption class="sr-only">${profile.windows.title}</caption><thead><tr>${(profile.windows.columns || []).map((column) => `<th scope="col">${column}</th>`).join("")}</tr></thead><tbody>${(profile.windows.rows || []).map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
       ${renderEvidenceStrip(scene, profile.evidence)}
-      <p class="report-scope">场景算法将动态心电核心指标、任务节点和代表性原始波形组织为可审核、可比较、可下钻的产品报告。</p>
+      <p class="report-scope">报告交付：核心指标、任务节点、代表性原始波形及可追溯审核记录。</p>
     `;
     section.style.setProperty("--visual-accent", sceneMeta[scene]?.accent || "var(--teal)");
     return section;

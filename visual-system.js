@@ -221,7 +221,7 @@
       title.id = titleId;
       title.textContent = titleText;
       description.id = descriptionId;
-      description.textContent = `用于呈现${titleText}中的时间趋势、事件位置或场景关系。`;
+      description.textContent = `${titleText}：时间趋势、事件位置与场景关系。`;
       svg.insertBefore(title, svg.firstChild);
       svg.insertBefore(description, title.nextSibling);
       svg.setAttribute("aria-labelledby", `${titleId} ${descriptionId}`);
