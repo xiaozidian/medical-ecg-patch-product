@@ -45,7 +45,7 @@
     heat: {
       number: "06",
       name: "高温作业与热负荷恢复",
-      accent: "#e66852",
+      accent: "#c34e3a",
       caption: "暴露时段、热负荷峰值与离场恢复的联动轨迹",
       unit: "心率 bpm · 体表温度 °C · 暴露时段",
       legends: ["环境暴露", "热负荷", "恢复区间"]

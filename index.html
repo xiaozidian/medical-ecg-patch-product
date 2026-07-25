@@ -46,7 +46,7 @@
     <button id="prevPage" type="button" aria-label="上一页">←</button>
     <button class="page-index-button" id="pageIndexButton" type="button" aria-label="打开全册目录，当前第 1 页" aria-haspopup="dialog" aria-controls="catalogIndexDialog" aria-expanded="false">
       <span class="page-menu-mark" aria-hidden="true">▦</span>
-      <span class="page-index-count"><span id="currentPage">01</span><i id="pageDivider">/</i><span id="pageTotal">34</span></span>
+      <span class="page-index-count"><span id="currentPage">01</span><i id="pageDivider">/</i><span id="pageTotal">66</span></span>
       <strong id="currentPageTitle">封面</strong>
     </button>
     <button id="nextPage" type="button" aria-label="下一页">→</button>
@@ -55,8 +55,25 @@
   <div class="sr-only" id="pageStatus" aria-live="polite"></div>
   <main class="catalog" id="catalogMain" tabindex="-1"></main>
 
-  <noscript><p class="noscript-note">请启用 JavaScript 查看完整产品册。所有详细产品资料仍可在 <a href="materials.html#hub">产品资料中心</a> 阅读。</p></noscript>
+  <noscript>
+    <section class="noscript-note" aria-labelledby="staticCatalogTitle">
+      <h2 id="staticCatalogTitle">元心电八大应用场景</h2>
+      <p>当前浏览器未启用脚本，以下为产品册核心内容。完整方案与样例报告可直接进入<a href="materials.html#hub">产品资料中心</a>。</p>
+      <ol>
+        <li><a href="materials.html#sleep-plan"><b>睡眠与昼夜节律恢复</b></a>：睡眠规律度、RU-SATED 六维睡眠健康、夜间 HRV 恢复及 SpO₂—心率联动。</li>
+        <li><a href="materials.html#stress-plan"><b>压力反应与自主神经恢复</b></a>：PSS-10、事件心率响应、RMSSD 变化和心率半恢复时间。</li>
+        <li><a href="materials.html#sport-plan"><b>运动训练与恢复准备度</b></a>：TRIMP、session-RPE、HRR1/2 与次日 RMSSD。</li>
+        <li><a href="materials.html#shift-plan"><b>工作节律与轮班适应</b></a>：KSS、PVT、Raw NASA-TLX 和班间睡眠缺口。</li>
+        <li><a href="materials.html#altitude-plan"><b>高原旅行与低氧适应</b></a>：2018 Lake Louise 评分、首夜 SpO₂、静息心率代偿与 72 小时恢复轨迹。</li>
+        <li><a href="materials.html#heat-plan"><b>高温作业与热负荷恢复</b></a>：WBGT、PSI、活动校正心率漂移及三分钟恢复心率。</li>
+        <li><a href="materials.html#lifestyle-plan"><b>生活方式干预与康养效果</b></a>：风险年龄、Life’s Essential 8、China-PAR 与改善保持度。</li>
+        <li><a href="materials.html#research-plan"><b>科研试验与真实世界数据</b></a>：可分析完整度、时间同步、终点复现和数据包审计。</li>
+      </ol>
+    </section>
+  </noscript>
   <script src="visual-system.js"></script>
+  <script src="scenario-brochure.js"></script>
+  <script src="report-profiles.js"></script>
   <script src="catalog.js"></script>
 </body>
 </html>
