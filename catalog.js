@@ -536,11 +536,61 @@
   const readingProgress = document.querySelector("#readingProgress");
   const pageStatus = document.querySelector("#pageStatus");
   const skipLink = document.querySelector(".skip-link");
+  const rootElement = document.documentElement;
+  const siteHeader = document.querySelector(".site-header");
+  const pageControls = document.querySelector(".page-controls");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let currentSectionIndex = 0;
   let programmaticTarget = null;
   let lastDialogOpener = null;
   let suppressDialogFocusRestore = false;
+  let viewportMetricsFrame = 0;
+  let viewportAlignTimer = 0;
+
+  const applyViewportMetrics = () => {
+    const viewportHeight = Math.round(window.visualViewport?.height || window.innerHeight);
+    const headerHeight = Math.ceil(siteHeader?.getBoundingClientRect().height || 0);
+    const controlsRect = pageControls?.getBoundingClientRect();
+    const controlsBottomGap = controlsRect ? Math.max(0, viewportHeight - controlsRect.bottom) : 0;
+    const pagerClearance = Math.ceil((controlsRect?.height || 44) + controlsBottomGap + 12);
+    rootElement.style.setProperty("--catalog-viewport-height", `${viewportHeight}px`);
+    rootElement.style.setProperty("--catalog-header-height", `${headerHeight}px`);
+    rootElement.style.setProperty("--catalog-pager-clearance", `${pagerClearance}px`);
+  };
+  const scheduleViewportMetrics = () => {
+    window.cancelAnimationFrame(viewportMetricsFrame);
+    viewportMetricsFrame = window.requestAnimationFrame(applyViewportMetrics);
+  };
+  const cssPixelValue = (name, fallback = 0) => {
+    const parsed = Number.parseFloat(window.getComputedStyle(rootElement).getPropertyValue(name));
+    return Number.isFinite(parsed) ? parsed : fallback;
+  };
+  const scrollSectionIntoView = (section, behavior = "auto") => {
+    if (!section) return;
+    applyViewportMetrics();
+    const headerPosition = siteHeader ? window.getComputedStyle(siteHeader).position : "static";
+    const headerOffset = ["sticky", "fixed"].includes(headerPosition) ? cssPixelValue("--catalog-header-height") : 0;
+    const pageGap = cssPixelValue("--catalog-page-gap", 12);
+    const sectionTop = window.scrollY + section.getBoundingClientRect().top;
+    window.scrollTo({ top: Math.max(0, Math.round(sectionTop - headerOffset - pageGap)), behavior });
+  };
+
+  applyViewportMetrics();
+  if ("ResizeObserver" in window) {
+    const viewportChromeObserver = new ResizeObserver(scheduleViewportMetrics);
+    if (siteHeader) viewportChromeObserver.observe(siteHeader);
+    if (pageControls) viewportChromeObserver.observe(pageControls);
+  }
+  const handleViewportResize = () => {
+    scheduleViewportMetrics();
+    window.clearTimeout(viewportAlignTimer);
+    viewportAlignTimer = window.setTimeout(() => {
+      applyViewportMetrics();
+      if (window.matchMedia("(min-width: 981px)").matches) scrollSectionIntoView(sections[currentSectionIndex], "auto");
+    }, 120);
+  };
+  window.addEventListener("resize", handleViewportResize, { passive: true });
+  window.visualViewport?.addEventListener("resize", handleViewportResize, { passive: true });
 
   window.MetaVisuals?.decorateCatalog(sections);
 
@@ -672,7 +722,7 @@
     programmaticTarget = section;
     syncHash(section, options.historyMode || "push");
     setActive(section, { announce: options.focus !== false });
-    section.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    scrollSectionIntoView(section, reduceMotion.matches ? "auto" : "smooth");
     if (options.focus !== false) section.focus({ preventScroll: true });
   };
 
@@ -697,7 +747,7 @@
   skipLink?.addEventListener("click", (event) => {
     event.preventDefault();
     catalogMain.focus({ preventScroll: true });
-    sections[0]?.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    scrollSectionIntoView(sections[0], reduceMotion.matches ? "auto" : "smooth");
   });
   prevButton?.addEventListener("click", () => navigateToSection(sections[currentSectionIndex - 1]));
   nextButton?.addEventListener("click", () => navigateToSection(sections[currentSectionIndex + 1]));
@@ -712,5 +762,11 @@
   const initialSection = getSectionFromHash() || sections[0];
   if (!getSectionFromHash()) window.history.replaceState(null, "", `#${initialSection.id}`);
   setActive(initialSection);
-  window.addEventListener("load", () => initialSection.scrollIntoView({ behavior: "auto", block: "start" }), { once: true });
+  const alignInitialSection = () => window.requestAnimationFrame(() => scrollSectionIntoView(initialSection, "auto"));
+  if (document.readyState === "complete") alignInitialSection();
+  else window.addEventListener("load", alignInitialSection, { once: true });
+  document.fonts?.ready.then(() => {
+    applyViewportMetrics();
+    scrollSectionIntoView(sections[currentSectionIndex], "auto");
+  });
 })();

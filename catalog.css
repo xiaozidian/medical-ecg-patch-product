@@ -21,10 +21,19 @@
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --mono: "SFMono-Regular", "Roboto Mono", "Noto Sans Mono CJK SC", monospace;
   --sans: Inter, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --catalog-viewport-height: 100dvh;
+  --catalog-header-height: 126px;
+  --catalog-pager-clearance: 82px;
+  --catalog-page-gap: 18px;
+  --catalog-page-height: calc(var(--catalog-viewport-height) - var(--catalog-header-height) - var(--catalog-pager-clearance) - var(--catalog-page-gap));
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 142px; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--catalog-header-height) + var(--catalog-page-gap));
+  scroll-padding-bottom: var(--catalog-pager-clearance);
+}
 body {
   margin: 0;
   overflow-x: clip;
@@ -422,15 +431,16 @@ a:focus-visible {
 .page-index-button i { color: #7da2a5; font-style: normal; }
 .page-index-button strong { overflow: hidden; font-size: 11px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 
-.catalog { padding: 36px env(safe-area-inset-right) 100px env(safe-area-inset-left); }
+.catalog {
+  padding: var(--catalog-page-gap) env(safe-area-inset-right) var(--catalog-pager-clearance) env(safe-area-inset-left);
+}
 .sheet {
   position: relative;
   display: flex;
   flex-direction: column;
   width: min(1440px, calc(100% - 44px));
-  min-height: min(900px, calc(100vh - 48px));
-  min-height: min(900px, calc(100dvh - 48px));
-  margin: 0 auto 32px;
+  min-height: min(900px, max(0px, var(--catalog-page-height)));
+  margin: 0 auto var(--catalog-page-gap);
   padding: 54px 60px 46px;
   overflow: hidden;
   background: var(--paper);
@@ -439,6 +449,8 @@ a:focus-visible {
   box-shadow: var(--shadow);
   isolation: isolate;
   container: catalogSheet / inline-size;
+  scroll-margin-top: calc(var(--catalog-header-height) + var(--catalog-page-gap));
+  scroll-margin-bottom: var(--catalog-pager-clearance);
 }
 .sheet:focus { outline: none; }
 .sheet:focus-visible { box-shadow: var(--shadow), 0 0 0 3px var(--teal); }
@@ -2182,4 +2194,224 @@ a:focus-visible {
   .scene-metric-definition { padding: 4mm; }
   .scene-metric-definition > strong { font-size: 22pt; }
   .scene-report-document { min-height: 126mm; }
+}
+
+/* Viewport-fit presentation mode: keep the active sheet between the sticky header and pager. */
+@media screen and (min-width: 981px) and (max-height: 980px) {
+  :root { --catalog-page-gap: 12px; }
+
+  .topbar { min-height: 64px; }
+  .subnav { min-height: 46px; }
+  .nav-link { padding-block: 14px 12px; }
+  .catalog { padding-top: var(--catalog-page-gap); }
+  .page-controls { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .sheet {
+    padding: clamp(26px, 4.2vh, 38px) 48px clamp(24px, 3.8vh, 34px);
+  }
+  .folio { top: 18px; right: 24px; }
+  .section-head { margin-bottom: 12px; font-size: 12px; }
+  .sheet[data-group="scenes"] > .section-head { margin-bottom: 8px; }
+  .scene-entry { min-height: 52px; margin-bottom: 14px; padding-block: 7px; }
+  .scene-brochure-sheet .scene-entry { margin-bottom: 14px; }
+  .kicker { min-height: 28px; margin-bottom: 10px; }
+  .display { font-size: clamp(46px, min(5.2vw, 8vh), 76px); }
+  .headline { font-size: clamp(36px, min(3.8vw, 6vh), 56px); }
+  .headline-sm { font-size: clamp(30px, min(3vw, 5vh), 42px); }
+  .lede { margin-top: 12px; font-size: clamp(16px, min(1.45vw, 2.45vh), 21px); line-height: 1.45; }
+  .body-copy { font-size: 14px; line-height: 1.58; }
+  .hero-grid,
+  .scene-grid,
+  .split-grid { gap: 30px; }
+  .hero-meta { margin-top: 20px; }
+  .pill { min-height: 30px; padding-block: 5px; }
+  .benefit { margin-top: 15px; padding: 13px 16px; font-size: 16px; }
+  .scene-art { min-height: clamp(300px, 44vh, 390px); padding: 18px; }
+  .scene-art > svg,
+  .scene-art-scroll svg { width: min(100%, 31rem); }
+  .card-grid { gap: 10px; margin-top: 17px; }
+  .card { padding: 16px; }
+  .card-label { margin-bottom: 8px; }
+  .card h3 { margin-bottom: 7px; font-size: 18px; }
+  .card p,
+  .card li,
+  .bullet-list li { font-size: 13px; line-height: 1.48; }
+  .stat-row { gap: 9px; margin-top: 17px; }
+  .stat { min-height: 88px; padding: 14px; }
+  .stat strong { font-size: 26px; }
+  .stat span { margin-top: 5px; font-size: 12px; }
+
+  .cover-system { min-height: clamp(24rem, 55vh, 29rem); }
+  .cover-device { width: 10rem; height: 4.6rem; }
+  .positioning-grid { gap: 2.2rem; }
+  .three-layer-model { gap: .55rem; }
+  .three-layer-model > div { padding: .9rem 1rem; }
+  .positioning-callout { margin-top: 1.1rem; padding: .8rem 1rem; }
+  .architecture { gap: 12px; margin-top: 20px; }
+  .arch-col,
+  .architecture-four .arch-col { min-height: 270px; padding: 19px; }
+  .arch-col::before { margin-bottom: 24px; }
+  .arch-col h3 { font-size: 23px; }
+  .arch-col > p { min-height: 50px; margin-block: 8px 15px; font-size: 13px; }
+  .chip { padding: 7px 8px; font-size: 12px; }
+  .map-heading,
+  .portfolio-heading,
+  .specialty-heading { gap: 1.2rem; }
+  .scene-map { gap: 9px; margin-top: 16px; }
+  .scene-tile { min-height: clamp(138px, 18vh, 168px); padding: 16px; }
+  .scene-tile h3 { margin: 16px 0 7px; font-size: 19px; }
+  .scene-tile p { font-size: 12px; line-height: 1.35; }
+  .scene-tile i { font-size: 42px; }
+
+  .scene-chapter-cover { gap: 2rem; }
+  .scene-chapter-cover .display { font-size: clamp(3rem, min(4.5vw, 7vh), 4.6rem); }
+  .scene-chapter-cover .scene-art,
+  .stress-cover-curve,
+  .sport-route,
+  .altitude-mountain,
+  .heat-bands { min-height: clamp(20rem, 45vh, 25rem); }
+  .scene-promise { margin-bottom: .8rem; }
+  .scene-primary-index { margin-top: 1rem; padding: .85rem 1rem; }
+  .scene-primary-index > strong { margin-top: .45rem; font-size: clamp(2.25rem, 4vw, 3.5rem); }
+  .scene-primary-index h3 { margin-top: .5rem; }
+  .chapter-brief { margin-top: .9rem; }
+  .chapter-brief div { padding-block: .55rem; }
+  .scene-metric-definition { padding: 1rem 1.1rem; }
+  .scene-metric-definition .metric-formal { margin-top: .8rem; }
+  .scene-metric-definition > strong { margin-block: .55rem; font-size: clamp(1.9rem, 3.2vw, 2.8rem); }
+  .scene-metric-definition dl { margin-top: .7rem; }
+  .scene-metric-definition dl div { padding-block: .43rem; }
+  .scene-metric-definition > a { margin-top: .6rem; }
+  .metric-stack { gap: .5rem; }
+  .deployment-chips { margin-top: .65rem; }
+  .scene-report-layout { gap: 2rem; }
+  .scene-report-copy .headline-sm { margin-top: .75rem; }
+  .scene-report-copy ol { margin-top: .9rem; }
+  .scene-report-copy li { padding-block: .45rem; }
+  .scene-report-cta { margin-top: .9rem; }
+  .scene-report-document { min-height: clamp(24rem, 52vh, 27rem); padding: 1.1rem; }
+  .scene-report-document > header { padding-bottom: .65rem; }
+  .scene-report-index { margin-top: .65rem; }
+  .scene-report-index > div:last-child p { padding-block: .38rem; }
+  .scene-report-wave { min-height: 5.2rem; }
+  .scene-report-wave svg { height: 3.8rem; }
+  .sleep-calendar { margin-top: .9rem; }
+  .sleep-calendar > div { min-height: 2.65rem; }
+  .sleep-dimension-wheel,
+  .duty-dial,
+  .shift-clock,
+  .lifes8-radar { width: min(100%, 24rem); }
+  .dimension-ledger { margin-top: .8rem; }
+  .dimension-ledger p { padding-block: .48rem; }
+  .night-axis { margin-top: .9rem; padding: .85rem; }
+  .night-axis svg { height: 3.2rem; }
+  .delivery-copy li { padding-block: .55rem; }
+  .stress-response-chart svg { height: min(17rem, 34vh); }
+  .stress-matrix article { min-height: 7.6rem; }
+  .stress-matrix strong { margin-top: 1.55rem; }
+  .sport-lanes { margin-top: 1.1rem; }
+  .sport-coach-layout h2 { margin: 1.8rem 0 1rem; font-size: 2rem; }
+  .altitude-profile { margin-top: 1rem; }
+  .altitude-profile article { min-height: calc(11.5rem + var(--lift, 0rem)); }
+  .trajectory-lines { margin-top: .8rem; }
+  .trajectory-lines p { padding-block: .65rem; }
+  .heat-workrest { margin-top: 1rem; }
+  .heat-workrest article { min-height: 14rem; }
+  .heat-tier-layout > div,
+  .research-v3-layout > div,
+  .shift-privacy-layout > div { margin-top: 1rem; }
+  .heat-tier-layout article p { margin-top: 1rem; }
+  .journey-axis { margin-top: 1.5rem; }
+  .journey-axis p { min-height: 8.5rem; }
+  .research-v3-layout article { min-height: 12rem; }
+  .research-v3-layout article:nth-child(2) { min-height: 14rem; }
+  .research-v3-layout article:nth-child(3) { min-height: 16rem; }
+  .shift-clock-callout { margin-top: 1rem; }
+  .alert-strips > p { padding-block: .65rem; }
+  .shift-privacy-layout article { min-height: 11rem; }
+  .shift-privacy-layout h3 { margin-top: 2.4rem; }
+
+  .medical-hero,
+  .algorithm-intro { gap: 2.5rem; }
+  .medical-radar { width: min(100%, 25rem); }
+  .medical-radar span { transform: translate(-50%,-50%) rotate(calc(var(--n) * 60deg)) translateY(-9.5rem) rotate(calc(var(--n) * -60deg)); }
+  .medical-dual { margin-top: 1rem; }
+  .medical-dual article { min-height: 19rem; padding: 1.4rem; }
+  .medical-dual h3 { margin: 1.7rem 0 .7rem; font-size: 1.5rem; }
+  .medical-dual ul { margin-top: .8rem; }
+  .medical-dual li { padding-block: .4rem; }
+  .care-pathway { margin-top: 1.4rem; }
+  .care-pathway > div { min-height: 11.5rem; padding: 1rem; }
+  .care-pathway span { margin: 2.4rem 0 .7rem; }
+  .specialty-list { margin-top: 1.3rem; }
+  .specialty-list article { min-height: 6.4rem; padding: 1rem; }
+  .algorithm-orbit { width: min(100%, 22rem); }
+  .algorithm-orbit span { transform: translate(-50%,-50%) rotate(calc(var(--n)*60deg)) translateY(-8.5rem) rotate(calc(var(--n)*-60deg)); }
+  .rhythm-layout,
+  .hrv-domains,
+  .fusion-axis { margin-top: 1rem; }
+  .rhythm-signal { min-height: 18rem; }
+  .hrv-domains article { min-height: 17rem; }
+  .hrv-domains article > span { margin-bottom: 1.6rem; }
+  .poincare,
+  .interval-wave { height: 8rem; }
+  .fusion-core { min-height: 13rem; }
+  .portfolio-rail { margin-top: 1.3rem; }
+  .portfolio-rail article { min-height: 17rem; padding: 1.1rem; }
+  .portfolio-rail h3 { margin: 2.2rem 0 .7rem; }
+  .portfolio-rail article > b { margin-top: 1.4rem; }
+  .delivery-process { margin-top: 1.8rem; }
+  .delivery-process > div { min-height: 10rem; }
+  .delivery-process strong { margin-top: 1.8rem; }
+  .safety-grid { gap: 2rem; }
+  .safety-principles { margin-top: 1rem; }
+  .boundary-table > div { padding: .8rem 1rem; }
+}
+
+@media screen and (max-width: 1180px) {
+  :root { --catalog-page-gap: 12px; }
+  .sheet {
+    scroll-margin-top: calc(var(--catalog-header-height) + var(--catalog-page-gap));
+    scroll-margin-bottom: var(--catalog-pager-clearance);
+  }
+}
+
+/* Small laptops and landscape tablets keep the brochure's two-column reading model. */
+@media screen and (min-width: 981px) and (max-width: 1180px) {
+  .sheet { padding-inline: 32px; }
+  .scene-grid { grid-template-columns: .9fr 1.1fr; }
+  .scene-grid.reverse { grid-template-columns: 1.1fr .9fr; }
+  .scene-grid .scene-art { order: initial; }
+  .scene-map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .positioning-grid,
+  .medical-hero,
+  .algorithm-intro,
+  .interval-layout,
+  .scene-chapter-cover,
+  .sleep-rhythm-layout,
+  .sleep-health-layout,
+  .night-evidence-layout,
+  .scene-delivery,
+  .stress-response-layout,
+  .stress-matrix-layout,
+  .stress-recovery-layout,
+  .stress-program-layout,
+  .sport-hrr-layout,
+  .sport-week-layout,
+  .sport-coach-layout,
+  .shift-clock-layout,
+  .shift-alert-layout,
+  .shift-debt-layout,
+  .altitude-score-layout,
+  .altitude-trajectory-layout,
+  .altitude-field-layout,
+  .heat-formula-layout,
+  .heat-drift-layout,
+  .lifestyle-age-layout,
+  .lifes8-layout,
+  .lifestyle-risk-layout,
+  .lifestyle-journey-layout,
+  .research-quality-layout,
+  .research-endpoint-layout,
+  .scene-report-layout,
+  .scenario-output-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
