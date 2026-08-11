@@ -524,7 +524,7 @@
   const tabs = [...document.querySelectorAll(".chapter-tab")];
   const sceneDialog = document.querySelector("#sceneIndexDialog");
   const sceneDialogLinks = [...document.querySelectorAll("[data-scene-link]")];
-  const sceneDialogOpeners = [...document.querySelectorAll("#sceneIndexToggle, [data-open-scene-index]")];
+  const sceneDialogOpeners = [...document.querySelectorAll("[data-open-scene-index]")];
   const sceneDialogClose = document.querySelector("#sceneIndexClose");
   const prevButton = document.querySelector("#prevPage");
   const nextButton = document.querySelector("#nextPage");
